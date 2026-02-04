@@ -47,8 +47,24 @@
  *
  * The mainPage value must match a key in the PAGES object exactly.
  */
+import Home from './pages/Home';
+import Discovrse from './pages/Discovrse';
+import Service from './pages/Service';
+import Clergy from './pages/Clergy';
+import LiveGrimoire from './pages/LiveGrimoire';
+import Bazaar from './pages/Bazaar';
 
-export const pagesConfig = {
-	Pages: {}
+
+export const PAGES = {
+    "Home": Home,
+    "Discovrse": Discovrse,
+    "Service": Service,
+    "Clergy": Clergy,
+    "LiveGrimoire": LiveGrimoire,
+    "Bazaar": Bazaar,
 }
 
+export const pagesConfig = {
+    mainPage: "Home",
+    Pages: PAGES,
+};
