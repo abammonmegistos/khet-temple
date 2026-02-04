@@ -47,14 +47,9 @@ export default function Layout({ children, currentPageName }) {
             {/* Logo */}
             <Link to={createPageUrl('Home')} className="flex items-center gap-3">
               <img 
-                src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6982a7e7e105946213d1eef2/4d6abf4ab_college_seal.png"
-                alt="College Seal"
-                className="w-10 h-10 md:w-12 md:h-12"
-              />
-              <img 
                 src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6982a7e7e105946213d1eef2/55fe296db_letterhead_logo.png"
                 alt="The Adept's College of Magicians"
-                className="hidden sm:block h-8 md:h-10 w-auto"
+                className="h-8 md:h-10 w-auto"
               />
             </Link>
 
@@ -105,9 +100,11 @@ export default function Layout({ children, currentPageName }) {
                 <div className="flex flex-col h-full">
                   <div className="p-6 border-b">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 bg-gradient-to-br from-[#0047AB] to-[#0056D6] rounded-lg flex items-center justify-center">
-                        <BookOpen className="w-5 h-5 text-yellow-400" />
-                      </div>
+                      <img 
+                        src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6982a7e7e105946213d1eef2/4d6abf4ab_college_seal.png"
+                        alt="College Seal"
+                        className="w-10 h-10"
+                      />
                       <div>
                         <p className="font-serif text-[#0047AB] leading-tight">The Adept's College</p>
                         <p className="text-xs text-yellow-500">of Magicians</p>
@@ -163,9 +160,11 @@ export default function Layout({ children, currentPageName }) {
             {/* Brand */}
             <div className="md:col-span-1">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center">
-                  <BookOpen className="w-5 h-5 text-yellow-400" />
-                </div>
+                <img 
+                  src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6982a7e7e105946213d1eef2/4d6abf4ab_college_seal.png"
+                  alt="College Seal"
+                  className="w-10 h-10"
+                />
                 <div>
                   <p className="font-serif text-white leading-tight">The Adept's College</p>
                   <p className="text-xs text-yellow-400">of Magicians</p>

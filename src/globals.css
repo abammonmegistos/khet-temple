@@ -5,11 +5,11 @@ css
 
 @layer base {
   :root {
-    --cobalt-blue: #0047AB;
-    --cobalt-blue-light: #0056D6;
-    --cobalt-blue-dark: #003D99;
-    --yellow: #FCD34D;
-    --yellow-dark: #FBBF24;
+    --cobalt-blue: #2D2D6B;
+    --cobalt-blue-light: #3D3D7B;
+    --cobalt-blue-dark: #1D1D5B;
+    --yellow: #D4AF37;
+    --yellow-dark: #C4A027;
     
     --background: 0 0% 100%;
     --foreground: 222.2 84% 4.9%;
@@ -44,16 +44,24 @@ css
 }
 
 .college-title {
-  font-family: 'Georgia', 'Garamond', serif;
-  letter-spacing: 0.1em;
+  font-family: 'Playfair Display', 'Georgia', 'Garamond', serif;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   font-weight: 400;
 }
 
 .college-subtitle {
-  font-family: system-ui, -apple-system, sans-serif;
-  letter-spacing: 0.2em;
+  font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.25em;
   text-transform: uppercase;
   font-weight: 300;
-  font-size: 0.75rem;
+  font-size: 0.7rem;
+}
+
+body {
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Playfair Display', 'Georgia', serif;
 }
