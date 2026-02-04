@@ -233,7 +233,7 @@ export default function About() {
             backgroundImage: `url('https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6982a7e7e105946213d1eef2/03b1f6ef4_stockphoto_incenseburner.png')`
           }}
         />
-        <div className="max-w-4xl mx-auto">
+        <div className="relative z-10 max-w-4xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-serif text-[#2D1B4E] mb-4">
               Our Journey
