@@ -133,7 +133,7 @@ export default function About() {
                 <div 
                   className="absolute inset-0 bg-cover bg-center"
                   style={{
-                    backgroundImage: `url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&h=600&fit=crop')`
+                    backgroundImage: `url('https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6982a7e7e105946213d1eef2/2b2483aa1_stockphoto_lamp.png')`
                   }}
                 />
                 <div className="absolute inset-0 bg-gradient-to-br from-[#2D1B4E]/90 to-[#1E3A5F]/90" />
