@@ -66,12 +66,12 @@ export default function Home() {
                 a modern institution for an ancient tradition
               </p>
             
-            <p className="text-lg md:text-xl text-white/80 max-w-3xl mx-auto mb-10 leading-relaxed">
-              Providing esoteric education, clergy licensing, and connecting the public 
-              with trusted occult practitioners since our founding.
-            </p>
+              <p className="text-lg md:text-xl text-white/80 max-w-3xl mx-auto mb-10 leading-relaxed">
+                Providing esoteric education, clergy licensing, and connecting the public 
+                with trusted occult practitioners since our founding.
+              </p>
 
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button 
                 asChild
                 size="lg"
