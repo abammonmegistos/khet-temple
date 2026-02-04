@@ -51,7 +51,7 @@ export default function Home() {
             transition={{ duration: 0.8 }}
             className="inline-block"
           >
-            <div className="bg-[#0047AB]/40 backdrop-blur-sm px-12 py-16 rounded-lg">
+            <div className="bg-[#183ad6]/40 backdrop-blur-sm px-12 py-16 rounded-lg">
               <p className="college-subtitle text-white/90 mb-6">
                 FOR ESOTERIC, MAGICAL, AND OCCULTED MINDS
               </p>
@@ -75,7 +75,7 @@ export default function Home() {
               <Button 
                 asChild
                 size="lg"
-                className="bg-yellow-400 hover:bg-yellow-500 text-[#0047AB] font-semibold px-8 py-6 text-lg"
+                className="bg-[#f59e0b] hover:bg-[#f59e0b]/90 text-white font-semibold px-8 py-6 text-lg"
               >
                 <Link to={createPageUrl('About')}>
                   Explore Our Programs
@@ -96,7 +96,7 @@ export default function Home() {
                 asChild
                 size="lg"
                 variant="outline"
-                className="border-yellow-400/50 text-yellow-400 hover:bg-yellow-400/10 px-8 py-6 text-lg"
+                className="border-[#f59e0b]/50 text-[#f59e0b] hover:bg-[#f59e0b]/10 px-8 py-6 text-lg"
               >
                 <Link to={createPageUrl('Service')}>
                   Join a Service
@@ -114,7 +114,7 @@ export default function Home() {
           transition={{ repeat: Infinity, duration: 2 }}
         >
           <div className="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center pt-2">
-            <div className="w-1.5 h-3 bg-yellow-400 rounded-full" />
+            <div className="w-1.5 h-3 bg-[#f59e0b] rounded-full" />
           </div>
         </motion.div>
       </section>
@@ -126,20 +126,20 @@ export default function Home() {
             className="text-center mb-16"
             {...fadeIn}
           >
-            <h2 className="text-3xl md:text-5xl font-serif text-[#0047AB] mb-6">
+            <h2 className="text-3xl md:text-5xl font-serif text-[#183ad6] mb-6">
               Our Sacred Mission
             </h2>
-            <div className="w-24 h-1 bg-gradient-to-r from-yellow-400 to-[#0047AB] mx-auto mb-8" />
+            <div className="w-24 h-1 bg-gradient-to-r from-[#f59e0b] to-[#183ad6] mx-auto mb-8" />
           </motion.div>
 
           <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
             <Card className="bg-white border-none shadow-xl overflow-hidden group hover:shadow-2xl transition-shadow duration-500">
               <CardContent className="p-8">
-                <div className="w-16 h-16 bg-[#0047AB] rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-                  <BookOpen className="w-8 h-8 text-yellow-400" />
+                <div className="w-16 h-16 bg-[#183ad6] rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                  <BookOpen className="w-8 h-8 text-[#f59e0b]" />
                 </div>
-                <h3 className="text-2xl font-serif text-[#0047AB] mb-4">Public Education</h3>
-                <p className="text-[#4A4A4A] leading-relaxed">
+                <h3 className="text-2xl font-serif text-[#183ad6] mb-4">Public Education</h3>
+                <p className="text-[#3B3B3B] leading-relaxed">
                   Providing accessible, public-facing esoteric and magical education that honors 
                   the depth of the Western mystery tradition while making it approachable for modern seekers.
                 </p>
@@ -148,11 +148,11 @@ export default function Home() {
 
             <Card className="bg-white border-none shadow-xl overflow-hidden group hover:shadow-2xl transition-shadow duration-500">
               <CardContent className="p-8">
-                <div className="w-16 h-16 bg-[#0056D6] rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-                  <Shield className="w-8 h-8 text-yellow-400" />
+                <div className="w-16 h-16 bg-[#36348E] rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                  <Shield className="w-8 h-8 text-[#f59e0b]" />
                 </div>
-                <h3 className="text-2xl font-serif text-[#0047AB] mb-4">Clergy Licensing</h3>
-                <p className="text-[#4A4A4A] leading-relaxed">
+                <h3 className="text-2xl font-serif text-[#183ad6] mb-4">Clergy Licensing</h3>
+                <p className="text-[#3B3B3B] leading-relaxed">
                   Establishing standardized licensing for occult clergy, ensuring practitioners 
                   meet rigorous ethical and educational standards to serve their communities.
                 </p>
@@ -161,11 +161,11 @@ export default function Home() {
 
             <Card className="bg-white border-none shadow-xl overflow-hidden group hover:shadow-2xl transition-shadow duration-500">
               <CardContent className="p-8">
-                <div className="w-16 h-16 bg-[#0047AB] rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-                  <Users className="w-8 h-8 text-yellow-400" />
+                <div className="w-16 h-16 bg-[#183ad6] rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                  <Users className="w-8 h-8 text-[#f59e0b]" />
                 </div>
-                <h3 className="text-2xl font-serif text-[#0047AB] mb-4">Trusted Practitioners</h3>
-                <p className="text-[#4A4A4A] leading-relaxed">
+                <h3 className="text-2xl font-serif text-[#183ad6] mb-4">Trusted Practitioners</h3>
+                <p className="text-[#3B3B3B] leading-relaxed">
                   Creating a bridge between the public and verified occult practitioners, 
                   psychics, and magicians who have demonstrated their expertise and integrity.
                 </p>
@@ -174,11 +174,11 @@ export default function Home() {
 
             <Card className="bg-white border-none shadow-xl overflow-hidden group hover:shadow-2xl transition-shadow duration-500">
               <CardContent className="p-8">
-                <div className="w-16 h-16 bg-[#0056D6] rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-                  <GraduationCap className="w-8 h-8 text-yellow-400" />
+                <div className="w-16 h-16 bg-[#36348E] rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                  <GraduationCap className="w-8 h-8 text-[#f59e0b]" />
                 </div>
-                <h3 className="text-2xl font-serif text-[#0047AB] mb-4">Career Pathways</h3>
-                <p className="text-[#4A4A4A] leading-relaxed">
+                <h3 className="text-2xl font-serif text-[#183ad6] mb-4">Career Pathways</h3>
+                <p className="text-[#3B3B3B] leading-relaxed">
                   Opening doors to fulfilling careers in ministry, theology, spiritual counseling, 
                   alternative healing, magical crafting, content creation, and authorship.
                 </p>
@@ -189,7 +189,7 @@ export default function Home() {
       </section>
 
       {/* Pathways Section */}
-      <section className="py-24 px-6 bg-gradient-to-b from-[#0047AB] to-[#0056D6]">
+      <section className="py-24 px-6 bg-gradient-to-b from-[#183ad6] to-[#36348E]">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-5xl font-serif text-white mb-6">
@@ -209,10 +209,10 @@ export default function Home() {
                 transition={{ delay: index * 0.1 }}
                 className="group"
               >
-                <Card className="bg-white/5 border-yellow-400/20 backdrop-blur hover:bg-white/10 transition-all duration-300 h-full">
+                <Card className="bg-white/5 border-[#f59e0b]/20 backdrop-blur hover:bg-white/10 transition-all duration-300 h-full">
                   <CardContent className="p-6 text-center">
-                    <div className="w-14 h-14 bg-yellow-400/10 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:bg-yellow-400/20 transition-colors">
-                      <path.icon className="w-7 h-7 text-yellow-400" />
+                    <div className="w-14 h-14 bg-[#f59e0b]/10 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:bg-[#f59e0b]/20 transition-colors">
+                      <path.icon className="w-7 h-7 text-[#f59e0b]" />
                     </div>
                     <h3 className="text-xl font-serif text-white mb-2">{path.title}</h3>
                     <p className="text-white/60 text-sm">{path.desc}</p>
@@ -229,11 +229,11 @@ export default function Home() {
         <div className="max-w-5xl mx-auto">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="text-3xl md:text-5xl font-serif text-[#0047AB] mb-6">
+              <h2 className="text-3xl md:text-5xl font-serif text-[#183ad6] mb-6">
                 Our Vision for<br />the Future
               </h2>
-              <div className="w-24 h-1 bg-gradient-to-r from-yellow-400 to-[#0047AB] mb-8" />
-              <div className="space-y-6 text-[#4A4A4A]">
+              <div className="w-24 h-1 bg-gradient-to-r from-[#f59e0b] to-[#183ad6] mb-8" />
+              <div className="space-y-6 text-[#3B3B3B]">
                 <p className="text-lg leading-relaxed">
                   We envision a future where the magical tradition holds its rightful place 
                   alongside other respected religious and academic institutions.
@@ -261,14 +261,14 @@ export default function Home() {
               </div>
             </div>
             <div className="relative">
-              <div className="aspect-square bg-gradient-to-br from-[#0047AB] to-[#0056D6] rounded-3xl p-8 flex items-center justify-center">
+              <div className="aspect-square bg-gradient-to-br from-[#183ad6] to-[#36348E] rounded-3xl p-8 flex items-center justify-center">
                 <div className="text-center">
-                  <div className="w-32 h-32 border-2 border-yellow-400/30 rounded-full flex items-center justify-center mx-auto mb-6 relative">
-                    <div className="w-24 h-24 border border-yellow-400/50 rounded-full flex items-center justify-center">
-                      <Sparkles className="w-12 h-12 text-yellow-400" />
+                  <div className="w-32 h-32 border-2 border-[#f59e0b]/30 rounded-full flex items-center justify-center mx-auto mb-6 relative">
+                    <div className="w-24 h-24 border border-[#f59e0b]/50 rounded-full flex items-center justify-center">
+                      <Sparkles className="w-12 h-12 text-[#f59e0b]" />
                     </div>
-                    <div className="absolute -top-2 -right-2 w-8 h-8 bg-yellow-400 rounded-full flex items-center justify-center">
-                      <Star className="w-4 h-4 text-[#0047AB]" />
+                    <div className="absolute -top-2 -right-2 w-8 h-8 bg-[#f59e0b] rounded-full flex items-center justify-center">
+                      <Star className="w-4 h-4 text-white" />
                     </div>
                   </div>
                   <p className="text-white/80 font-serif text-xl italic">
@@ -282,7 +282,7 @@ export default function Home() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 px-6 bg-[#0047AB]">
+      <section className="py-20 px-6 bg-[#183ad6]">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl md:text-4xl font-serif text-white mb-6">
             Begin Your Journey
@@ -295,7 +295,7 @@ export default function Home() {
             <Button 
               asChild
               size="lg"
-              className="bg-yellow-400 hover:bg-yellow-500 text-[#0047AB] font-semibold px-8"
+              className="bg-[#f59e0b] hover:bg-[#f59e0b]/90 text-white font-semibold px-8"
             >
               <Link to={createPageUrl('Service')}>
                 Join Our Community
