@@ -14,7 +14,7 @@ import {
   Star,
   ChevronRight,
   Building,
-  User,
+  Triangle,
   Sparkles,
   Heart,
   History
@@ -290,7 +290,7 @@ export default function About() {
       {/* CTA */}
       <section className="py-20 px-6 bg-[#252525]">
         <div className="max-w-4xl mx-auto text-center">
-          <User className="w-12 h-12 text-[#C9A227] mx-auto mb-6" />
+          <Triangle className="w-12 h-12 text-[#C9A227] mx-auto mb-6 fill-[#C9A227]" />
           <h2 className="text-3xl md:text-4xl font-serif text-white mb-6">
             Join Our Mission
           </h2>
