@@ -226,11 +226,13 @@ export default function About() {
       </section>
 
       {/* Timeline */}
-      <section className="relative py-20 px-6 bg-white">
+      <section className="relative py-20 px-6 bg-white overflow-hidden">
         <div 
-          className="absolute inset-0 bg-cover bg-center opacity-20"
+          className="absolute inset-0 bg-center opacity-20 pointer-events-none"
           style={{
-            backgroundImage: `url('https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6982a7e7e105946213d1eef2/03b1f6ef4_stockphoto_incenseburner.png')`
+            backgroundImage: `url('https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6982a7e7e105946213d1eef2/03b1f6ef4_stockphoto_incenseburner.png')`,
+            backgroundSize: 'cover',
+            backgroundRepeat: 'no-repeat'
           }}
         />
         <div className="relative z-10 max-w-4xl mx-auto">
