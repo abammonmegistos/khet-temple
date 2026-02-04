@@ -57,6 +57,7 @@ import LiveGrimoire from './pages/LiveGrimoire';
 import Patrons from './pages/Patrons';
 import Service from './pages/Service';
 import Events from './pages/Events';
+import EventManager from './pages/EventManager';
 import __Layout from './Layout.jsx';
 
 
@@ -71,6 +72,7 @@ export const PAGES = {
     "Patrons": Patrons,
     "Service": Service,
     "Events": Events,
+    "EventManager": EventManager,
 }
 
 export const pagesConfig = {

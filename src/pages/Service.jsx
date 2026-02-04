@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '../utils';
+import { base44 } from '@/api/base44Client';
+import { useQuery } from '@tanstack/react-query';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -21,42 +23,32 @@ import {
   Heart,
   Star,
   Moon,
-  Sun
+  Sun,
+  BookOpen,
+  Church,
+  Sparkles
 } from 'lucide-react';
+import { format, isFuture } from 'date-fns';
 
 export default function Service() {
   const [email, setEmail] = useState('');
 
-  const upcomingEvents = [
-    {
-      title: "Full Moon Ritual",
-      date: "February 12, 2026",
-      time: "8:00 PM EST",
-      type: "Ritual Service",
-      icon: Moon
-    },
-    {
-      title: "Imbolc Celebration",
-      date: "February 1, 2026",
-      time: "7:00 PM EST",
-      type: "Sabbat Service",
-      icon: Sun
-    },
-    {
-      title: "Weekly Magical Mass",
-      date: "Every Sunday",
-      time: "11:00 AM EST",
-      type: "Regular Service",
-      icon: Star
-    },
-    {
-      title: "New Moon Working",
-      date: "February 27, 2026",
-      time: "9:00 PM EST",
-      type: "Ritual Service",
-      icon: Moon
-    }
-  ];
+  const { data: allEvents = [] } = useQuery({
+    queryKey: ['events-service'],
+    queryFn: () => base44.entities.Event.list('-event_date')
+  });
+
+  const upcomingEvents = allEvents
+    .filter(event => isFuture(new Date(event.event_date)))
+    .slice(0, 4);
+
+  const eventTypeIcons = {
+    workshop: BookOpen,
+    lecture: Sparkles,
+    ritual: Church,
+    ceremony: Church,
+    gathering: Users
+  };
 
   const resources = [
     {
@@ -251,38 +243,48 @@ export default function Service() {
 
             <TabsContent value="events">
               <div className="grid md:grid-cols-2 gap-6">
-                {upcomingEvents.map((event, index) => (
-                  <motion.div
-                    key={event.title}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.1 }}
-                  >
-                    <Card className="border-none shadow-md hover:shadow-lg transition-shadow">
-                      <CardContent className="p-6">
-                        <div className="flex items-start gap-4">
-                          <div className="w-12 h-12 bg-[#2D1B4E] rounded-xl flex items-center justify-center flex-shrink-0">
-                            <event.icon className="w-6 h-6 text-[#C9A227]" />
-                          </div>
-                          <div className="flex-1">
-                            <Badge className="bg-[#C9A227]/10 text-[#C9A227] mb-2">{event.type}</Badge>
-                            <h3 className="text-xl font-serif text-[#2D1B4E] mb-2">{event.title}</h3>
-                            <div className="flex items-center gap-4 text-[#4A4A4A] text-sm">
-                              <span className="flex items-center gap-1">
-                                <Calendar className="w-4 h-4" />
-                                {event.date}
-                              </span>
-                              <span className="flex items-center gap-1">
-                                <Clock className="w-4 h-4" />
-                                {event.time}
-                              </span>
+                {upcomingEvents.length === 0 ? (
+                  <div className="col-span-2 text-center py-12">
+                    <Calendar className="w-16 h-16 text-gray-300 mx-auto mb-4" />
+                    <p className="text-[#4A4A4A]">No upcoming events scheduled</p>
+                  </div>
+                ) : (
+                  upcomingEvents.map((event, index) => {
+                    const EventIcon = eventTypeIcons[event.event_type] || Sparkles;
+                    return (
+                      <motion.div
+                        key={event.id}
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: index * 0.1 }}
+                      >
+                        <Card className="border-none shadow-md hover:shadow-lg transition-shadow">
+                          <CardContent className="p-6">
+                            <div className="flex items-start gap-4">
+                              <div className="w-12 h-12 bg-[#2D1B4E] rounded-xl flex items-center justify-center flex-shrink-0">
+                                <EventIcon className="w-6 h-6 text-[#C9A227]" />
+                              </div>
+                              <div className="flex-1">
+                                <Badge className="bg-[#C9A227]/10 text-[#C9A227] mb-2">{event.event_type}</Badge>
+                                <h3 className="text-xl font-serif text-[#2D1B4E] mb-2">{event.title}</h3>
+                                <div className="flex items-center gap-4 text-[#4A4A4A] text-sm">
+                                  <span className="flex items-center gap-1">
+                                    <Calendar className="w-4 h-4" />
+                                    {format(new Date(event.event_date), 'MMM d, yyyy')}
+                                  </span>
+                                  <span className="flex items-center gap-1">
+                                    <Clock className="w-4 h-4" />
+                                    {format(new Date(event.event_date), 'h:mm a')}
+                                  </span>
+                                </div>
+                              </div>
                             </div>
-                          </div>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  </motion.div>
-                ))}
+                          </CardContent>
+                        </Card>
+                      </motion.div>
+                    );
+                  })
+                )}
               </div>
             </TabsContent>
 
