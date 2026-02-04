@@ -224,7 +224,7 @@ export default function About() {
         <div 
           className="absolute inset-0 bg-center opacity-20 pointer-events-none"
           style={{
-            backgroundImage: `url('https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6982a7e7e105946213d1eef2/03b1f6ef4_stockphoto_incenseburner.png')`,
+            backgroundImage: `url('https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6982a7e7e105946213d1eef2/dbddd2b63_stockphoto_incenseburner.png')`,
             backgroundSize: 'cover',
             backgroundRepeat: 'no-repeat'
           }}
