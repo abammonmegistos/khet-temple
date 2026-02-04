@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '../utils';
+import { base44 } from '@/api/base44Client';
+import { useQuery } from '@tanstack/react-query';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -18,114 +20,28 @@ import {
   Flame,
   Gem,
   Package,
-  Filter
+  Filter,
+  Loader2
 } from 'lucide-react';
 
 export default function Bazaar() {
   const [searchQuery, setSearchQuery] = useState('');
+  const [activeCategory, setActiveCategory] = useState('all');
 
-  const categories = [
-    { id: 'all', label: 'All Items', icon: ShoppingBag },
-    { id: 'ingredients', label: 'Ingredients', icon: Sparkles },
-    { id: 'talismans', label: 'Talismans', icon: Gem },
-    { id: 'ritual', label: 'Ritual Objects', icon: Flame },
-    { id: 'books', label: 'Books', icon: BookOpen },
-    { id: 'kits', label: 'Spell Kits', icon: Package }
-  ];
-
-  const products = [
-    {
-      id: 1,
-      name: "Planetary Incense Collection",
-      category: "ingredients",
-      price: 45.00,
-      rating: 4.9,
-      reviews: 127,
-      image: "https://images.unsplash.com/photo-1602584386319-fa8eb4361c2c?w=400&h=400&fit=crop",
-      badge: "Best Seller",
-      description: "Seven planetary incenses for ceremonial work"
-    },
-    {
-      id: 2,
-      name: "Hand-Carved Pentacle Talisman",
-      category: "talismans",
-      price: 125.00,
-      rating: 5.0,
-      reviews: 48,
-      image: "https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=400&h=400&fit=crop",
-      badge: "Artisan Made",
-      description: "Sterling silver pentacle with consecration ritual"
-    },
-    {
-      id: 3,
-      name: "Ceremonial Chalice",
-      category: "ritual",
-      price: 85.00,
-      rating: 4.8,
-      reviews: 63,
-      image: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=400&fit=crop",
-      description: "Brass chalice for ritual libations"
-    },
-    {
-      id: 4,
-      name: "The Complete Golden Dawn System",
-      category: "books",
-      price: 65.00,
-      rating: 4.9,
-      reviews: 215,
-      image: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&h=400&fit=crop",
-      badge: "Essential",
-      description: "Comprehensive guide to ceremonial magick"
-    },
-    {
-      id: 5,
-      name: "Prosperity Spell Kit",
-      category: "kits",
-      price: 35.00,
-      rating: 4.7,
-      reviews: 89,
-      image: "https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?w=400&h=400&fit=crop",
-      badge: "New",
-      description: "Complete kit with instructions and materials"
-    },
-    {
-      id: 6,
-      name: "Black Obsidian Scrying Mirror",
-      category: "ritual",
-      price: 95.00,
-      rating: 4.9,
-      reviews: 76,
-      image: "https://images.unsplash.com/photo-1551034549-befb91b260e0?w=400&h=400&fit=crop",
-      description: "Polished obsidian for divination work"
-    },
-    {
-      id: 7,
-      name: "Ritual Herb Collection",
-      category: "ingredients",
-      price: 55.00,
-      rating: 4.8,
-      reviews: 142,
-      image: "https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?w=400&h=400&fit=crop",
-      description: "12 essential magical herbs, ethically sourced"
-    },
-    {
-      id: 8,
-      name: "Enochian Magic Primer",
-      category: "books",
-      price: 45.00,
-      rating: 4.6,
-      reviews: 58,
-      image: "https://images.unsplash.com/photo-1516979187457-637abb4f9353?w=400&h=400&fit=crop",
-      description: "Introduction to angelic communication"
+  const { data: shopifyData, isLoading, error } = useQuery({
+    queryKey: ['shopify-products'],
+    queryFn: async () => {
+      const response = await base44.functions.invoke('getShopifyProducts', {});
+      return response.data;
     }
-  ];
+  });
+
+  const products = shopifyData?.products || [];
 
   const filteredProducts = products.filter(product =>
-    product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    product.description.toLowerCase().includes(searchQuery.toLowerCase())
+    product.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    (product.description && product.description.toLowerCase().includes(searchQuery.toLowerCase()))
   );
-
-  const [activeCategory, setActiveCategory] = useState('all');
 
   const displayProducts = activeCategory === 'all' 
     ? filteredProducts 
@@ -181,97 +97,97 @@ export default function Bazaar() {
         </div>
       </section>
 
-      {/* Category Tabs */}
-      <section className="py-8 px-6 bg-white border-b sticky top-0 z-20">
-        <div className="max-w-6xl mx-auto">
-          <Tabs value={activeCategory} onValueChange={setActiveCategory}>
-            <TabsList className="flex flex-wrap justify-start gap-2 bg-transparent h-auto p-0">
-              {categories.map((cat) => (
-                <TabsTrigger
-                  key={cat.id}
-                  value={cat.id}
-                  className="flex items-center gap-2 px-4 py-2 rounded-full data-[state=active]:bg-[#2D1B4E] data-[state=active]:text-white border border-transparent data-[state=inactive]:border-gray-200 data-[state=inactive]:bg-white"
-                >
-                  <cat.icon className="w-4 h-4" />
-                  {cat.label}
-                </TabsTrigger>
-              ))}
-            </TabsList>
-          </Tabs>
-        </div>
-      </section>
-
       {/* Products Grid */}
       <section className="py-12 px-6 bg-[#FAF8F5]">
         <div className="max-w-6xl mx-auto">
-          <div className="flex items-center justify-between mb-8">
-            <p className="text-[#4A4A4A]">
-              Showing {displayProducts.length} products
-            </p>
-            <Button variant="outline" className="border-gray-200">
-              <Filter className="w-4 h-4 mr-2" />
-              Filter
-            </Button>
-          </div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {displayProducts.map((product, index) => (
-              <motion.div
-                key={product.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.05 }}
-              >
-                <Card className="border-none shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden group h-full">
-                  <div className="relative aspect-square overflow-hidden">
-                    <img 
-                      src={product.image}
-                      alt={product.name}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    {product.badge && (
-                      <Badge className="absolute top-3 left-3 bg-[#C9A227] text-white">
-                        {product.badge}
-                      </Badge>
-                    )}
-                    <button className="absolute top-3 right-3 w-10 h-10 bg-white/90 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-white">
-                      <Heart className="w-5 h-5 text-[#2D1B4E]" />
-                    </button>
-                  </div>
-                  <CardContent className="p-5">
-                    <h3 className="font-medium text-[#2D1B4E] mb-1 line-clamp-1 group-hover:text-[#C9A227] transition-colors">
-                      {product.name}
-                    </h3>
-                    <p className="text-sm text-[#4A4A4A] mb-3 line-clamp-1">
-                      {product.description}
-                    </p>
-                    <div className="flex items-center gap-2 mb-4">
-                      <div className="flex items-center gap-1">
-                        <Star className="w-4 h-4 text-[#C9A227] fill-[#C9A227]" />
-                        <span className="text-sm font-medium text-[#2D1B4E]">{product.rating}</span>
-                      </div>
-                      <span className="text-sm text-[#4A4A4A]">({product.reviews})</span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span className="text-xl font-serif text-[#2D1B4E]">
-                        ${product.price.toFixed(2)}
-                      </span>
-                      <Button size="sm" className="bg-[#2D1B4E] hover:bg-[#1E3A5F] text-white">
-                        Add to Cart
-                      </Button>
-                    </div>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
-          </div>
-
-          {displayProducts.length === 0 && (
+          {isLoading ? (
             <div className="text-center py-16">
-              <ShoppingBag className="w-16 h-16 text-[#C9A227]/30 mx-auto mb-4" />
-              <h3 className="text-xl font-serif text-[#2D1B4E] mb-2">No products found</h3>
-              <p className="text-[#4A4A4A]">Try adjusting your search or filter criteria</p>
+              <Loader2 className="w-12 h-12 text-[#C9A227] animate-spin mx-auto mb-4" />
+              <p className="text-[#4A4A4A]">Loading products...</p>
             </div>
+          ) : error ? (
+            <div className="text-center py-16">
+              <ShoppingBag className="w-16 h-16 text-red-300 mx-auto mb-4" />
+              <h3 className="text-xl font-serif text-[#2D1B4E] mb-2">Failed to load products</h3>
+              <p className="text-[#4A4A4A]">Please check your Shopify connection settings</p>
+            </div>
+          ) : (
+            <>
+              <div className="flex items-center justify-between mb-8">
+                <p className="text-[#4A4A4A]">
+                  Showing {filteredProducts.length} products
+                </p>
+              </div>
+
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                {filteredProducts.map((product, index) => (
+                  <motion.div
+                    key={product.id}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ delay: index * 0.05 }}
+                  >
+                    <Card className="border-none shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden group h-full">
+                      <div className="relative aspect-square overflow-hidden bg-gray-100">
+                        {product.image ? (
+                          <img 
+                            src={product.image}
+                            alt={product.title}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          />
+                        ) : (
+                          <div className="w-full h-full flex items-center justify-center">
+                            <ShoppingBag className="w-16 h-16 text-gray-300" />
+                          </div>
+                        )}
+                        {product.tags.includes('best-seller') && (
+                          <Badge className="absolute top-3 left-3 bg-[#C9A227] text-white">
+                            Best Seller
+                          </Badge>
+                        )}
+                      </div>
+                      <CardContent className="p-5">
+                        <h3 className="font-medium text-[#2D1B4E] mb-1 line-clamp-2 group-hover:text-[#C9A227] transition-colors">
+                          {product.title}
+                        </h3>
+                        {product.vendor && (
+                          <p className="text-xs text-[#4A4A4A] mb-2">{product.vendor}</p>
+                        )}
+                        <div className="flex items-center justify-between mt-4">
+                          <div>
+                            <span className="text-xl font-serif text-[#2D1B4E]">
+                              ${parseFloat(product.price).toFixed(2)}
+                            </span>
+                            {product.compareAtPrice && parseFloat(product.compareAtPrice) > parseFloat(product.price) && (
+                              <span className="text-sm text-gray-400 line-through ml-2">
+                                ${parseFloat(product.compareAtPrice).toFixed(2)}
+                              </span>
+                            )}
+                          </div>
+                          <Button 
+                            size="sm" 
+                            className="bg-[#2D1B4E] hover:bg-[#1E3A5F] text-white"
+                            asChild
+                          >
+                            <a href={product.shopifyUrl} target="_blank" rel="noopener noreferrer">
+                              View
+                            </a>
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </motion.div>
+                ))}
+              </div>
+
+              {filteredProducts.length === 0 && !isLoading && (
+                <div className="text-center py-16">
+                  <ShoppingBag className="w-16 h-16 text-[#C9A227]/30 mx-auto mb-4" />
+                  <h3 className="text-xl font-serif text-[#2D1B4E] mb-2">No products found</h3>
+                  <p className="text-[#4A4A4A]">Try adjusting your search criteria</p>
+                </div>
+              )}
+            </>
           )}
         </div>
       </section>

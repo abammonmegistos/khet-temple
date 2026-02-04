@@ -52,12 +52,12 @@ import Bazaar from './pages/Bazaar';
 import Clergy from './pages/Clergy';
 import Contact from './pages/Contact';
 import Discovrse from './pages/Discovrse';
+import EventManager from './pages/EventManager';
+import Events from './pages/Events';
 import Home from './pages/Home';
 import LiveGrimoire from './pages/LiveGrimoire';
 import Patrons from './pages/Patrons';
 import Service from './pages/Service';
-import Events from './pages/Events';
-import EventManager from './pages/EventManager';
 import __Layout from './Layout.jsx';
 
 
@@ -67,12 +67,12 @@ export const PAGES = {
     "Clergy": Clergy,
     "Contact": Contact,
     "Discovrse": Discovrse,
+    "EventManager": EventManager,
+    "Events": Events,
     "Home": Home,
     "LiveGrimoire": LiveGrimoire,
     "Patrons": Patrons,
     "Service": Service,
-    "Events": Events,
-    "EventManager": EventManager,
 }
 
 export const pagesConfig = {
