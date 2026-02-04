@@ -142,7 +142,7 @@ export default function About() {
                     backgroundImage: `url('https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6982a7e7e105946213d1eef2/0b4cc271f_stockphoto_magiccircle.png')`
                   }}
                 />
-                <div className="absolute inset-0 bg-gradient-to-br from-[#2D1B4E]/90 to-[#1E3A5F]/90" />
+                <div className="absolute inset-0 bg-gradient-to-br from-[#2D1B4E]/15 to-[#1E3A5F]/15" />
                 <CardContent className="relative z-10 p-8">
                   <Sparkles className="w-12 h-12 text-[#C9A227] mb-6" />
                   <h3 className="text-2xl font-serif text-white mb-4">
