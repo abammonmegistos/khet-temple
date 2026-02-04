@@ -310,8 +310,7 @@ export default function Discovrse() {
             </Button>
             <Button 
               size="lg"
-              variant="outline"
-              className="border-white/30 text-white hover:bg-white/10 px-8"
+              className="bg-[#C9A227] hover:bg-[#B8922A] text-[#2D1B4E] font-semibold px-8"
               onClick={() => window.open('https://discovrse.com', '_blank')}
             >
               Visit Website
