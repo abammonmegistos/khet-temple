@@ -136,12 +136,15 @@ export default function Service() {
                 Next Service: Sunday 11 AM
               </Button>
               <Button 
+                asChild
                 size="lg"
                 variant="outline"
                 className="border-white/30 text-white hover:bg-white/10 px-8 py-6 text-lg"
               >
-                <Bell className="mr-2 w-5 h-5" />
-                Get Reminders
+                <Link to={createPageUrl('Events')}>
+                  <Calendar className="mr-2 w-5 h-5" />
+                  View All Events
+                </Link>
               </Button>
             </div>
             </div>
