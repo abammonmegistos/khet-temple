@@ -240,20 +240,20 @@ export default function Home() {
                 </p>
                 <ul className="space-y-4">
                   <li className="flex items-start gap-3">
-                    <div className="w-6 h-6 bg-yellow-400 rounded-full flex items-center justify-center mt-1 flex-shrink-0">
-                      <Star className="w-3 h-3 text-[#0047AB]" />
+                    <div className="w-6 h-6 bg-[#f59e0b] rounded-full flex items-center justify-center mt-1 flex-shrink-0">
+                      <Star className="w-3 h-3 text-white" />
                     </div>
                     <span>State-accredited theological seminary for esoteric studies</span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <div className="w-6 h-6 bg-yellow-400 rounded-full flex items-center justify-center mt-1 flex-shrink-0">
-                      <Star className="w-3 h-3 text-[#0047AB]" />
+                    <div className="w-6 h-6 bg-[#f59e0b] rounded-full flex items-center justify-center mt-1 flex-shrink-0">
+                      <Star className="w-3 h-3 text-white" />
                     </div>
                     <span>Network of trained, licensed clergy serving communities worldwide</span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <div className="w-6 h-6 bg-yellow-400 rounded-full flex items-center justify-center mt-1 flex-shrink-0">
-                      <Star className="w-3 h-3 text-[#0047AB]" />
+                    <div className="w-6 h-6 bg-[#f59e0b] rounded-full flex items-center justify-center mt-1 flex-shrink-0">
+                      <Star className="w-3 h-3 text-white" />
                     </div>
                     <span>Public institutional magical temples offering regular services</span>
                   </li>
