@@ -9,12 +9,15 @@ Deno.serve(async (req) => {
             return Response.json({ error: 'Unauthorized' }, { status: 401 });
         }
 
-        const shopifyDomain = Deno.env.get("SHOPIFY_STORE_DOMAIN");
+        let shopifyDomain = Deno.env.get("SHOPIFY_STORE_DOMAIN");
         const accessToken = Deno.env.get("SHOPIFY_ACCESS_TOKEN");
 
         if (!shopifyDomain || !accessToken) {
             return Response.json({ error: 'Shopify credentials not configured' }, { status: 500 });
         }
+
+        // Clean the domain - remove any protocol and trailing slashes
+        shopifyDomain = shopifyDomain.replace(/^https?:\/\//, '').replace(/\/$/, '');
 
         const response = await fetch(`https://${shopifyDomain}/admin/api/2024-10/products.json`, {
             headers: {
