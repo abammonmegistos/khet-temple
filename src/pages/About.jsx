@@ -289,8 +289,7 @@ export default function About() {
             <Button 
               asChild
               size="lg"
-              variant="outline"
-              className="border-white/30 text-white hover:bg-white/10 px-8"
+              className="bg-[#C9A227] hover:bg-[#B8922A] text-[#2D1B4E] font-semibold px-8"
             >
               <Link to={createPageUrl('Patrons')}>
                 Support Our Work
