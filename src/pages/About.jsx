@@ -148,7 +148,7 @@ export default function About() {
                   <h3 className="text-2xl font-serif text-white mb-4">
                     What We Provide
                   </h3>
-                  <ul className="space-y-4">
+                  <ul className="space-y-4 bg-[#1a3f8f]/10 rounded-lg p-4">
                     <li className="flex items-start gap-3 text-white/80">
                       <Star className="w-5 h-5 text-[#C9A227] flex-shrink-0 mt-1" />
                       <span>Accessible esoteric education for all levels</span>
