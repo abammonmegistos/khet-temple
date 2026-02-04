@@ -47,6 +47,7 @@
  *
  * The mainPage value must match a key in the PAGES object exactly.
  */
+import About from './pages/About';
 import Bazaar from './pages/Bazaar';
 import Clergy from './pages/Clergy';
 import Contact from './pages/Contact';
@@ -55,11 +56,11 @@ import Home from './pages/Home';
 import LiveGrimoire from './pages/LiveGrimoire';
 import Patrons from './pages/Patrons';
 import Service from './pages/Service';
-import About from './pages/About';
 import __Layout from './Layout.jsx';
 
 
 export const PAGES = {
+    "About": About,
     "Bazaar": Bazaar,
     "Clergy": Clergy,
     "Contact": Contact,
@@ -68,7 +69,6 @@ export const PAGES = {
     "LiveGrimoire": LiveGrimoire,
     "Patrons": Patrons,
     "Service": Service,
-    "About": About,
 }
 
 export const pagesConfig = {
