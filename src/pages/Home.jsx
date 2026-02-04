@@ -264,7 +264,12 @@ export default function Home() {
               </div>
             </div>
             <div className="relative">
-              <div className="aspect-square bg-gradient-to-br from-[#1a3f8f] to-[#2451b0] rounded-3xl p-8 flex items-center justify-center">
+              <div 
+                className="aspect-square bg-gradient-to-br from-[#1a3f8f] to-[#2451b0] rounded-3xl p-8 flex items-center justify-center bg-cover bg-center"
+                style={{
+                  backgroundImage: `url('https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6982a7e7e105946213d1eef2/2b2483aa1_stockphoto_lamp.png')`
+                }}
+              >
                 <div className="text-center">
                   <div className="w-32 h-32 border-2 border-[#d4a044]/30 rounded-full flex items-center justify-center mx-auto mb-6 relative">
                     <div className="w-24 h-24 border border-[#d4a044]/50 rounded-full flex items-center justify-center">
