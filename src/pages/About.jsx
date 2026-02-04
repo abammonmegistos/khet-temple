@@ -226,7 +226,13 @@ export default function About() {
       </section>
 
       {/* Timeline */}
-      <section className="py-20 px-6 bg-white">
+      <section className="relative py-20 px-6 bg-white">
+        <div 
+          className="absolute inset-0 bg-cover bg-center opacity-20"
+          style={{
+            backgroundImage: `url('https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6982a7e7e105946213d1eef2/03b1f6ef4_stockphoto_incenseburner.png')`
+          }}
+        />
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-serif text-[#2D1B4E] mb-4">
