@@ -24,7 +24,7 @@ export default function Home() {
   };
 
   const pathways = [
-    { icon: Church, title: "Ministry", desc: "Serve as licensed occult clergy" },
+    { icon: User, title: "Ministry", desc: "Serve as licensed occult clergy" },
     { icon: GraduationCap, title: "Theology", desc: "Academic esoteric studies" },
     { icon: Users, title: "Spiritual Counseling", desc: "Guide seekers on their path" },
     { icon: Sparkles, title: "Alternative Healing", desc: "Holistic magical practices" },
@@ -67,8 +67,7 @@ export default function Home() {
               </p>
             
               <p className="text-lg md:text-xl text-white/80 max-w-3xl mx-auto mb-10 leading-relaxed">
-                Providing esoteric education, clergy licensing, and connecting the public 
-                with trusted occult practitioners since our founding.
+                A modern institution for an ancient tradition.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -85,8 +84,7 @@ export default function Home() {
               <Button 
                 asChild
                 size="lg"
-                variant="outline"
-                className="border-white/30 text-white hover:bg-white/10 px-8 py-6 text-lg"
+                className="bg-[#d4a044] hover:bg-[#c2903a] text-white font-semibold px-8 py-6 text-lg"
               >
                 <Link to={createPageUrl('Patrons')}>
                   Support Our Mission
@@ -95,8 +93,7 @@ export default function Home() {
               <Button 
                 asChild
                 size="lg"
-                variant="outline"
-                className="border-[#d4a044]/50 text-[#d4a044] hover:bg-[#d4a044]/10 px-8 py-6 text-lg"
+                className="bg-[#d4a044] hover:bg-[#c2903a] text-white font-semibold px-8 py-6 text-lg"
               >
                 <Link to={createPageUrl('Service')}>
                   Join a Service
@@ -225,8 +222,14 @@ export default function Home() {
       </section>
 
       {/* Vision Section */}
-      <section className="py-24 px-6 bg-[#FAF8F5]">
-        <div className="max-w-5xl mx-auto">
+      <section className="relative py-24 px-6 bg-[#FAF8F5] overflow-hidden">
+        <div 
+          className="absolute inset-0 bg-cover bg-center opacity-10"
+          style={{
+            backgroundImage: `url('https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1200&h=800&fit=crop')`
+          }}
+        />
+        <div className="relative z-10 max-w-5xl mx-auto">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>
               <h2 className="text-3xl md:text-5xl font-serif text-[#1a3f8f] mb-6">
@@ -240,19 +243,19 @@ export default function Home() {
                 </p>
                 <ul className="space-y-4">
                   <li className="flex items-start gap-3">
-                    <div className="w-6 h-6 bg-[#f59e0b] rounded-full flex items-center justify-center mt-1 flex-shrink-0">
+                    <div className="w-6 h-6 bg-[#d4a044] rounded-full flex items-center justify-center mt-1 flex-shrink-0">
                       <Star className="w-3 h-3 text-white" />
                     </div>
                     <span>State-accredited theological seminary for esoteric studies</span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <div className="w-6 h-6 bg-[#f59e0b] rounded-full flex items-center justify-center mt-1 flex-shrink-0">
+                    <div className="w-6 h-6 bg-[#d4a044] rounded-full flex items-center justify-center mt-1 flex-shrink-0">
                       <Star className="w-3 h-3 text-white" />
                     </div>
                     <span>Network of trained, licensed clergy serving communities worldwide</span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <div className="w-6 h-6 bg-[#f59e0b] rounded-full flex items-center justify-center mt-1 flex-shrink-0">
+                    <div className="w-6 h-6 bg-[#d4a044] rounded-full flex items-center justify-center mt-1 flex-shrink-0">
                       <Star className="w-3 h-3 text-white" />
                     </div>
                     <span>Public institutional magical temples offering regular services</span>
@@ -304,8 +307,7 @@ export default function Home() {
             <Button 
               asChild
               size="lg"
-              variant="outline"
-              className="border-white/30 text-white hover:bg-white/10 px-8"
+              className="bg-[#d4a044] hover:bg-[#c2903a] text-white font-semibold px-8"
             >
               <Link to={createPageUrl('Contact')}>
                 Get in Touch
