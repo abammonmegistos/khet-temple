@@ -46,12 +46,12 @@ export default function Layout({ children, currentPageName }) {
           <div className="flex items-center justify-between h-16 md:h-20">
             {/* Logo */}
             <Link to={createPageUrl('Home')} className="flex items-center gap-3">
-              <div className="w-10 h-10 md:w-12 md:h-12 bg-gradient-to-br from-[#2D1B4E] to-[#1E3A5F] rounded-lg flex items-center justify-center">
-                <BookOpen className="w-5 h-5 md:w-6 md:h-6 text-[#C9A227]" />
+              <div className="w-10 h-10 md:w-12 md:h-12 bg-gradient-to-br from-[#0047AB] to-[#0056D6] rounded-lg flex items-center justify-center">
+                <BookOpen className="w-5 h-5 md:w-6 md:h-6 text-yellow-400" />
               </div>
               <div className="hidden sm:block">
-                <p className="font-serif text-[#2D1B4E] text-lg leading-tight">The Adept's College</p>
-                <p className="text-xs text-[#C9A227] tracking-wide">of Magicians</p>
+                <p className="font-serif text-[#0047AB] text-lg leading-tight">The Adept's College</p>
+                <p className="text-xs text-yellow-500 tracking-wide">of Magicians</p>
               </div>
             </Link>
 
@@ -63,8 +63,8 @@ export default function Layout({ children, currentPageName }) {
                   to={createPageUrl(item.href)}
                   className={`px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
                     isActive(item.href)
-                      ? 'text-[#C9A227] bg-[#C9A227]/10'
-                      : 'text-[#4A4A4A] hover:text-[#2D1B4E] hover:bg-gray-50'
+                      ? 'text-yellow-600 bg-yellow-50'
+                      : 'text-[#4A4A4A] hover:text-[#0047AB] hover:bg-gray-50'
                   }`}
                 >
                   {item.name}
@@ -76,13 +76,13 @@ export default function Layout({ children, currentPageName }) {
             <div className="hidden lg:flex items-center gap-3">
               <Link
                 to={createPageUrl('Contact')}
-                className="text-sm font-medium text-[#4A4A4A] hover:text-[#2D1B4E] transition-colors"
+                className="text-sm font-medium text-[#4A4A4A] hover:text-[#0047AB] transition-colors"
               >
                 Contact
               </Link>
               <Button 
                 asChild
-                className="bg-[#C9A227] hover:bg-[#B8922A] text-[#2D1B4E] font-semibold"
+                className="bg-yellow-400 hover:bg-yellow-500 text-[#0047AB] font-semibold"
               >
                 <Link to={createPageUrl('Patrons')}>
                   <Heart className="w-4 h-4 mr-2" />
@@ -95,19 +95,19 @@ export default function Layout({ children, currentPageName }) {
             <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
               <SheetTrigger asChild className="lg:hidden">
                 <Button variant="ghost" size="icon">
-                  <Menu className="w-6 h-6 text-[#2D1B4E]" />
+                  <Menu className="w-6 h-6 text-[#0047AB]" />
                 </Button>
               </SheetTrigger>
               <SheetContent side="right" className="w-80 p-0">
                 <div className="flex flex-col h-full">
                   <div className="p-6 border-b">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 bg-gradient-to-br from-[#2D1B4E] to-[#1E3A5F] rounded-lg flex items-center justify-center">
-                        <BookOpen className="w-5 h-5 text-[#C9A227]" />
+                      <div className="w-10 h-10 bg-gradient-to-br from-[#0047AB] to-[#0056D6] rounded-lg flex items-center justify-center">
+                        <BookOpen className="w-5 h-5 text-yellow-400" />
                       </div>
                       <div>
-                        <p className="font-serif text-[#2D1B4E] leading-tight">The Adept's College</p>
-                        <p className="text-xs text-[#C9A227]">of Magicians</p>
+                        <p className="font-serif text-[#0047AB] leading-tight">The Adept's College</p>
+                        <p className="text-xs text-yellow-500">of Magicians</p>
                       </div>
                     </div>
                   </div>
@@ -120,8 +120,8 @@ export default function Layout({ children, currentPageName }) {
                         onClick={() => setMobileMenuOpen(false)}
                         className={`flex items-center gap-3 px-6 py-3 transition-colors ${
                           isActive(item.href)
-                            ? 'text-[#C9A227] bg-[#C9A227]/10'
-                            : 'text-[#4A4A4A] hover:text-[#2D1B4E] hover:bg-gray-50'
+                            ? 'text-yellow-600 bg-yellow-50'
+                            : 'text-[#4A4A4A] hover:text-[#0047AB] hover:bg-gray-50'
                         }`}
                       >
                         <item.icon className="w-5 h-5" />
@@ -133,7 +133,7 @@ export default function Layout({ children, currentPageName }) {
                   <div className="p-6 border-t">
                     <Button 
                       asChild
-                      className="w-full bg-[#C9A227] hover:bg-[#B8922A] text-[#2D1B4E] font-semibold"
+                      className="w-full bg-yellow-400 hover:bg-yellow-500 text-[#0047AB] font-semibold"
                     >
                       <Link to={createPageUrl('Patrons')} onClick={() => setMobileMenuOpen(false)}>
                         <Heart className="w-4 h-4 mr-2" />
@@ -154,18 +154,18 @@ export default function Layout({ children, currentPageName }) {
       </main>
 
       {/* Footer */}
-      <footer className="bg-[#2D1B4E] text-white">
+      <footer className="bg-[#0047AB] text-white">
         <div className="max-w-7xl mx-auto px-6 py-16">
           <div className="grid md:grid-cols-4 gap-12">
             {/* Brand */}
             <div className="md:col-span-1">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center">
-                  <BookOpen className="w-5 h-5 text-[#C9A227]" />
+                  <BookOpen className="w-5 h-5 text-yellow-400" />
                 </div>
                 <div>
                   <p className="font-serif text-white leading-tight">The Adept's College</p>
-                  <p className="text-xs text-[#C9A227]">of Magicians</p>
+                  <p className="text-xs text-yellow-400">of Magicians</p>
                 </div>
               </div>
               <p className="text-white/60 text-sm mb-4">
@@ -176,7 +176,7 @@ export default function Layout({ children, currentPageName }) {
                   href="https://youtube.com" 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-[#C9A227] transition-colors"
+                  className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-yellow-400 hover:text-[#0047AB] transition-colors"
                 >
                   <Youtube className="w-5 h-5" />
                 </a>
@@ -184,7 +184,7 @@ export default function Layout({ children, currentPageName }) {
                   href="https://instagram.com" 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-[#C9A227] transition-colors"
+                  className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-yellow-400 hover:text-[#0047AB] transition-colors"
                 >
                   <Instagram className="w-5 h-5" />
                 </a>
@@ -193,7 +193,7 @@ export default function Layout({ children, currentPageName }) {
 
             {/* Quick Links */}
             <div>
-              <h4 className="font-semibold mb-4 text-[#C9A227]">Explore</h4>
+              <h4 className="font-semibold mb-4 text-yellow-400">Explore</h4>
               <ul className="space-y-2">
                 <li><Link to={createPageUrl('About')} className="text-white/60 hover:text-white transition-colors text-sm">About Us</Link></li>
                 <li><Link to={createPageUrl('Discovrse')} className="text-white/60 hover:text-white transition-colors text-sm">DISCOVRSE</Link></li>
@@ -204,7 +204,7 @@ export default function Layout({ children, currentPageName }) {
 
             {/* Resources */}
             <div>
-              <h4 className="font-semibold mb-4 text-[#C9A227]">Resources</h4>
+              <h4 className="font-semibold mb-4 text-yellow-400">Resources</h4>
               <ul className="space-y-2">
                 <li><Link to={createPageUrl('LiveGrimoire')} className="text-white/60 hover:text-white transition-colors text-sm">LiveGrimoire</Link></li>
                 <li><Link to={createPageUrl('Bazaar')} className="text-white/60 hover:text-white transition-colors text-sm">Magical Bazaar</Link></li>
@@ -215,7 +215,7 @@ export default function Layout({ children, currentPageName }) {
 
             {/* Newsletter */}
             <div>
-              <h4 className="font-semibold mb-4 text-[#C9A227]">Stay Connected</h4>
+              <h4 className="font-semibold mb-4 text-yellow-400">Stay Connected</h4>
               <p className="text-white/60 text-sm mb-4">
                 Subscribe to our newsletter for updates on services, content, and community events.
               </p>
@@ -223,9 +223,9 @@ export default function Layout({ children, currentPageName }) {
                 <input
                   type="email"
                   placeholder="Your email"
-                  className="flex-1 px-4 py-2 bg-white/10 border border-white/20 rounded-lg text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-[#C9A227]"
+                  className="flex-1 px-4 py-2 bg-white/10 border border-white/20 rounded-lg text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-yellow-400"
                 />
-                <Button className="bg-[#C9A227] hover:bg-[#B8922A] text-[#2D1B4E] px-4">
+                <Button className="bg-yellow-400 hover:bg-yellow-500 text-[#0047AB] px-4">
                   Join
                 </Button>
               </div>
