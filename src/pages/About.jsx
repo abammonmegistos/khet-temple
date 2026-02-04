@@ -177,38 +177,7 @@ export default function About() {
         </div>
       </section>
 
-      {/* Values */}
-      <section className="py-20 px-6 bg-white">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-serif text-[#2D1B4E] mb-4">
-              Our Core Values
-            </h2>
-            <div className="w-24 h-1 bg-gradient-to-r from-[#C9A227] to-[#2D1B4E] mx-auto" />
-          </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {values.map((value, index) => (
-              <motion.div
-                key={value.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
-              >
-                <Card className="h-full border-none shadow-lg hover:shadow-xl transition-shadow text-center">
-                  <CardContent className="p-6">
-                    <div className="w-16 h-16 bg-[#2D1B4E] rounded-xl flex items-center justify-center mx-auto mb-4">
-                      <value.icon className="w-8 h-8 text-[#C9A227]" />
-                    </div>
-                    <h3 className="text-xl font-serif text-[#2D1B4E] mb-2">{value.title}</h3>
-                    <p className="text-[#4A4A4A] text-sm">{value.desc}</p>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* Vision */}
       <section className="py-20 px-6 bg-[#FAF8F5]">
