@@ -109,6 +109,7 @@ export default function Clergy() {
               Every clergy member affiliated with the College has undergone rigorous training 
               and meets our high standards for ethical practice and expertise.
             </p>
+            </div>
           </motion.div>
         </div>
       </section>

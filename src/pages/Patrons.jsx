@@ -125,6 +125,7 @@ export default function Patrons() {
               Your generosity fuels our work to bring legitimate esoteric education, 
               trained clergy, and public magical ministry to seekers everywhere.
             </p>
+            </div>
           </motion.div>
         </div>
       </section>
