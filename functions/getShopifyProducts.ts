@@ -16,7 +16,7 @@ Deno.serve(async (req) => {
             return Response.json({ error: 'Shopify credentials not configured' }, { status: 500 });
         }
 
-        const response = await fetch(`https://${shopifyDomain}/admin/api/2024-01/products.json`, {
+        const response = await fetch(`https://${shopifyDomain}/admin/api/2024-10/products.json`, {
             headers: {
                 'X-Shopify-Access-Token': accessToken,
                 'Content-Type': 'application/json'
