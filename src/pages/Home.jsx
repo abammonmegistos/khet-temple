@@ -37,19 +37,13 @@ export default function Home() {
       {/* Hero Section */}
       <section className="relative min-h-[90vh] flex items-center overflow-hidden">
         {/* Background */}
-        <div className="absolute inset-0 bg-gradient-to-br from-[#0047AB] via-[#0056D6] to-[#003D99]">
-          <div className="absolute inset-0 opacity-10">
-            <div className="absolute top-1/4 left-1/4 w-96 h-96 border border-yellow-400/30 rounded-full" />
-            <div className="absolute top-1/3 left-1/3 w-64 h-64 border border-yellow-400/20 rounded-full" />
-            <div className="absolute bottom-1/4 right-1/4 w-80 h-80 border border-yellow-400/25 rounded-full" />
-          </div>
-          <div 
-            className="absolute inset-0 opacity-20"
-            style={{
-              backgroundImage: `radial-gradient(circle at 2px 2px, #FBBF24 1px, transparent 0)`,
-              backgroundSize: '48px 48px'
-            }}
-          />
+        <div 
+          className="absolute inset-0 bg-cover bg-center"
+          style={{
+            backgroundImage: `url('https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6982a7e7e105946213d1eef2/34a9c92f1_stockphoto_books.png')`
+          }}
+        >
+          <div className="absolute inset-0 bg-[#0047AB]/85" />
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 py-20 text-center">
@@ -58,15 +52,19 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-yellow-400/10 border border-yellow-400/30 rounded-full mb-8">
-              <Star className="w-4 h-4 text-yellow-400" />
-              <span className="text-yellow-400 text-sm tracking-wide">A modern institution for an ancient tradition</span>
-            </div>
+            <p className="college-subtitle text-white/70 mb-6">
+              FOR ESOTERIC, MAGICAL, AND OCCULTED MINDS
+            </p>
             
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif text-white mb-6 leading-tight">
-              The First Educational Institution<br />
-              <span className="text-yellow-400">for the Magical Tradition</span>
+            <h1 className="college-title text-4xl md:text-5xl lg:text-6xl text-white mb-4 leading-tight">
+              THE ADEPT'S<br />
+              COLLEGE OF<br />
+              MAGICIANS
             </h1>
+            
+            <p className="text-lg text-white/90 italic mb-8">
+              a modern institution for an ancient tradition
+            </p>
             
             <p className="text-lg md:text-xl text-white/80 max-w-3xl mx-auto mb-10 leading-relaxed">
               Providing esoteric education, clergy licensing, and connecting the public 

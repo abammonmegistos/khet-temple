@@ -1,3 +1,4 @@
+css
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -40,4 +41,19 @@
   body {
     @apply bg-background text-foreground;
   }
+}
+
+.college-title {
+  font-family: 'Georgia', 'Garamond', serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.college-subtitle {
+  font-family: system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 300;
+  font-size: 0.75rem;
 }

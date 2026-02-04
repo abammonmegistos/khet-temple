@@ -94,15 +94,14 @@ export default function Patrons() {
   return (
     <div className="min-h-screen bg-[#FAF8F5]">
       {/* Hero Section */}
-      <section className="relative py-24 px-6 bg-gradient-to-br from-[#2D1B4E] via-[#1E3A5F] to-[#2D1B4E] overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <div 
-            className="absolute inset-0"
-            style={{
-              backgroundImage: `radial-gradient(circle at 2px 2px, #C9A227 1px, transparent 0)`,
-              backgroundSize: '32px 32px'
-            }}
-          />
+      <section className="relative py-24 px-6 overflow-hidden">
+        <div 
+          className="absolute inset-0 bg-cover bg-center"
+          style={{
+            backgroundImage: `url('https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6982a7e7e105946213d1eef2/2b2483aa1_stockphoto_lamp.png')`
+          }}
+        >
+          <div className="absolute inset-0 bg-[#0047AB]/85" />
         </div>
         
         <div className="relative z-10 max-w-6xl mx-auto text-center">
