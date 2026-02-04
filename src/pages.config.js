@@ -53,6 +53,10 @@ import Service from './pages/Service';
 import Clergy from './pages/Clergy';
 import LiveGrimoire from './pages/LiveGrimoire';
 import Bazaar from './pages/Bazaar';
+import Patrons from './pages/Patrons';
+import About from './pages/About';
+import Contact from './pages/Contact';
+import __Layout from './Layout.jsx';
 
 
 export const PAGES = {
@@ -62,9 +66,13 @@ export const PAGES = {
     "Clergy": Clergy,
     "LiveGrimoire": LiveGrimoire,
     "Bazaar": Bazaar,
+    "Patrons": Patrons,
+    "About": About,
+    "Contact": Contact,
 }
 
 export const pagesConfig = {
     mainPage: "Home",
     Pages: PAGES,
+    Layout: __Layout,
 };
