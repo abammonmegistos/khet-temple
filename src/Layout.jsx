@@ -175,7 +175,7 @@ export default function Layout({ children, currentPageName }) {
               </p>
               <div className="flex gap-3">
                 <a 
-                  href="https://youtube.com" 
+                  href="https://www.youtube.com/@discovrse" 
                   target="_blank" 
                   rel="noopener noreferrer"
                   className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-[#d4a044] transition-colors"
@@ -183,7 +183,7 @@ export default function Layout({ children, currentPageName }) {
                   <Youtube className="w-5 h-5" />
                 </a>
                 <a 
-                  href="https://instagram.com" 
+                  href="https://www.instagram.com/@discovrse.occult" 
                   target="_blank" 
                   rel="noopener noreferrer"
                   className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-[#d4a044] transition-colors"

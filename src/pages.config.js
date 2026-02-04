@@ -47,28 +47,28 @@
  *
  * The mainPage value must match a key in the PAGES object exactly.
  */
-import Home from './pages/Home';
-import Discovrse from './pages/Discovrse';
-import Service from './pages/Service';
-import Clergy from './pages/Clergy';
-import LiveGrimoire from './pages/LiveGrimoire';
-import Bazaar from './pages/Bazaar';
-import Patrons from './pages/Patrons';
 import About from './pages/About';
+import Bazaar from './pages/Bazaar';
+import Clergy from './pages/Clergy';
 import Contact from './pages/Contact';
+import Discovrse from './pages/Discovrse';
+import Home from './pages/Home';
+import LiveGrimoire from './pages/LiveGrimoire';
+import Patrons from './pages/Patrons';
+import Service from './pages/Service';
 import __Layout from './Layout.jsx';
 
 
 export const PAGES = {
-    "Home": Home,
-    "Discovrse": Discovrse,
-    "Service": Service,
-    "Clergy": Clergy,
-    "LiveGrimoire": LiveGrimoire,
-    "Bazaar": Bazaar,
-    "Patrons": Patrons,
     "About": About,
+    "Bazaar": Bazaar,
+    "Clergy": Clergy,
     "Contact": Contact,
+    "Discovrse": Discovrse,
+    "Home": Home,
+    "LiveGrimoire": LiveGrimoire,
+    "Patrons": Patrons,
+    "Service": Service,
 }
 
 export const pagesConfig = {

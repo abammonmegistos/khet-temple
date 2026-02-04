@@ -12,7 +12,7 @@ import {
   Sparkles, 
   ChevronRight,
   Star,
-  Church,
+  User,
   Scroll
 } from 'lucide-react';
 
@@ -189,7 +189,7 @@ export default function Home() {
       </section>
 
       {/* Pathways Section */}
-      <section className="py-24 px-6 bg-gradient-to-b from-[#1a3f8f] to-[#2451b0]">
+      <section className="py-24 px-6 bg-[#252525]">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-5xl font-serif text-white mb-6">
@@ -282,7 +282,7 @@ export default function Home() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 px-6 bg-[#1a3f8f]">
+      <section className="py-20 px-6 bg-[#252525]">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl md:text-4xl font-serif text-white mb-6">
             Begin Your Journey

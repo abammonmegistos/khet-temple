@@ -58,7 +58,7 @@ export default function About() {
     {
       year: "Present",
       title: "Building Tomorrow",
-      desc: "Working toward state accreditation, expanding our network of licensed clergy, and developing plans for physical temple spaces."
+      desc: "Working toward state accreditation, expanding our network of licensed clergy, developing esoteric curriculum that meets state-level standards, and planning physical temple spaces."
     }
   ];
 
@@ -129,8 +129,15 @@ export default function About() {
               </div>
             </div>
             <div className="relative">
-              <Card className="bg-gradient-to-br from-[#2D1B4E] to-[#1E3A5F] border-none overflow-hidden">
-                <CardContent className="p-8">
+              <Card className="border-none overflow-hidden relative">
+                <div 
+                  className="absolute inset-0 bg-cover bg-center"
+                  style={{
+                    backgroundImage: `url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&h=600&fit=crop')`
+                  }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-br from-[#2D1B4E]/90 to-[#1E3A5F]/90" />
+                <CardContent className="relative z-10 p-8">
                   <Sparkles className="w-12 h-12 text-[#C9A227] mb-6" />
                   <h3 className="text-2xl font-serif text-white mb-4">
                     What We Provide
@@ -154,7 +161,7 @@ export default function About() {
                     </li>
                     <li className="flex items-start gap-3 text-white/80">
                       <Star className="w-5 h-5 text-[#C9A227] flex-shrink-0 mt-1" />
-                      <span>Career pathways in magical ministry</span>
+                      <span>Career pathways in magic, esotericism, and the occult</span>
                     </li>
                   </ul>
                 </CardContent>
@@ -281,7 +288,7 @@ export default function About() {
       </section>
 
       {/* CTA */}
-      <section className="py-20 px-6 bg-gradient-to-r from-[#2D1B4E] to-[#1E3A5F]">
+      <section className="py-20 px-6 bg-[#252525]">
         <div className="max-w-4xl mx-auto text-center">
           <Church className="w-12 h-12 text-[#C9A227] mx-auto mb-6" />
           <h2 className="text-3xl md:text-4xl font-serif text-white mb-6">
