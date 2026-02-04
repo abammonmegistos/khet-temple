@@ -46,13 +46,16 @@ export default function Layout({ children, currentPageName }) {
           <div className="flex items-center justify-between h-16 md:h-20">
             {/* Logo */}
             <Link to={createPageUrl('Home')} className="flex items-center gap-3">
-              <div className="w-10 h-10 md:w-12 md:h-12 bg-gradient-to-br from-[#0047AB] to-[#0056D6] rounded-lg flex items-center justify-center">
-                <BookOpen className="w-5 h-5 md:w-6 md:h-6 text-yellow-400" />
-              </div>
-              <div className="hidden sm:block">
-                <p className="font-serif text-[#0047AB] text-lg leading-tight">The Adept's College</p>
-                <p className="text-xs text-yellow-500 tracking-wide">of Magicians</p>
-              </div>
+              <img 
+                src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6982a7e7e105946213d1eef2/4d6abf4ab_college_seal.png"
+                alt="College Seal"
+                className="w-10 h-10 md:w-12 md:h-12"
+              />
+              <img 
+                src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6982a7e7e105946213d1eef2/55fe296db_letterhead_logo.png"
+                alt="The Adept's College of Magicians"
+                className="hidden sm:block h-8 md:h-10 w-auto"
+              />
             </Link>
 
             {/* Desktop Navigation */}

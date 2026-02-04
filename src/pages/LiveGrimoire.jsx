@@ -107,9 +107,7 @@ export default function LiveGrimoire() {
           style={{
             backgroundImage: `url('https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6982a7e7e105946213d1eef2/0b4cc271f_stockphoto_magiccircle.png')`
           }}
-        >
-          <div className="absolute inset-0 bg-[#0047AB]/85" />
-        </div>
+        />
         
         <div className="relative z-10 max-w-6xl mx-auto">
           <div className="grid md:grid-cols-2 gap-12 items-center">
@@ -118,6 +116,7 @@ export default function LiveGrimoire() {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6 }}
             >
+              <div className="bg-[#0047AB]/40 backdrop-blur-sm px-8 py-12 rounded-lg">
               <Badge className="bg-[#C9A227]/20 text-[#C9A227] border-[#C9A227]/30 mb-6 px-4 py-2">
                 <Sparkles className="w-4 h-4 mr-2" />
                 Digital Magic Tools
@@ -152,6 +151,7 @@ export default function LiveGrimoire() {
                   <Play className="mr-2 w-5 h-5" />
                   Watch Demo
                 </Button>
+              </div>
               </div>
             </motion.div>
 

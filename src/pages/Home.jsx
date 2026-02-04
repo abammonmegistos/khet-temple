@@ -42,29 +42,29 @@ export default function Home() {
           style={{
             backgroundImage: `url('https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6982a7e7e105946213d1eef2/34a9c92f1_stockphoto_books.png')`
           }}
-        >
-          <div className="absolute inset-0 bg-[#0047AB]/85" />
-        </div>
+        />
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 py-20 text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
+            className="inline-block"
           >
-            <p className="college-subtitle text-white/70 mb-6">
-              FOR ESOTERIC, MAGICAL, AND OCCULTED MINDS
-            </p>
-            
-            <h1 className="college-title text-4xl md:text-5xl lg:text-6xl text-white mb-4 leading-tight">
-              THE ADEPT'S<br />
-              COLLEGE OF<br />
-              MAGICIANS
-            </h1>
-            
-            <p className="text-lg text-white/90 italic mb-8">
-              a modern institution for an ancient tradition
-            </p>
+            <div className="bg-[#0047AB]/40 backdrop-blur-sm px-12 py-16 rounded-lg">
+              <p className="college-subtitle text-white/90 mb-6">
+                FOR ESOTERIC, MAGICAL, AND OCCULTED MINDS
+              </p>
+              
+              <h1 className="college-title text-4xl md:text-5xl lg:text-6xl text-white mb-4 leading-tight">
+                THE ADEPT'S<br />
+                COLLEGE OF<br />
+                MAGICIANS
+              </h1>
+              
+              <p className="text-lg text-white/95 italic mb-8">
+                a modern institution for an ancient tradition
+              </p>
             
             <p className="text-lg md:text-xl text-white/80 max-w-3xl mx-auto mb-10 leading-relaxed">
               Providing esoteric education, clergy licensing, and connecting the public 
@@ -102,6 +102,7 @@ export default function Home() {
                   Join a Service
                 </Link>
               </Button>
+              </div>
             </div>
           </motion.div>
         </div>

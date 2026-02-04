@@ -140,16 +140,16 @@ export default function Bazaar() {
           style={{
             backgroundImage: `url('https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6982a7e7e105946213d1eef2/c6449053e_stockphoto_couldron.png')`
           }}
-        >
-          <div className="absolute inset-0 bg-[#0047AB]/85" />
-        </div>
+        />
         
         <div className="relative z-10 max-w-6xl mx-auto text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
+            className="inline-block"
           >
+            <div className="bg-[#0047AB]/40 backdrop-blur-sm px-12 py-16 rounded-lg">
             <Badge className="bg-[#C9A227]/20 text-[#C9A227] border-[#C9A227]/30 mb-6 px-4 py-2">
               <ShoppingBag className="w-4 h-4 mr-2" />
               Magical Supplies
@@ -175,6 +175,7 @@ export default function Bazaar() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="pl-12 py-6 text-lg rounded-full bg-white/10 border-white/20 text-white placeholder:text-white/50"
               />
+            </div>
             </div>
           </motion.div>
         </div>
