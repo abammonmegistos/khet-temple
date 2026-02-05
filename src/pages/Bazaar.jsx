@@ -1,51 +1,114 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '../utils';
-import { base44 } from '@/api/base44Client';
-import { useQuery } from '@tanstack/react-query';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Input } from "@/components/ui/input";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { motion } from 'framer-motion';
 import { 
   ShoppingBag, 
-  Search,
-  Star,
   Heart,
   ExternalLink,
-  Sparkles,
-  BookOpen,
-  Flame,
-  Gem,
-  Package,
-  Filter,
-  Loader2
+  BookOpen
 } from 'lucide-react';
 
 export default function Bazaar() {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [activeCategory, setActiveCategory] = useState('all');
+  useEffect(() => {
+    // Load Shopify Buy Button script
+    const script = document.createElement('script');
+    script.src = 'https://sdks.shopifycdn.com/buy-button/latest/buy-button-storefront.min.js';
+    script.async = true;
+    document.body.appendChild(script);
 
-  const { data: shopifyData, isLoading, error } = useQuery({
-    queryKey: ['shopify-products'],
-    queryFn: async () => {
-      const response = await base44.functions.invoke('getShopifyProducts', {});
-      return response.data;
-    }
-  });
+    script.onload = () => {
+      if (window.ShopifyBuy) {
+        const client = window.ShopifyBuy.buildClient({
+          domain: 'the-adepts-college-bazaar.myshopify.com',
+          storefrontAccessToken: 'YOUR_STOREFRONT_ACCESS_TOKEN',
+        });
 
-  const products = shopifyData?.products || [];
+        window.ShopifyBuy.UI.onReady(client).then((ui) => {
+          ui.createComponent('collection', {
+            id: 'YOUR_COLLECTION_ID',
+            node: document.getElementById('shopify-collection-component'),
+            moneyFormat: '%24%7B%7Bamount%7D%7D',
+            options: {
+              product: {
+                styles: {
+                  product: {
+                    '@media (min-width: 601px)': {
+                      'max-width': 'calc(25% - 20px)',
+                      'margin-left': '20px',
+                      'margin-bottom': '50px',
+                      'width': 'calc(25% - 20px)'
+                    },
+                    'img': {
+                      'height': 'calc(100% - 15px)',
+                      'position': 'absolute',
+                      'left': '0',
+                      'right': '0',
+                      'top': '0',
+                    },
+                    'imgWrapper': {
+                      'padding-top': 'calc(75% + 15px)',
+                      'position': 'relative',
+                      'height': '0'
+                    }
+                  },
+                  button: {
+                    'background-color': '#2d1b4e',
+                    ':hover': {
+                      'background-color': '#1e3a5f'
+                    }
+                  }
+                },
+                text: {
+                  button: 'Add to cart'
+                }
+              },
+              cart: {
+                styles: {
+                  button: {
+                    'background-color': '#c9a227',
+                    ':hover': {
+                      'background-color': '#b8922a'
+                    }
+                  }
+                }
+              },
+              modalProduct: {
+                contents: {
+                  img: false,
+                  imgWithCarousel: true,
+                  button: false,
+                  buttonWithQuantity: true
+                },
+                styles: {
+                  product: {
+                    '@media (min-width: 601px)': {
+                      'max-width': '100%',
+                      'margin-left': '0px',
+                      'margin-bottom': '0px'
+                    }
+                  },
+                  button: {
+                    'background-color': '#2d1b4e',
+                    ':hover': {
+                      'background-color': '#1e3a5f'
+                    }
+                  }
+                }
+              }
+            }
+          });
+        });
+      }
+    };
 
-  const filteredProducts = products.filter(product =>
-    product.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    (product.description && product.description.toLowerCase().includes(searchQuery.toLowerCase()))
-  );
-
-  const displayProducts = activeCategory === 'all' 
-    ? filteredProducts 
-    : filteredProducts.filter(p => p.category === activeCategory);
+    return () => {
+      document.body.removeChild(script);
+    };
+  }, []);
 
   return (
     <div className="min-h-screen bg-[#FAF8F5]">
