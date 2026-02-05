@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { createPageUrl } from './utils';
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import DashboardNav from './components/DashboardNav';
 import { 
   Menu, 
   X, 
@@ -78,6 +79,7 @@ export default function Layout({ children, currentPageName }) {
               >
                 Contact
               </Link>
+              <DashboardNav />
               <Button 
                 asChild
                 className="bg-[#d4a044] hover:bg-[#c2903a] text-white font-semibold"
@@ -130,7 +132,10 @@ export default function Layout({ children, currentPageName }) {
                     ))}
                   </div>
 
-                  <div className="p-6 border-t">
+                  <div className="p-6 border-t space-y-3">
+                    <div onClick={() => setMobileMenuOpen(false)}>
+                      <DashboardNav />
+                    </div>
                     <Button 
                       asChild
                       className="w-full bg-[#d4a044] hover:bg-[#c2903a] text-white font-semibold"
