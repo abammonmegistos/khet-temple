@@ -32,8 +32,13 @@ export default function Layout({ children, currentPageName }) {
   useEffect(() => {
     const checkAuth = async () => {
       try {
-        const currentUser = await base44.auth.me();
-        setUser(currentUser);
+        const isAuthenticated = await base44.auth.isAuthenticated();
+        if (isAuthenticated) {
+          const currentUser = await base44.auth.me();
+          setUser(currentUser);
+        } else {
+          setUser(null);
+        }
       } catch {
         setUser(null);
       } finally {
