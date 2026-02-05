@@ -39,8 +39,8 @@ export default function DashboardNav() {
     e.preventDefault();
     setSubmitting(true);
     try {
-      await base44.auth.login(email, password);
-      window.location.reload();
+      await base44.auth.loginViaEmailPassword(email, password);
+      window.location.href = createPageUrl('AcolyteDashboard');
     } catch (error) {
       toast.error('Invalid email or password');
       setSubmitting(false);
