@@ -22,6 +22,12 @@ export default function AcolyteApplication() {
   useEffect(() => {
     const fetchUser = async () => {
       try {
+        const isAuthenticated = await base44.auth.isAuthenticated();
+        if (!isAuthenticated) {
+          window.location.href = createPageUrl('Home');
+          return;
+        }
+
         const currentUser = await base44.auth.me();
         setUser(currentUser);
         
@@ -31,10 +37,10 @@ export default function AcolyteApplication() {
           tier: 'acolyte'
         });
         if (memberships.length > 0) {
-          window.location.href = '/AcolyteDashboard';
+          window.location.href = createPageUrl('AcolyteDashboard');
         }
       } catch (error) {
-        await base44.auth.redirectToLogin();
+        window.location.href = createPageUrl('Home');
       }
     };
     fetchUser();
