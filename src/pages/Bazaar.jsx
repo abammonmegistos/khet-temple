@@ -140,21 +140,10 @@ export default function Bazaar() {
             <p className="text-xl text-[#C9A227] font-serif mb-6">
               Authentic Tools for Your Practice
             </p>
-            <p className="text-lg text-white/70 max-w-3xl mx-auto mb-10">
+            <p className="text-lg text-white/70 max-w-3xl mx-auto">
               Curated magical supplies, handcrafted talismans, and essential texts 
               for the serious practitioner. Every purchase supports the College's mission.
             </p>
-            
-            <div className="max-w-md mx-auto relative">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-              <Input
-                type="text"
-                placeholder="Search products..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-12 py-6 text-lg rounded-full bg-white/10 border-white/20 text-white placeholder:text-white/50"
-              />
-            </div>
             </div>
           </motion.div>
         </div>
