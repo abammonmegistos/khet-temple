@@ -145,7 +145,8 @@ export default function LiveGrimoire() {
                 </Button>
                 <Button
                     size="lg"
-                    className="bg-white/20 text-white border-2 border-white/30 hover:bg-white/30 hover:text-white px-8 py-6 text-lg font-semibold backdrop-blur-sm">
+                    variant="outline" className="bg-slate-950 text-white px-8 py-6 text-lg font-medium rounded-md inline-flex items-center justify-center gap-2 whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border shadow-sm h-10 border-white/30 hover:bg-white/10 hover:text-white">
+
 
                   <Play className="mr-2 w-5 h-5" />
                   Watch Demo
@@ -161,35 +162,13 @@ export default function LiveGrimoire() {
               className="relative hidden md:block">
 
               <div className="relative">
-                {/* Mock App Interface */}
+                {/* LiveGrimoire Screenshot */}
                 <div className="bg-white rounded-2xl shadow-2xl p-4 transform rotate-3 hover:rotate-0 transition-transform duration-500">
-                  <div className="aspect-[4/3] bg-gradient-to-br from-[#FAF8F5] to-white rounded-lg overflow-hidden">
-                    <div className="p-6">
-                      <div className="flex items-center gap-3 mb-6">
-                        <div className="w-10 h-10 bg-[#2D1B4E] rounded-lg flex items-center justify-center">
-                          <BookOpen className="w-5 h-5 text-[#C9A227]" />
-                        </div>
-                        <div>
-                          <p className="font-serif text-[#2D1B4E]">My Grimoire</p>
-                          <p className="text-xs text-[#4A4A4A]">12 entries</p>
-                        </div>
-                      </div>
-                      <div className="space-y-3">
-                        <div className="bg-white p-3 rounded-lg shadow-sm border border-[#C9A227]/20">
-                          <p className="text-sm font-medium text-[#2D1B4E]">Full Moon Ritual</p>
-                          <p className="text-xs text-[#4A4A4A]">Feb 12, 2026 • Protection</p>
-                        </div>
-                        <div className="bg-white p-3 rounded-lg shadow-sm border border-[#2D1B4E]/10">
-                          <p className="text-sm font-medium text-[#2D1B4E]">Prosperity Spell</p>
-                          <p className="text-xs text-[#4A4A4A]">Feb 8, 2026 • Abundance</p>
-                        </div>
-                        <div className="bg-white p-3 rounded-lg shadow-sm border border-[#2D1B4E]/10">
-                          <p className="text-sm font-medium text-[#2D1B4E]">Meditation Notes</p>
-                          <p className="text-xs text-[#4A4A4A]">Feb 5, 2026 • Practice</p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                  <img 
+                    src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6982a7e7e105946213d1eef2/2f11c9093_livegrimoire_one.png"
+                    alt="LiveGrimoire Electional Chart Interface"
+                    className="w-full h-auto rounded-lg"
+                  />
                 </div>
                 
                 {/* Floating Elements */}
