@@ -63,7 +63,7 @@ export default function DashboardNav() {
           <div className="grid gap-3 mt-6">
             <Button
               onClick={() => {
-                base44.auth.redirectToLogin(createPageUrl('AcolyteDashboard'));
+                base44.auth.redirectToLogin();
                 setShowDialog(false);
               }}
               className="bg-blue-600 hover:bg-blue-700 text-white h-auto py-4 flex flex-col items-center justify-center gap-2"
