@@ -33,9 +33,14 @@ export default function Patrons() {
   const presetAmounts = [25, 50, 100, 250];
 
   const handleSubscribe = async (tier) => {
-    setLoading(tier);
+    if (tier.comingSoon) return;
+    
+    setLoading(tier.tier);
     try {
-      const response = await base44.functions.invoke('createCheckoutSession', { tier });
+      const response = await base44.functions.invoke('createCheckoutSession', { 
+        priceId: tier.priceId,
+        tier: tier.tier 
+      });
       if (response.data.url) {
         window.location.href = response.data.url;
       }
@@ -72,6 +77,7 @@ export default function Patrons() {
     {
       name: "Neophyte",
       tier: "neophyte",
+      priceId: "price_1SxL2gAPg4rWQXKATbywkv86",
       amount: 10,
       benefits: [
         "Monthly newsletter",
@@ -83,6 +89,7 @@ export default function Patrons() {
     {
       name: "Adeptus",
       tier: "adeptus",
+      priceId: "price_adeptus_placeholder",
       amount: 25,
       benefits: [
         "All Neophyte benefits",
@@ -95,13 +102,15 @@ export default function Patrons() {
     {
       name: "Magus",
       tier: "magus",
+      priceId: "price_magus_placeholder",
       amount: 50,
       benefits: [
         "All Adeptus benefits",
         "Monthly ritual participation",
         "20% Bazaar discount",
         "Direct clergy consultation"
-      ]
+      ],
+      comingSoon: true
     }
   ];
 
@@ -288,10 +297,10 @@ export default function Patrons() {
                               ? 'bg-[#C9A227] hover:bg-[#B8922A] text-[#2D1B4E]'
                               : 'bg-[#2D1B4E] hover:bg-[#1E3A5F] text-white'
                           }`}
-                          onClick={() => handleSubscribe(tier.tier)}
-                          disabled={loading === tier.tier}
+                          onClick={() => handleSubscribe(tier)}
+                          disabled={loading === tier.tier || tier.comingSoon}
                         >
-                          {loading === tier.tier ? 'Loading...' : `Become a ${tier.name}`}
+                          {tier.comingSoon ? 'Coming Soon' : loading === tier.tier ? 'Loading...' : `Become a ${tier.name}`}
                         </Button>
                       </CardContent>
                     </Card>
