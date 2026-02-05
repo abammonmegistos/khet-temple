@@ -67,6 +67,7 @@ export default function Layout({ children, currentPageName }) {
 
   const handleLogout = async () => {
     await base44.auth.logout();
+    window.location.href = '/';
   };
 
   const navigation = [
