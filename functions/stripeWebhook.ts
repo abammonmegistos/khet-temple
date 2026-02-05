@@ -52,17 +52,8 @@ Deno.serve(async (req) => {
               console.error('Failed to fetch LiveGrimoire code:', error);
               liveGrimoireCode = `LG-NEO-${Date.now().toString(36).toUpperCase()}`;
             }
-          } else if (tier === 'initiate') {
-            discountCode = 'DEHARAYUZ416';
-            try {
-              const codeResponse = await base44.asServiceRole.functions.invoke('fetchLiveGrimoireCode', {});
-              liveGrimoireCode = codeResponse.data?.code;
-            } catch (error) {
-              console.error('Failed to fetch LiveGrimoire code:', error);
-              liveGrimoireCode = `LG-INT-${Date.now().toString(36).toUpperCase()}`;
-            }
           } else if (tier === 'adeptus') {
-            discountCode = 'DEHYDEZ441';
+            discountCode = `ADEPTUS-${Date.now().toString(36).toUpperCase()}`;
             try {
               const codeResponse = await base44.asServiceRole.functions.invoke('fetchLiveGrimoireCode', {});
               liveGrimoireCode = codeResponse.data?.code;

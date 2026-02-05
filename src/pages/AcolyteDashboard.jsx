@@ -15,19 +15,14 @@ import {
   Copy,
   Check,
   ExternalLink,
-  IdCard,
-  Video,
-  Crown,
-  MessageSquare
+  IdCard
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '../utils';
-import TierUpgradeDialog from '../components/TierUpgradeDialog';
 
 export default function AcolyteDashboard() {
   const [user, setUser] = useState(null);
   const [copied, setCopied] = useState(false);
-  const [upgradeDialogOpen, setUpgradeDialogOpen] = useState(false);
 
   useEffect(() => {
     const fetchUser = async () => {
@@ -46,7 +41,7 @@ export default function AcolyteDashboard() {
     queryFn: async () => {
       const memberships = await base44.entities.Membership.filter({ 
         user_email: user.email,
-        status: 'active'
+        tier: 'acolyte'
       });
       return memberships[0] || null;
     },
@@ -55,7 +50,9 @@ export default function AcolyteDashboard() {
 
   const { data: documents = [] } = useQuery({
     queryKey: ['documents'],
-    queryFn: () => base44.entities.Document.list('-publish_date'),
+    queryFn: () => base44.entities.Document.filter({
+      access_level: 'acolyte'
+    }, '-publish_date'),
     enabled: !!membership,
   });
 
@@ -71,42 +68,13 @@ export default function AcolyteDashboard() {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  if (!user) {
+  if (!user || !membership) {
     return (
       <div className="min-h-screen bg-[#FAF8F5] flex items-center justify-center">
         <Sparkles className="w-12 h-12 text-[#C9A227] animate-pulse" />
       </div>
     );
   }
-
-  if (!membership) {
-    return (
-      <div className="min-h-screen bg-[#FAF8F5] flex items-center justify-center p-6">
-        <Card className="max-w-md">
-          <CardHeader>
-            <CardTitle>No Active Membership</CardTitle>
-            <CardDescription>
-              You need an active membership to access the dashboard
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Button onClick={() => window.location.href = '/'} className="w-full">
-              Return Home
-            </Button>
-          </CardContent>
-        </Card>
-      </div>
-    );
-  }
-
-  const tier = membership.tier;
-  const tierConfig = {
-    acolyte: { name: 'Acolyte', color: 'bg-green-100 text-green-800', icon: Sparkles, discount: '5%', code: membership.discount_code },
-    neophyte: { name: 'Neophyte', color: 'bg-blue-100 text-blue-800', icon: Sparkles, discount: 'WASPSH144', code: 'WASPSH144' },
-    initiate: { name: 'Initiate', color: 'bg-purple-100 text-purple-800', icon: BookOpen, discount: 'DEHARAYUZ416 (10%)', code: 'DEHARAYUZ416' },
-    adeptus: { name: 'Adeptus', color: 'bg-amber-100 text-amber-800', icon: Crown, discount: 'DEHYDEZ441 (20%)', code: 'DEHYDEZ441' }
-  };
-  const currentTier = tierConfig[tier] || tierConfig.acolyte;
 
   const newsletters = documents.filter(d => d.type === 'newsletter');
   const rituals = documents.filter(d => d.type === 'ritual');
@@ -118,19 +86,19 @@ export default function AcolyteDashboard() {
       {/* Header */}
       <div className="bg-gradient-to-r from-[#2D1B4E] to-[#1E3A5F] text-white py-12 px-6">
         <div className="max-w-6xl mx-auto">
-          <Badge className={currentTier.color + " mb-3"}>
-            <currentTier.icon className="w-4 h-4 mr-2" />
-            {currentTier.name} Member
+          <Badge className="bg-purple-100 text-purple-800 mb-3">
+            <Sparkles className="w-4 h-4 mr-2" />
+            Acolyte Member
           </Badge>
           <h1 className="text-3xl md:text-4xl font-serif mb-2">
             Welcome, {user.username || user.full_name}
           </h1>
           <p className="text-white/70 mb-4">
-            {user.location || `${currentTier.name} of The Adept's College of Magicians`}
+            {user.location || 'Acolyte of The Adept\'s College of Magicians'}
           </p>
           <div className="flex items-center gap-2">
             <IdCard className="w-4 h-4" />
-            <span className="text-sm">Membership ID: {user.membership_id || membership.id.substring(0, 8).toUpperCase()}</span>
+            <span className="text-sm">Membership ID: {user.membership_id}</span>
           </div>
         </div>
       </div>
@@ -172,15 +140,15 @@ export default function AcolyteDashboard() {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-sm text-[#4A4A4A] mb-3">Your {currentTier.discount} discount code:</p>
+              <p className="text-sm text-[#4A4A4A] mb-3">Your 5% discount code:</p>
               <div className="flex items-center gap-2">
                 <code className="flex-1 bg-[#2D1B4E]/5 px-3 py-2 rounded text-sm font-mono">
-                  {currentTier.code}
+                  {membership.discount_code}
                 </code>
                 <Button
                   size="icon"
                   variant="outline"
-                  onClick={() => copyToClipboard(currentTier.code)}
+                  onClick={() => copyToClipboard(membership.discount_code)}
                 >
                   {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                 </Button>
@@ -195,79 +163,26 @@ export default function AcolyteDashboard() {
             </CardContent>
           </Card>
 
-          {/* Discord Server (Neophyte+) */}
-          {['neophyte', 'initiate', 'adeptus'].includes(tier) && (
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-lg flex items-center gap-2">
-                  <MessageSquare className="w-5 h-5 text-[#5865F2]" />
-                  Discord Server
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-[#4A4A4A] mb-4">
-                  Join our exclusive member community
-                </p>
-                <Button 
-                  className="w-full bg-[#5865F2] hover:bg-[#4752C4]"
-                  onClick={() => window.open('https://discord.gg/your-server', '_blank')}
-                >
-                  <ExternalLink className="w-4 h-4 mr-2" />
-                  Join Discord
-                </Button>
-              </CardContent>
-            </Card>
-          )}
-
-          {/* LiveGrimoire Code (Neophyte+) */}
-          {['neophyte', 'initiate', 'adeptus'].includes(tier) && (
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-lg flex items-center gap-2">
-                  <Sparkles className="w-5 h-5 text-[#C9A227]" />
-                  LiveGrimoire Premium
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-[#4A4A4A] mb-3">Your premium access code:</p>
-                <div className="flex items-center gap-2">
-                  <code className="flex-1 bg-[#2D1B4E]/5 px-3 py-2 rounded text-sm font-mono">
-                    {membership.livegrimoire_code || 'Generating...'}
-                  </code>
-                  <Button
-                    size="icon"
-                    variant="outline"
-                    onClick={() => copyToClipboard(membership.livegrimoire_code)}
-                  >
-                    {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-          )}
-
           {/* Upgrade */}
-          {tier === 'acolyte' && (
-            <Card className="border-[#C9A227]">
-              <CardHeader>
-                <CardTitle className="text-lg flex items-center gap-2">
-                  <Sparkles className="w-5 h-5 text-[#C9A227]" />
-                  Upgrade Membership
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-[#4A4A4A] mb-4">
-                  Unlock premium benefits with a paid membership tier
-                </p>
-                <Button 
-                  className="w-full bg-[#C9A227] hover:bg-[#B8922A] text-[#2D1B4E]"
-                  onClick={() => setUpgradeDialogOpen(true)}
-                >
-                  View Tiers
-                </Button>
-              </CardContent>
-            </Card>
-          )}
+          <Card className="border-[#C9A227]">
+            <CardHeader>
+              <CardTitle className="text-lg flex items-center gap-2">
+                <Sparkles className="w-5 h-5 text-[#C9A227]" />
+                Upgrade Membership
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-[#4A4A4A] mb-4">
+                Unlock premium benefits with a paid membership tier
+              </p>
+              <Button 
+                className="w-full bg-[#C9A227] hover:bg-[#B8922A] text-[#2D1B4E]"
+                onClick={() => window.location.href = '/patrons'}
+              >
+                View Tiers
+              </Button>
+            </CardContent>
+          </Card>
         </div>
 
         {/* Main Content */}
@@ -293,24 +208,6 @@ export default function AcolyteDashboard() {
               <Calendar className="w-4 h-4 mr-2" />
               Events
             </TabsTrigger>
-            {['initiate', 'adeptus'].includes(tier) && (
-              <TabsTrigger value="livestream">
-                <Video className="w-4 h-4 mr-2" />
-                Private Livestream
-              </TabsTrigger>
-            )}
-            {tier === 'adeptus' && (
-              <>
-                <TabsTrigger value="exclusive">
-                  <Crown className="w-4 h-4 mr-2" />
-                  Exclusive Content
-                </TabsTrigger>
-                <TabsTrigger value="sessions">
-                  <Calendar className="w-4 h-4 mr-2" />
-                  Book a Session
-                </TabsTrigger>
-              </>
-            )}
           </TabsList>
 
           <TabsContent value="indoctrination">
@@ -479,68 +376,8 @@ export default function AcolyteDashboard() {
               )}
             </div>
           </TabsContent>
-
-          {/* Private Livestream (Initiate+) */}
-          {['initiate', 'adeptus'].includes(tier) && (
-            <TabsContent value="livestream">
-              <Card>
-                <CardHeader>
-                  <CardTitle>Private Livestreams</CardTitle>
-                  <CardDescription>Exclusive conjuration events for Initiate and Adeptus members</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-center text-[#4A4A4A] py-8">No upcoming private streams scheduled</p>
-                </CardContent>
-              </Card>
-            </TabsContent>
-          )}
-
-          {/* Exclusive Content (Adeptus only) */}
-          {tier === 'adeptus' && (
-            <TabsContent value="exclusive">
-              <Card>
-                <CardHeader>
-                  <CardTitle>Exclusive YouTube Content</CardTitle>
-                  <CardDescription>Private videos from our archive</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-center text-[#4A4A4A] py-8">Exclusive content coming soon</p>
-                </CardContent>
-              </Card>
-            </TabsContent>
-          )}
-
-          {/* Book Sessions (Adeptus only) */}
-          {tier === 'adeptus' && (
-            <TabsContent value="sessions">
-              <Card>
-                <CardHeader>
-                  <CardTitle>Book a Private Session</CardTitle>
-                  <CardDescription>1 credit per 3 months • Book with Dr. Stone or Abammon</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-4">
-                    <div className="bg-amber-50 border border-amber-200 rounded-lg p-4">
-                      <p className="text-sm font-medium text-amber-900 mb-1">Session Credits</p>
-                      <p className="text-2xl font-bold text-amber-700">1 Available</p>
-                      <p className="text-xs text-amber-600 mt-1">Next credit: {new Date(Date.now() + 90 * 24 * 60 * 60 * 1000).toLocaleDateString()}</p>
-                    </div>
-                    <Button className="w-full" disabled>
-                      Book Session (Coming Soon)
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
-            </TabsContent>
-          )}
         </Tabs>
       </div>
-
-      <TierUpgradeDialog 
-        open={upgradeDialogOpen} 
-        onOpenChange={setUpgradeDialogOpen}
-        userEmail={user.email}
-      />
     </div>
   );
 }

@@ -1,16 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { createPageUrl } from './utils';
-import { base44 } from '@/api/base44Client';
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import { 
   Menu, 
   X, 
@@ -25,31 +17,12 @@ import {
   Home,
   Info,
   Youtube,
-  Instagram,
-  User,
-  LogOut,
-  Settings
+  Instagram
 } from 'lucide-react';
 
 export default function Layout({ children, currentPageName }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
   const location = useLocation();
-
-  useEffect(() => {
-    const fetchUser = async () => {
-      try {
-        const currentUser = await base44.auth.me();
-        setUser(currentUser);
-      } catch (error) {
-        setUser(null);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchUser();
-  }, []);
 
   const navigation = [
     { name: 'Home', href: 'Home', icon: Home },
@@ -95,57 +68,16 @@ export default function Layout({ children, currentPageName }) {
                   {item.name}
                 </Link>
               ))}
-              <Link
-                to={createPageUrl('AcolyteDashboard')}
-                className={`px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
-                  isActive('AcolyteDashboard')
-                    ? 'text-[#d4a044] bg-[#d4a044]/10'
-                    : 'text-[#2d2d2d] hover:text-[#1a3f8f] hover:bg-gray-50'
-                }`}
-              >
-                Dashboard
-              </Link>
             </div>
 
             {/* Desktop CTA */}
             <div className="hidden lg:flex items-center gap-3">
-              {!loading && (
-                user ? (
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" className="gap-2">
-                        <User className="w-4 h-4" />
-                        {user.full_name || user.email}
-                        <ChevronDown className="w-4 h-4" />
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" className="w-56">
-                      <DropdownMenuItem asChild>
-                        <Link to={createPageUrl('AcolyteDashboard')} className="cursor-pointer">
-                          <Shield className="w-4 h-4 mr-2" />
-                          Dashboard
-                        </Link>
-                      </DropdownMenuItem>
-                      <DropdownMenuSeparator />
-                      <DropdownMenuItem onClick={async () => {
-                        await base44.auth.logout();
-                        window.location.href = createPageUrl('Home');
-                      }} className="cursor-pointer text-red-600">
-                        <LogOut className="w-4 h-4 mr-2" />
-                        Logout
-                      </DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                ) : (
-                  <Button 
-                    variant="outline"
-                    onClick={() => base44.auth.redirectToLogin(createPageUrl('AcolyteDashboard'))}
-                  >
-                    <User className="w-4 h-4 mr-2" />
-                    Login
-                  </Button>
-                )
-              )}
+              <Link
+                to={createPageUrl('Contact')}
+                className="text-sm font-medium text-[#2d2d2d] hover:text-[#1a3f8f] transition-colors"
+              >
+                Contact
+              </Link>
               <Button 
                 asChild
                 className="bg-[#d4a044] hover:bg-[#c2903a] text-white font-semibold"
@@ -196,54 +128,9 @@ export default function Layout({ children, currentPageName }) {
                         {item.name}
                       </Link>
                     ))}
-                    <Link
-                      to={createPageUrl('AcolyteDashboard')}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={`flex items-center gap-3 px-6 py-3 transition-colors ${
-                        isActive('AcolyteDashboard')
-                          ? 'text-[#d4a044] bg-[#d4a044]/10'
-                          : 'text-[#2d2d2d] hover:text-[#1a3f8f] hover:bg-gray-50'
-                      }`}
-                    >
-                      <Shield className="w-5 h-5" />
-                      Dashboard
-                    </Link>
                   </div>
 
-                  <div className="p-6 border-t space-y-2">
-                    {!loading && (
-                      user ? (
-                        <>
-                          <div className="px-4 py-2 bg-gray-50 rounded-lg mb-2">
-                            <p className="text-xs text-gray-500">Logged in as</p>
-                            <p className="text-sm font-medium text-gray-900">{user.full_name || user.email}</p>
-                          </div>
-                          <Button 
-                            variant="outline"
-                            className="w-full"
-                            onClick={async () => {
-                              await base44.auth.logout();
-                              window.location.href = createPageUrl('Home');
-                            }}
-                          >
-                            <LogOut className="w-4 h-4 mr-2" />
-                            Logout
-                          </Button>
-                        </>
-                      ) : (
-                        <Button 
-                          variant="outline"
-                          className="w-full"
-                          onClick={() => {
-                            base44.auth.redirectToLogin(createPageUrl('AcolyteDashboard'));
-                            setMobileMenuOpen(false);
-                          }}
-                        >
-                          <User className="w-4 h-4 mr-2" />
-                          Login
-                        </Button>
-                      )
-                    )}
+                  <div className="p-6 border-t">
                     <Button 
                       asChild
                       className="w-full bg-[#d4a044] hover:bg-[#c2903a] text-white font-semibold"
