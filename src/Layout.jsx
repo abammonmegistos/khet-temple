@@ -66,15 +66,8 @@ export default function Layout({ children, currentPageName }) {
   };
 
   const handleLogout = async () => {
-    try {
-      await base44.auth.logout();
-      setTimeout(() => {
-        window.location.reload();
-      }, 100);
-    } catch (error) {
-      console.error('Logout error:', error);
-      window.location.reload();
-    }
+    await base44.auth.logout();
+    navigate(createPageUrl('Home'));
   };
 
   const navigation = [
