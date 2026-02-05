@@ -44,11 +44,23 @@ Deno.serve(async (req) => {
           let discountCode, liveGrimoireCode;
           
           if (tier === 'neophyte') {
-            discountCode = `NEOPHYTE-${Date.now().toString(36).toUpperCase()}`;
-            liveGrimoireCode = `LG-NEO-${Date.now().toString(36).toUpperCase()}`;
+            discountCode = 'WASPSH144';
+            try {
+              const codeResponse = await base44.asServiceRole.functions.invoke('fetchLiveGrimoireCode', {});
+              liveGrimoireCode = codeResponse.data?.code;
+            } catch (error) {
+              console.error('Failed to fetch LiveGrimoire code:', error);
+              liveGrimoireCode = `LG-NEO-${Date.now().toString(36).toUpperCase()}`;
+            }
           } else if (tier === 'adeptus') {
             discountCode = `ADEPTUS-${Date.now().toString(36).toUpperCase()}`;
-            liveGrimoireCode = `LG-ADP-${Date.now().toString(36).toUpperCase()}`;
+            try {
+              const codeResponse = await base44.asServiceRole.functions.invoke('fetchLiveGrimoireCode', {});
+              liveGrimoireCode = codeResponse.data?.code;
+            } catch (error) {
+              console.error('Failed to fetch LiveGrimoire code:', error);
+              liveGrimoireCode = `LG-ADP-${Date.now().toString(36).toUpperCase()}`;
+            }
           }
 
           // Create membership
