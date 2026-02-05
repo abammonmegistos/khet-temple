@@ -57,7 +57,7 @@ export default function AcolyteApplication() {
       });
 
       // Create acolyte membership
-      const discountCode = `ACOLYTE-${user.id.slice(0, 6).toUpperCase()}`;
+      const discountCode = 'WASPSH144';
       await base44.entities.Membership.create({
         user_email: user.email,
         tier: 'acolyte',
