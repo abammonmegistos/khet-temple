@@ -31,10 +31,10 @@ export default function AcolyteApplication() {
           tier: 'acolyte'
         });
         if (memberships.length > 0) {
-          window.location.href = '/acolyte-dashboard';
+          window.location.href = '/AcolyteDashboard';
         }
       } catch (error) {
-        await base44.auth.redirectToLogin('/acolyte-application');
+        await base44.auth.redirectToLogin('/AcolyteApplication');
       }
     };
     fetchUser();
@@ -70,7 +70,7 @@ export default function AcolyteApplication() {
       toast.success('Application submitted successfully!');
       
       setTimeout(() => {
-        window.location.href = '/acolyte-dashboard';
+        window.location.href = '/AcolyteDashboard';
       }, 2000);
     } catch (error) {
       toast.error('Failed to submit application');
