@@ -99,7 +99,7 @@ export default function MemberDashboard() {
       name: 'Neophyte',
       color: 'bg-blue-100 text-blue-800',
       icon: Sparkles,
-      discount: null
+      discount: 'WASPSH144'
     },
     initiate: {
       name: 'Initiate',
@@ -202,15 +202,15 @@ export default function MemberDashboard() {
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-sm text-[#4A4A4A] mb-3">Your {currentTier.discount} discount code:</p>
+                <p className="text-sm text-[#4A4A4A] mb-3">Your discount code:</p>
                 <div className="flex items-center gap-2">
                   <code className="flex-1 bg-[#2D1B4E]/5 px-3 py-2 rounded text-sm font-mono">
-                    {membership.discount_code || `${membership.tier.toUpperCase()}-${user.id.slice(0, 6).toUpperCase()}`}
+                    {membership.tier === 'neophyte' || membership.tier === 'acolyte' ? 'WASPSH144' : (membership.discount_code || `${membership.tier.toUpperCase()}-${user.id.slice(0, 6).toUpperCase()}`)}
                   </code>
                   <Button
                     size="icon"
                     variant="outline"
-                    onClick={() => copyToClipboard(membership.discount_code || `${membership.tier.toUpperCase()}-${user.id.slice(0, 6).toUpperCase()}`, 'discount')}
+                    onClick={() => copyToClipboard(membership.tier === 'neophyte' || membership.tier === 'acolyte' ? 'WASPSH144' : (membership.discount_code || `${membership.tier.toUpperCase()}-${user.id.slice(0, 6).toUpperCase()}`), 'discount')}
                   >
                     {copied === 'discount' ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                   </Button>
@@ -265,12 +265,20 @@ export default function MemberDashboard() {
         </div>
 
         {/* Main Content Tabs */}
-        <Tabs defaultValue="livestreams" className="space-y-6">
+        <Tabs defaultValue={membership.tier === 'neophyte' ? 'events' : 'livestreams'} className="space-y-6">
           <TabsList className="bg-white">
-            <TabsTrigger value="livestreams">
-              <Video className="w-4 h-4 mr-2" />
-              Livestreams
-            </TabsTrigger>
+            {membership.tier !== 'neophyte' && (
+              <TabsTrigger value="livestreams">
+                <Video className="w-4 h-4 mr-2" />
+                Livestreams
+              </TabsTrigger>
+            )}
+            {membership.tier === 'neophyte' && (
+              <TabsTrigger value="events">
+                <Calendar className="w-4 h-4 mr-2" />
+                Events Calendar
+              </TabsTrigger>
+            )}
             <TabsTrigger value="newsletters">
               <Mail className="w-4 h-4 mr-2" />
               Newsletters
@@ -286,6 +294,48 @@ export default function MemberDashboard() {
               </TabsTrigger>
             )}
           </TabsList>
+
+          {membership.tier === 'neophyte' && (
+            <TabsContent value="events">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Calendar className="w-5 h-5 text-[#C9A227]" />
+                    Upcoming Events
+                  </CardTitle>
+                  <CardDescription>
+                    View our calendar of community gatherings, rituals, and ceremonies
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    {upcomingStreams.map((stream, index) => (
+                      <div key={index} className="flex items-center justify-between py-3 border-b last:border-0">
+                        <div>
+                          <h4 className="font-medium text-[#2D1B4E]">{stream.title}</h4>
+                          <p className="text-sm text-[#4A4A4A]">{stream.date}</p>
+                        </div>
+                        {stream.live && (
+                          <Badge className="bg-red-500 text-white">
+                            <span className="w-2 h-2 bg-white rounded-full mr-2 animate-pulse" />
+                            LIVE NOW
+                          </Badge>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                  <Separator className="my-4" />
+                  <Button 
+                    variant="outline" 
+                    className="w-full"
+                    onClick={() => window.location.href = '/events'}
+                  >
+                    View Full Calendar
+                  </Button>
+                </CardContent>
+              </Card>
+            </TabsContent>
+          )}
 
           <TabsContent value="livestreams">
             <div className="space-y-4">
