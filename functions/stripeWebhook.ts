@@ -1,69 +1,68 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.6';
 import Stripe from 'npm:stripe';
 
-const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY'), {
-  apiVersion: '2023-10-16',
-});
+const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY'));
 
 Deno.serve(async (req) => {
-  const signature = req.headers.get('stripe-signature');
-  const webhookSecret = Deno.env.get('STRIPE_WEBHOOK_SECRET');
-  
   try {
+    const signature = req.headers.get('stripe-signature');
     const body = await req.text();
-    const base44 = createClientFromRequest(req);
     
-    // Verify webhook signature if secret is set
+    // Note: Add STRIPE_WEBHOOK_SECRET to environment variables when you create the webhook in Stripe
+    const webhookSecret = Deno.env.get('STRIPE_WEBHOOK_SECRET');
+    
     let event;
+    
     if (webhookSecret) {
-      event = await stripe.webhooks.constructEventAsync(
-        body,
-        signature,
-        webhookSecret
-      );
+      // Validate webhook signature if secret is available
+      event = await stripe.webhooks.constructEventAsync(body, signature, webhookSecret);
     } else {
-      // For testing without webhook secret
+      // Parse without validation (for development)
       event = JSON.parse(body);
     }
 
-    // Handle successful subscription payment
+    // Initialize base44 client with service role for webhook operations
+    const base44 = createClientFromRequest(req);
+
+    // Handle successful subscription creation
     if (event.type === 'checkout.session.completed') {
       const session = event.data.object;
       
       if (session.mode === 'subscription') {
-        const userEmail = session.client_reference_id || session.metadata.user_email;
+        const userEmail = session.metadata.user_email;
         const tier = session.metadata.tier;
-
-        // Generate discount code based on tier
-        const discountCodes = {
-          neophyte: 'NEOPHYTE10',
-          adeptus: 'ADEPTUS15',
-          magus: 'MAGUS20'
-        };
-
+        
         // Check if membership already exists
         const existing = await base44.asServiceRole.entities.Membership.filter({
           user_email: userEmail,
-          tier: tier
+          tier: tier,
+          status: 'active'
         });
 
         if (existing.length === 0) {
-          // Create new membership
+          // Generate discount codes based on tier
+          let discountCode, liveGrimoireCode;
+          
+          if (tier === 'neophyte') {
+            discountCode = `NEOPHYTE-${Date.now().toString(36).toUpperCase()}`;
+            liveGrimoireCode = `LG-NEO-${Date.now().toString(36).toUpperCase()}`;
+          } else if (tier === 'adeptus') {
+            discountCode = `ADEPTUS-${Date.now().toString(36).toUpperCase()}`;
+            liveGrimoireCode = `LG-ADP-${Date.now().toString(36).toUpperCase()}`;
+          }
+
+          // Create membership
           await base44.asServiceRole.entities.Membership.create({
             user_email: userEmail,
             tier: tier,
             status: 'active',
             start_date: new Date().toISOString().split('T')[0],
             next_billing_date: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
-            discount_code: discountCodes[tier] || '',
-            livegrimoire_code: tier === 'neophyte' ? `LG-${Date.now().toString(36).toUpperCase()}` : ''
+            discount_code: discountCode,
+            livegrimoire_code: liveGrimoireCode
           });
-        } else {
-          // Update existing membership to active
-          await base44.asServiceRole.entities.Membership.update(existing[0].id, {
-            status: 'active',
-            next_billing_date: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0]
-          });
+
+          console.log(`Membership created for ${userEmail} - tier: ${tier}`);
         }
       }
     }
@@ -72,13 +71,13 @@ Deno.serve(async (req) => {
     if (event.type === 'customer.subscription.deleted') {
       const subscription = event.data.object;
       const userEmail = subscription.metadata?.user_email;
-      
+
       if (userEmail) {
         const memberships = await base44.asServiceRole.entities.Membership.filter({
           user_email: userEmail,
           status: 'active'
         });
-        
+
         for (const membership of memberships) {
           await base44.asServiceRole.entities.Membership.update(membership.id, {
             status: 'cancelled'

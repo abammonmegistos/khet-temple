@@ -105,10 +105,20 @@ export default function Patrons() {
     }
   ];
 
-  const handleDonation = (platform) => {
-    const amount = selectedAmount || donationAmount;
-    // In production, this would integrate with the actual payment platform
-    console.log(`Donating ${amount} via ${platform}`);
+  const handleCheckout = async (tier) => {
+    try {
+      const response = await base44.functions.invoke('createCheckoutSession', {
+        priceId: tier.priceId,
+        tier: tier.tier
+      });
+      
+      if (response.data.url) {
+        window.location.href = response.data.url;
+      }
+    } catch (error) {
+      console.error('Checkout error:', error);
+      alert('Failed to start checkout. Please try again.');
+    }
   };
 
   return (
