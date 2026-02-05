@@ -138,6 +138,18 @@ export default function Layout({ children, currentPageName }) {
                         {item.name}
                       </Link>
                     ))}
+                    <Link
+                      to={createPageUrl('AcolyteDashboard')}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={`flex items-center gap-3 px-6 py-3 transition-colors ${
+                        isActive('AcolyteDashboard')
+                          ? 'text-[#d4a044] bg-[#d4a044]/10'
+                          : 'text-[#2d2d2d] hover:text-[#1a3f8f] hover:bg-gray-50'
+                      }`}
+                    >
+                      <Shield className="w-5 h-5" />
+                      Dashboard
+                    </Link>
                   </div>
 
                   <div className="p-6 border-t">
