@@ -25,7 +25,8 @@ export default function AcolyteApplication() {
       try {
         const isAuthenticated = await base44.auth.isAuthenticated();
         if (!isAuthenticated) {
-          window.location.href = createPageUrl('Home');
+          // Redirect to Base44 login with 2FA, then return to this page
+          base44.auth.redirectToLogin(createPageUrl('AcolyteApplication'));
           return;
         }
 
@@ -41,7 +42,7 @@ export default function AcolyteApplication() {
           window.location.href = createPageUrl('AcolyteDashboard');
         }
       } catch (error) {
-        window.location.href = createPageUrl('Home');
+        base44.auth.redirectToLogin(createPageUrl('AcolyteApplication'));
       }
     };
     fetchUser();
