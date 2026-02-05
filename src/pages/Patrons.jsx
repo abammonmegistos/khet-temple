@@ -190,64 +190,14 @@ export default function Patrons() {
                       Make a One-Time Gift
                     </h3>
 
-                    <div className="grid grid-cols-4 gap-3 mb-6">
-                      {presetAmounts.map((amount) => (
-                        <button
-                          key={amount}
-                          onClick={() => {
-                            setSelectedAmount(amount);
-                            setDonationAmount('');
-                          }}
-                          className={`py-3 px-4 rounded-lg border-2 font-medium transition-all ${
-                            selectedAmount === amount
-                              ? 'border-[#C9A227] bg-[#C9A227]/10 text-[#2D1B4E]'
-                              : 'border-gray-200 hover:border-[#C9A227]/50'
-                          }`}
-                        >
-                          ${amount}
-                        </button>
-                      ))}
-                    </div>
-
-                    <div className="relative mb-8">
-                      <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[#4A4A4A]">$</span>
-                      <Input
-                        type="number"
-                        placeholder="Other amount"
-                        value={donationAmount}
-                        onChange={(e) => {
-                          setDonationAmount(e.target.value);
-                          setSelectedAmount(null);
-                        }}
-                        className="pl-8 py-6 text-lg"
+                    <div style={{position:'relative', overflow:'hidden', height:'450px', width:'100%'}}>
+                      <iframe 
+                        title='Donation form powered by Zeffy' 
+                        style={{position: 'absolute', border: 0, top:0, left:0, bottom:0, right:0, width:'100%', height:'100%'}} 
+                        src='https://www.zeffy.com/embed/donation-form/support-our-mission-9' 
+                        allowpaymentrequest="true"
+                        allowTransparency="true"
                       />
-                    </div>
-
-                    <div className="space-y-4">
-                      <Button 
-                        className="w-full bg-[#C9A227] hover:bg-[#B8922A] text-[#2D1B4E] font-semibold py-6 text-lg"
-                        onClick={() => handleDonation('zeffy')}
-                      >
-                        <Gift className="mr-2 w-5 h-5" />
-                        Donate with Zeffy (0% fees)
-                      </Button>
-                      <div className="grid grid-cols-2 gap-4">
-                        <Button 
-                          variant="outline"
-                          className="border-[#2D1B4E] text-[#2D1B4E] hover:bg-[#2D1B4E] hover:text-white"
-                          onClick={() => handleDonation('stripe')}
-                        >
-                          <CreditCard className="mr-2 w-4 h-4" />
-                          Card
-                        </Button>
-                        <Button 
-                          variant="outline"
-                          className="border-[#2D1B4E] text-[#2D1B4E] hover:bg-[#2D1B4E] hover:text-white"
-                          onClick={() => handleDonation('paypal')}
-                        >
-                          PayPal
-                        </Button>
-                      </div>
                     </div>
                   </CardContent>
                 </Card>
