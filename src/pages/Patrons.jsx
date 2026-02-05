@@ -258,6 +258,7 @@ export default function Patrons() {
                               ? 'bg-[#C9A227] hover:bg-[#B8922A] text-[#2D1B4E]'
                               : 'bg-[#2D1B4E] hover:bg-[#1E3A5F] text-white'
                           }`}
+                          onClick={() => window.location.href = '/member-dashboard'}
                         >
                           Become a {tier.name}
                         </Button>
