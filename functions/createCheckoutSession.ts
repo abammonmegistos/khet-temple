@@ -15,6 +15,8 @@ Deno.serve(async (req) => {
     const { priceId, tier } = await req.json();
 
     // Create Stripe checkout session
+    const origin = req.headers.get('origin') || 'https://your-app-url.com';
+    
     const session = await stripe.checkout.sessions.create({
       payment_method_types: ['card'],
       line_items: [
@@ -24,8 +26,8 @@ Deno.serve(async (req) => {
         },
       ],
       mode: 'subscription',
-      success_url: `${req.headers.get('origin')}/MemberDashboard?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${req.headers.get('origin')}/Patrons`,
+      success_url: `${origin}/MemberDashboard?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${origin}/Patrons`,
       client_reference_id: user.email,
       metadata: {
         user_email: user.email,
