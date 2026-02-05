@@ -59,6 +59,9 @@ import LiveGrimoire from './pages/LiveGrimoire';
 import Patrons from './pages/Patrons';
 import Service from './pages/Service';
 import MemberDashboard from './pages/MemberDashboard';
+import AcolyteApplication from './pages/AcolyteApplication';
+import AcolyteDashboard from './pages/AcolyteDashboard';
+import MagusDashboard from './pages/MagusDashboard';
 import __Layout from './Layout.jsx';
 
 
@@ -75,6 +78,9 @@ export const PAGES = {
     "Patrons": Patrons,
     "Service": Service,
     "MemberDashboard": MemberDashboard,
+    "AcolyteApplication": AcolyteApplication,
+    "AcolyteDashboard": AcolyteDashboard,
+    "MagusDashboard": MagusDashboard,
 }
 
 export const pagesConfig = {
