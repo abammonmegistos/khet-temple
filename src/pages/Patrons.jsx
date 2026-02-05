@@ -199,6 +199,16 @@ export default function Patrons() {
                         allowTransparency="true"
                       />
                     </div>
+
+                    <div className="mt-6">
+                      <Button 
+                        className="w-full bg-[#2D1B4E] hover:bg-[#1E3A5F] text-white font-semibold py-4"
+                        onClick={() => window.open('https://commerce.coinbase.com/checkout/4b8f63c0-c379-4e15-85c7-8ecb143ea9da', '_blank')}
+                      >
+                        <CreditCard className="mr-2 w-5 h-5" />
+                        Donate with Crypto
+                      </Button>
+                    </div>
                   </CardContent>
                 </Card>
               </div>
