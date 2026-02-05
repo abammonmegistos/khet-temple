@@ -102,15 +102,15 @@ export default function DashboardNav() {
               </Button>
 
               <Button
-                asChild
-                onClick={() => setShowDialog(false)}
+                onClick={() => {
+                  setShowDialog(false);
+                  base44.auth.redirectToLogin(createPageUrl('AcolyteApplication'));
+                }}
                 className="bg-[#C9A227] hover:bg-[#B8922A] text-[#2D1B4E] h-auto py-4 flex flex-col items-center justify-center gap-2"
               >
-                <Link to={createPageUrl('AcolyteApplication')}>
-                  <UserPlus className="w-5 h-5" />
-                  <span>Apply for Membership</span>
-                  <span className="text-xs font-normal text-[#2D1B4E]/70">Create a new account</span>
-                </Link>
+                <UserPlus className="w-5 h-5" />
+                <span>Apply for Membership</span>
+                <span className="text-xs font-normal text-[#2D1B4E]/70">Create a new account</span>
               </Button>
             </div>
           ) : (
