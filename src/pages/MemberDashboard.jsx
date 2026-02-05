@@ -89,6 +89,12 @@ export default function MemberDashboard() {
   }
 
   const tierConfig = {
+    acolyte: {
+      name: 'Acolyte',
+      color: 'bg-green-100 text-green-800',
+      icon: Sparkles,
+      discount: '5%'
+    },
     neophyte: {
       name: 'Neophyte',
       color: 'bg-blue-100 text-blue-800',
@@ -109,7 +115,7 @@ export default function MemberDashboard() {
     }
   };
 
-  const currentTier = tierConfig[membership.tier];
+  const currentTier = tierConfig[membership.tier] || tierConfig.acolyte;
   const TierIcon = currentTier.icon;
 
   const upcomingStreams = [
