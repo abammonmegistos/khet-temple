@@ -68,6 +68,16 @@ export default function Layout({ children, currentPageName }) {
                   {item.name}
                 </Link>
               ))}
+              <Link
+                to={createPageUrl('AcolyteDashboard')}
+                className={`px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
+                  isActive('AcolyteDashboard')
+                    ? 'text-[#d4a044] bg-[#d4a044]/10'
+                    : 'text-[#2d2d2d] hover:text-[#1a3f8f] hover:bg-gray-50'
+                }`}
+              >
+                Dashboard
+              </Link>
             </div>
 
             {/* Desktop CTA */}
