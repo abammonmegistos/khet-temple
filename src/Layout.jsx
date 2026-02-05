@@ -127,7 +127,10 @@ export default function Layout({ children, currentPageName }) {
                         </Link>
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
-                      <DropdownMenuItem onClick={() => base44.auth.logout()} className="cursor-pointer text-red-600">
+                      <DropdownMenuItem onClick={async () => {
+                        await base44.auth.logout();
+                        window.location.reload();
+                      }} className="cursor-pointer text-red-600">
                         <LogOut className="w-4 h-4 mr-2" />
                         Logout
                       </DropdownMenuItem>
@@ -218,9 +221,10 @@ export default function Layout({ children, currentPageName }) {
                           <Button 
                             variant="outline"
                             className="w-full"
-                            onClick={() => {
-                              base44.auth.logout();
+                            onClick={async () => {
+                              await base44.auth.logout();
                               setMobileMenuOpen(false);
+                              window.location.reload();
                             }}
                           >
                             <LogOut className="w-4 h-4 mr-2" />
