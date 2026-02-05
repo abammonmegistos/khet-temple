@@ -49,6 +49,7 @@
  */
 import About from './pages/About';
 import AcolyteApplication from './pages/AcolyteApplication';
+import AcolyteDashboard from './pages/AcolyteDashboard';
 import Bazaar from './pages/Bazaar';
 import Clergy from './pages/Clergy';
 import Contact from './pages/Contact';
@@ -61,13 +62,13 @@ import MagusDashboard from './pages/MagusDashboard';
 import MemberDashboard from './pages/MemberDashboard';
 import Patrons from './pages/Patrons';
 import Service from './pages/Service';
-import AcolyteDashboard from './pages/AcolyteDashboard';
 import __Layout from './Layout.jsx';
 
 
 export const PAGES = {
     "About": About,
     "AcolyteApplication": AcolyteApplication,
+    "AcolyteDashboard": AcolyteDashboard,
     "Bazaar": Bazaar,
     "Clergy": Clergy,
     "Contact": Contact,
@@ -80,7 +81,6 @@ export const PAGES = {
     "MemberDashboard": MemberDashboard,
     "Patrons": Patrons,
     "Service": Service,
-    "AcolyteDashboard": AcolyteDashboard,
 }
 
 export const pagesConfig = {

@@ -1,16 +1,8 @@
-import React, { useState, useEffect } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import React, { useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { createPageUrl } from './utils';
-import { base44 } from '@/api/base44Client';
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 import { 
   Menu, 
   X, 
@@ -25,50 +17,12 @@ import {
   Home,
   Info,
   Youtube,
-  Instagram,
-  User,
-  LogOut
+  Instagram
 } from 'lucide-react';
 
 export default function Layout({ children, currentPageName }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [showAuthDialog, setShowAuthDialog] = useState(false);
-  const [loading, setLoading] = useState(true);
   const location = useLocation();
-  const navigate = useNavigate();
-
-  useEffect(() => {
-    checkAuth();
-  }, []);
-
-  const checkAuth = async () => {
-    try {
-      const authenticated = await base44.auth.isAuthenticated();
-      setIsAuthenticated(authenticated);
-    } catch (error) {
-      setIsAuthenticated(false);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleDashboardClick = () => {
-    if (isAuthenticated) {
-      navigate(createPageUrl('AcolyteDashboard'));
-    } else {
-      setShowAuthDialog(true);
-    }
-  };
-
-  const handleLogin = () => {
-    base44.auth.redirectToLogin(window.location.pathname);
-  };
-
-  const handleLogout = async () => {
-    await base44.auth.logout();
-    window.location.href = '/';
-  };
 
   const navigation = [
     { name: 'Home', href: 'Home', icon: Home },
@@ -118,28 +72,12 @@ export default function Layout({ children, currentPageName }) {
 
             {/* Desktop CTA */}
             <div className="hidden lg:flex items-center gap-3">
-              {!loading && (
-                <>
-                  <Button
-                    onClick={handleDashboardClick}
-                    variant="outline"
-                    className="border-[#1a3f8f] text-[#1a3f8f] hover:bg-[#1a3f8f] hover:text-white"
-                  >
-                    <User className="w-4 h-4 mr-2" />
-                    My Dashboard
-                  </Button>
-                  {isAuthenticated && (
-                    <Button
-                      onClick={handleLogout}
-                      variant="ghost"
-                      size="icon"
-                      className="text-[#6b6b6b] hover:text-[#1a3f8f]"
-                    >
-                      <LogOut className="w-4 h-4" />
-                    </Button>
-                  )}
-                </>
-              )}
+              <Link
+                to={createPageUrl('Contact')}
+                className="text-sm font-medium text-[#2d2d2d] hover:text-[#1a3f8f] transition-colors"
+              >
+                Contact
+              </Link>
               <Button 
                 asChild
                 className="bg-[#d4a044] hover:bg-[#c2903a] text-white font-semibold"
@@ -192,35 +130,7 @@ export default function Layout({ children, currentPageName }) {
                     ))}
                   </div>
 
-                  <div className="p-6 border-t space-y-3">
-                    {!loading && (
-                      <>
-                        <Button
-                          onClick={() => {
-                            setMobileMenuOpen(false);
-                            handleDashboardClick();
-                          }}
-                          variant="outline"
-                          className="w-full border-[#1a3f8f] text-[#1a3f8f]"
-                        >
-                          <User className="w-4 h-4 mr-2" />
-                          My Dashboard
-                        </Button>
-                        {isAuthenticated && (
-                          <Button
-                            onClick={() => {
-                              setMobileMenuOpen(false);
-                              handleLogout();
-                            }}
-                            variant="ghost"
-                            className="w-full"
-                          >
-                            <LogOut className="w-4 h-4 mr-2" />
-                            Logout
-                          </Button>
-                        )}
-                      </>
-                    )}
+                  <div className="p-6 border-t">
                     <Button 
                       asChild
                       className="w-full bg-[#d4a044] hover:bg-[#c2903a] text-white font-semibold"
@@ -242,36 +152,6 @@ export default function Layout({ children, currentPageName }) {
       <main className="flex-1">
         {children}
       </main>
-
-      {/* Auth Dialog */}
-      <Dialog open={showAuthDialog} onOpenChange={setShowAuthDialog}>
-        <DialogContent className="sm:max-w-md">
-          <DialogHeader>
-            <DialogTitle className="text-2xl font-serif text-[#1a3f8f]">Access Your Dashboard</DialogTitle>
-            <DialogDescription className="text-[#6b6b6b]">
-              Login to your account or apply for membership to access your personalized dashboard.
-            </DialogDescription>
-          </DialogHeader>
-          <div className="space-y-3 mt-4">
-            <Button
-              onClick={handleLogin}
-              className="w-full bg-[#1a3f8f] hover:bg-[#2451b0] text-white"
-            >
-              <User className="w-4 h-4 mr-2" />
-              Login to Account
-            </Button>
-            <Button
-              asChild
-              variant="outline"
-              className="w-full border-[#d4a044] text-[#d4a044] hover:bg-[#d4a044] hover:text-white"
-            >
-              <Link to={createPageUrl('AcolyteApplication')} onClick={() => setShowAuthDialog(false)}>
-                Apply for Membership
-              </Link>
-            </Button>
-          </div>
-        </DialogContent>
-      </Dialog>
 
       {/* Footer */}
       <footer className="bg-[#1a3f8f] text-white">

@@ -143,12 +143,12 @@ export default function AcolyteDashboard() {
               <p className="text-sm text-[#4A4A4A] mb-3">Your 5% discount code:</p>
               <div className="flex items-center gap-2">
                 <code className="flex-1 bg-[#2D1B4E]/5 px-3 py-2 rounded text-sm font-mono">
-                  WASPSH144
+                  {membership.discount_code}
                 </code>
                 <Button
                   size="icon"
                   variant="outline"
-                  onClick={() => copyToClipboard('WASPSH144')}
+                  onClick={() => copyToClipboard(membership.discount_code)}
                 >
                   {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                 </Button>
