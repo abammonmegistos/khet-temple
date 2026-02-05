@@ -2,14 +2,21 @@ import React, { useState, useEffect } from 'react';
 import { base44 } from '@/api/base44Client';
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '../utils';
-import { Sparkles, LogIn, Zap, Gift } from 'lucide-react';
+import { Sparkles, LogIn, UserPlus, Loader2 } from 'lucide-react';
+import { toast } from 'sonner';
 
 export default function DashboardNav() {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [showDialog, setShowDialog] = useState(false);
+  const [mode, setMode] = useState('choose'); // 'choose', 'login'
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
     const checkAuth = async () => {
@@ -28,6 +35,24 @@ export default function DashboardNav() {
     checkAuth();
   }, []);
 
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    setSubmitting(true);
+    try {
+      await base44.auth.login(email, password);
+      window.location.reload();
+    } catch (error) {
+      toast.error('Invalid email or password');
+      setSubmitting(false);
+    }
+  };
+
+  const resetDialog = () => {
+    setMode('choose');
+    setEmail('');
+    setPassword('');
+  };
+
   if (loading) return null;
 
   if (user) {
@@ -44,47 +69,92 @@ export default function DashboardNav() {
   return (
     <>
       <Button 
-        onClick={() => setShowDialog(true)}
+        onClick={() => { setShowDialog(true); resetDialog(); }}
         className="bg-[#1a3f8f] hover:bg-[#0f2a5f] text-white font-semibold"
       >
         <Sparkles className="w-4 h-4 mr-2" />
         Dashboard
       </Button>
 
-      <Dialog open={showDialog} onOpenChange={setShowDialog}>
+      <Dialog open={showDialog} onOpenChange={(open) => { setShowDialog(open); if (!open) resetDialog(); }}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Access Your Dashboard</DialogTitle>
+            <DialogTitle>
+              {mode === 'choose' ? 'Access Your Dashboard' : 'Member Login'}
+            </DialogTitle>
             <DialogDescription>
-              Choose how you'd like to access member benefits
+              {mode === 'choose' 
+                ? 'Login to your account or apply for membership'
+                : 'Enter your credentials to access your dashboard'
+              }
             </DialogDescription>
           </DialogHeader>
 
-          <div className="grid gap-3 mt-6">
-            <Button
-              asChild
-              onClick={() => setShowDialog(false)}
-              className="bg-emerald-600 hover:bg-emerald-700 text-white h-auto py-4 flex flex-col items-center justify-center gap-2"
-            >
-              <Link to={createPageUrl('Service')}>
-                <Zap className="w-5 h-5" />
-                <span>Service Membership</span>
-                <span className="text-xs font-normal text-emerald-100">Apply for free acolyte tier</span>
-              </Link>
-            </Button>
+          {mode === 'choose' ? (
+            <div className="grid gap-3 mt-6">
+              <Button
+                onClick={() => setMode('login')}
+                className="bg-[#1a3f8f] hover:bg-[#0f2a5f] text-white h-auto py-4 flex flex-col items-center justify-center gap-2"
+              >
+                <LogIn className="w-5 h-5" />
+                <span>Login</span>
+                <span className="text-xs font-normal text-blue-100">I already have an account</span>
+              </Button>
 
-            <Button
-              asChild
-              onClick={() => setShowDialog(false)}
-              className="bg-amber-600 hover:bg-amber-700 text-white h-auto py-4 flex flex-col items-center justify-center gap-2"
-            >
-              <Link to={createPageUrl('Patrons')}>
-                <Gift className="w-5 h-5" />
-                <span>Premium Subscription</span>
-                <span className="text-xs font-normal text-amber-100">Unlock exclusive content</span>
-              </Link>
-            </Button>
-          </div>
+              <Button
+                asChild
+                onClick={() => setShowDialog(false)}
+                className="bg-[#C9A227] hover:bg-[#B8922A] text-[#2D1B4E] h-auto py-4 flex flex-col items-center justify-center gap-2"
+              >
+                <Link to={createPageUrl('AcolyteApplication')}>
+                  <UserPlus className="w-5 h-5" />
+                  <span>Apply for Membership</span>
+                  <span className="text-xs font-normal text-[#2D1B4E]/70">Create a new account</span>
+                </Link>
+              </Button>
+            </div>
+          ) : (
+            <form onSubmit={handleLogin} className="space-y-4 mt-4">
+              <div className="space-y-2">
+                <Label htmlFor="email">Email</Label>
+                <Input
+                  id="email"
+                  type="email"
+                  placeholder="your@email.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="password">Password</Label>
+                <Input
+                  id="password"
+                  type="password"
+                  placeholder="••••••••"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                />
+              </div>
+              <Button 
+                type="submit" 
+                className="w-full bg-[#1a3f8f] hover:bg-[#0f2a5f]"
+                disabled={submitting}
+              >
+                {submitting ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <LogIn className="w-4 h-4 mr-2" />}
+                {submitting ? 'Logging in...' : 'Login'}
+              </Button>
+              <Button 
+                type="button" 
+                variant="ghost" 
+                className="w-full"
+                onClick={() => setMode('choose')}
+              >
+                Back
+              </Button>
+            </form>
+          )}
         </DialogContent>
       </Dialog>
     </>
