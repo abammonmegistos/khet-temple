@@ -51,7 +51,7 @@ export default function TierUpgradeDialog({ open, onOpenChange, userEmail }) {
         'Exclusive YouTube Content',
         'Private Session Credits (1 per 3 months)',
         'Book Dr. Stone or Abammon',
-        'Bazaar Discount: 20%',
+        'Bazaar Discount: DEHYDEZ441 (20%)',
         'VIP Event Access'
       ]
     }

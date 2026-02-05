@@ -103,8 +103,8 @@ export default function AcolyteDashboard() {
   const tierConfig = {
     acolyte: { name: 'Acolyte', color: 'bg-green-100 text-green-800', icon: Sparkles, discount: '5%', code: membership.discount_code },
     neophyte: { name: 'Neophyte', color: 'bg-blue-100 text-blue-800', icon: Sparkles, discount: 'WASPSH144', code: 'WASPSH144' },
-    initiate: { name: 'Initiate', color: 'bg-purple-100 text-purple-800', icon: BookOpen, discount: 'DEHARAYUZ416', code: 'DEHARAYUZ416' },
-    adeptus: { name: 'Adeptus', color: 'bg-amber-100 text-amber-800', icon: Crown, discount: '20%', code: membership.discount_code }
+    initiate: { name: 'Initiate', color: 'bg-purple-100 text-purple-800', icon: BookOpen, discount: 'DEHARAYUZ416 (10%)', code: 'DEHARAYUZ416' },
+    adeptus: { name: 'Adeptus', color: 'bg-amber-100 text-amber-800', icon: Crown, discount: 'DEHYDEZ441 (20%)', code: 'DEHYDEZ441' }
   };
   const currentTier = tierConfig[tier] || tierConfig.acolyte;
 
