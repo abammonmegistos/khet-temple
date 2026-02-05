@@ -62,18 +62,6 @@ export default function DashboardNav() {
 
           <div className="grid gap-3 mt-6">
             <Button
-              onClick={async () => {
-                await base44.auth.redirectToLogin();
-                setShowDialog(false);
-              }}
-              className="bg-blue-600 hover:bg-blue-700 text-white h-auto py-4 flex flex-col items-center justify-center gap-2"
-            >
-              <LogIn className="w-5 h-5" />
-              <span>Login</span>
-              <span className="text-xs font-normal text-blue-100">Sign in to existing account</span>
-            </Button>
-
-            <Button
               asChild
               onClick={() => setShowDialog(false)}
               className="bg-emerald-600 hover:bg-emerald-700 text-white h-auto py-4 flex flex-col items-center justify-center gap-2"
