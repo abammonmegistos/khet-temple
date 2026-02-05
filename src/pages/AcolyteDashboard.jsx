@@ -15,7 +15,8 @@ import {
   Copy,
   Check,
   ExternalLink,
-  IdCard
+  IdCard,
+  LogOut
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '../utils';
@@ -86,10 +87,22 @@ export default function AcolyteDashboard() {
       {/* Header */}
       <div className="bg-gradient-to-r from-[#2D1B4E] to-[#1E3A5F] text-white py-12 px-6">
         <div className="max-w-6xl mx-auto">
-          <Badge className="bg-purple-100 text-purple-800 mb-3">
-            <Sparkles className="w-4 h-4 mr-2" />
-            Acolyte Member
-          </Badge>
+          <div className="flex items-start justify-between mb-4">
+            <div>
+              <Badge className="bg-purple-100 text-purple-800 mb-3">
+                <Sparkles className="w-4 h-4 mr-2" />
+                Acolyte Member
+              </Badge>
+            </div>
+            <Button
+              onClick={() => base44.auth.logout()}
+              variant="outline"
+              className="text-white border-white/50 hover:bg-white/10"
+            >
+              <LogOut className="w-4 h-4 mr-2" />
+              Logout
+            </Button>
+          </div>
           <h1 className="text-3xl md:text-4xl font-serif mb-2">
             Welcome, {user.username || user.full_name}
           </h1>
