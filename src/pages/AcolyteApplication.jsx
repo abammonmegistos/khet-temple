@@ -34,7 +34,7 @@ export default function AcolyteApplication() {
           window.location.href = '/AcolyteDashboard';
         }
       } catch (error) {
-        await base44.auth.redirectToLogin('/AcolyteApplication');
+        await base44.auth.redirectToLogin();
       }
     };
     fetchUser();
