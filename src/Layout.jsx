@@ -68,10 +68,12 @@ export default function Layout({ children, currentPageName }) {
   const handleLogout = async () => {
     try {
       await base44.auth.logout();
-      window.location.href = '/';
+      setTimeout(() => {
+        window.location.reload();
+      }, 100);
     } catch (error) {
       console.error('Logout error:', error);
-      window.location.href = '/';
+      window.location.reload();
     }
   };
 
