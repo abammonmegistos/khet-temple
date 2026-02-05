@@ -1,9 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { createPageUrl } from './utils';
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { base44 } from "@/api/base44Client";
 import { 
   Menu, 
   X, 
@@ -18,35 +17,12 @@ import {
   Home,
   Info,
   Youtube,
-  Instagram,
-  LogOut,
-  User
+  Instagram
 } from 'lucide-react';
 
 export default function Layout({ children, currentPageName }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
   const location = useLocation();
-
-  useEffect(() => {
-    const checkAuth = async () => {
-      try {
-        const isAuthenticated = await base44.auth.isAuthenticated();
-        if (isAuthenticated) {
-          const currentUser = await base44.auth.me();
-          setUser(currentUser);
-        } else {
-          setUser(null);
-        }
-      } catch {
-        setUser(null);
-      } finally {
-        setLoading(false);
-      }
-    };
-    checkAuth();
-  }, []);
 
   const navigation = [
     { name: 'Home', href: 'Home', icon: Home },
@@ -102,37 +78,6 @@ export default function Layout({ children, currentPageName }) {
               >
                 Contact
               </Link>
-              {!loading && (
-                <>
-                  {user ? (
-                    <>
-                      <Link
-                        to={createPageUrl('AcolyteDashboard')}
-                        className="text-sm font-medium text-[#2d2d2d] hover:text-[#1a3f8f] transition-colors flex items-center gap-1"
-                      >
-                        <User className="w-4 h-4" />
-                        Dashboard
-                      </Link>
-                      <Button 
-                        onClick={() => base44.auth.logout()}
-                        variant="outline"
-                        className="text-sm"
-                      >
-                        <LogOut className="w-4 h-4 mr-2" />
-                        Logout
-                      </Button>
-                    </>
-                  ) : (
-                    <Button 
-                      onClick={() => base44.auth.redirectToLogin(window.location.pathname)}
-                      className="bg-[#1a3f8f] hover:bg-[#0f2a5f] text-white font-semibold"
-                    >
-                      <User className="w-4 h-4 mr-2" />
-                      Login
-                    </Button>
-                  )}
-                </>
-              )}
               <Button 
                 asChild
                 className="bg-[#d4a044] hover:bg-[#c2903a] text-white font-semibold"
@@ -185,32 +130,7 @@ export default function Layout({ children, currentPageName }) {
                     ))}
                   </div>
 
-                  <div className="p-6 border-t space-y-3">
-                    {!loading && user && (
-                      <Button 
-                        onClick={() => {
-                          base44.auth.logout();
-                          setMobileMenuOpen(false);
-                        }}
-                        variant="outline"
-                        className="w-full"
-                      >
-                        <LogOut className="w-4 h-4 mr-2" />
-                        Logout
-                      </Button>
-                    )}
-                    {!loading && !user && (
-                      <Button 
-                        onClick={() => {
-                          base44.auth.redirectToLogin(window.location.pathname);
-                          setMobileMenuOpen(false);
-                        }}
-                        className="w-full bg-[#1a3f8f] hover:bg-[#0f2a5f] text-white"
-                      >
-                        <User className="w-4 h-4 mr-2" />
-                        Login
-                      </Button>
-                    )}
+                  <div className="p-6 border-t">
                     <Button 
                       asChild
                       className="w-full bg-[#d4a044] hover:bg-[#c2903a] text-white font-semibold"
