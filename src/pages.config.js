@@ -48,6 +48,8 @@
  * The mainPage value must match a key in the PAGES object exactly.
  */
 import About from './pages/About';
+import AcolyteApplication from './pages/AcolyteApplication';
+import AcolyteDashboard from './pages/AcolyteDashboard';
 import Bazaar from './pages/Bazaar';
 import Clergy from './pages/Clergy';
 import Contact from './pages/Contact';
@@ -56,17 +58,17 @@ import EventManager from './pages/EventManager';
 import Events from './pages/Events';
 import Home from './pages/Home';
 import LiveGrimoire from './pages/LiveGrimoire';
+import MagusDashboard from './pages/MagusDashboard';
+import MemberDashboard from './pages/MemberDashboard';
 import Patrons from './pages/Patrons';
 import Service from './pages/Service';
-import MemberDashboard from './pages/MemberDashboard';
-import AcolyteApplication from './pages/AcolyteApplication';
-import AcolyteDashboard from './pages/AcolyteDashboard';
-import MagusDashboard from './pages/MagusDashboard';
 import __Layout from './Layout.jsx';
 
 
 export const PAGES = {
     "About": About,
+    "AcolyteApplication": AcolyteApplication,
+    "AcolyteDashboard": AcolyteDashboard,
     "Bazaar": Bazaar,
     "Clergy": Clergy,
     "Contact": Contact,
@@ -75,12 +77,10 @@ export const PAGES = {
     "Events": Events,
     "Home": Home,
     "LiveGrimoire": LiveGrimoire,
+    "MagusDashboard": MagusDashboard,
+    "MemberDashboard": MemberDashboard,
     "Patrons": Patrons,
     "Service": Service,
-    "MemberDashboard": MemberDashboard,
-    "AcolyteApplication": AcolyteApplication,
-    "AcolyteDashboard": AcolyteDashboard,
-    "MagusDashboard": MagusDashboard,
 }
 
 export const pagesConfig = {

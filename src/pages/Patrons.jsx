@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '../utils';
+import { base44 } from '@/api/base44Client';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { motion } from 'framer-motion';
+import { toast } from 'sonner';
 import { 
   Heart, 
   Star,
@@ -26,8 +28,22 @@ import {
 export default function Patrons() {
   const [donationAmount, setDonationAmount] = useState('');
   const [selectedAmount, setSelectedAmount] = useState(null);
+  const [loading, setLoading] = useState(null);
 
   const presetAmounts = [25, 50, 100, 250];
+
+  const handleSubscribe = async (tier) => {
+    setLoading(tier);
+    try {
+      const response = await base44.functions.invoke('createCheckoutSession', { tier });
+      if (response.data.url) {
+        window.location.href = response.data.url;
+      }
+    } catch (error) {
+      toast.error('Failed to start checkout');
+      setLoading(null);
+    }
+  };
 
   const impactAreas = [
     {
@@ -54,30 +70,34 @@ export default function Patrons() {
 
   const patronTiers = [
     {
-      name: "Initiate",
+      name: "Neophyte",
+      tier: "neophyte",
       amount: 10,
       benefits: [
         "Monthly newsletter",
         "Access to patron-only updates",
-        "Name in our Book of Supporters"
+        "Name in our Book of Supporters",
+        "LiveGrimoire premium access"
       ]
     },
     {
-      name: "Adept",
+      name: "Adeptus",
+      tier: "adeptus",
       amount: 25,
       benefits: [
-        "All Initiate benefits",
+        "All Neophyte benefits",
         "Early access to new content",
-        "10% Bazaar discount",
+        "15% Bazaar discount",
         "Exclusive Q&A sessions"
       ],
       popular: true
     },
     {
       name: "Magus",
+      tier: "magus",
       amount: 50,
       benefits: [
-        "All Adept benefits",
+        "All Adeptus benefits",
         "Monthly ritual participation",
         "20% Bazaar discount",
         "Direct clergy consultation"
@@ -258,9 +278,10 @@ export default function Patrons() {
                               ? 'bg-[#C9A227] hover:bg-[#B8922A] text-[#2D1B4E]'
                               : 'bg-[#2D1B4E] hover:bg-[#1E3A5F] text-white'
                           }`}
-                          onClick={() => window.location.href = '/member-dashboard'}
+                          onClick={() => handleSubscribe(tier.tier)}
+                          disabled={loading === tier.tier}
                         >
-                          Become a {tier.name}
+                          {loading === tier.tier ? 'Loading...' : `Become a ${tier.name}`}
                         </Button>
                       </CardContent>
                     </Card>
