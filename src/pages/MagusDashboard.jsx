@@ -301,7 +301,7 @@ export default function MagusDashboard() {
               <h2 className="text-2xl font-serif text-[#2D1B4E]">Events Calendar</h2>
               <Button 
                 className="bg-[#2D1B4E] hover:bg-[#1E3A5F]"
-                onClick={() => window.location.href = '/event-manager'}
+                onClick={() => window.location.href = '/EventManager'}
               >
                 <Calendar className="w-4 h-4 mr-2" />
                 Manage Events
