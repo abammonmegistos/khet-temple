@@ -66,9 +66,7 @@ export default function Layout({ children, currentPageName }) {
   };
 
   const handleLogout = async () => {
-    setIsAuthenticated(false);
     await base44.auth.logout();
-    navigate(createPageUrl('Home'));
   };
 
   const navigation = [
