@@ -59,6 +59,13 @@ export default function TierUpgradeDialog({ open, onOpenChange, userEmail }) {
 
   const handleSubscribe = async (tier) => {
     try {
+      // Check if user is logged in first
+      const isAuthenticated = await base44.auth.isAuthenticated();
+      if (!isAuthenticated) {
+        base44.auth.redirectToLogin(window.location.pathname);
+        return;
+      }
+
       const response = await base44.functions.invoke('createCheckoutSession', {
         priceId: tier.priceId,
         tier: tier.name.toLowerCase()
