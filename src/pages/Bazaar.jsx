@@ -14,100 +14,148 @@ import {
 
 export default function Bazaar() {
   useEffect(() => {
-    // Load Shopify Buy Button script
-    const script = document.createElement('script');
-    script.src = 'https://sdks.shopifycdn.com/buy-button/latest/buy-button-storefront.min.js';
-    script.async = true;
-    document.body.appendChild(script);
-
-    script.onload = () => {
+    const scriptURL = 'https://sdks.shopifycdn.com/buy-button/latest/buy-button-storefront.min.js';
+    
+    function loadScript() {
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = scriptURL;
+      (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(script);
+      script.onload = ShopifyBuyInit;
+    }
+    
+    function ShopifyBuyInit() {
       if (window.ShopifyBuy) {
         const client = window.ShopifyBuy.buildClient({
-          domain: 'the-adepts-college-bazaar.myshopify.com',
-          storefrontAccessToken: 'YOUR_STOREFRONT_ACCESS_TOKEN',
+          domain: 'prjunx-yt.myshopify.com',
+          storefrontAccessToken: 'c7f65d7c2c897a0840064cebb8b553b2',
         });
-
-        window.ShopifyBuy.UI.onReady(client).then((ui) => {
+        window.ShopifyBuy.UI.onReady(client).then(function (ui) {
           ui.createComponent('collection', {
-            id: 'YOUR_COLLECTION_ID',
-            node: document.getElementById('shopify-collection-component'),
+            id: '482413707479',
+            node: document.getElementById('collection-component-1770250776589'),
             moneyFormat: '%24%7B%7Bamount%7D%7D',
             options: {
-              product: {
-                styles: {
-                  product: {
-                    '@media (min-width: 601px)': {
-                      'max-width': 'calc(25% - 20px)',
-                      'margin-left': '20px',
-                      'margin-bottom': '50px',
-                      'width': 'calc(25% - 20px)'
+              "product": {
+                "styles": {
+                  "product": {
+                    "@media (min-width: 601px)": {
+                      "max-width": "calc(25% - 20px)",
+                      "margin-left": "20px",
+                      "margin-bottom": "50px",
+                      "width": "calc(25% - 20px)"
                     },
-                    'img': {
-                      'height': 'calc(100% - 15px)',
-                      'position': 'absolute',
-                      'left': '0',
-                      'right': '0',
-                      'top': '0',
+                    "img": {
+                      "height": "calc(100% - 15px)",
+                      "position": "absolute",
+                      "left": "0",
+                      "right": "0",
+                      "top": "0"
                     },
-                    'imgWrapper': {
-                      'padding-top': 'calc(75% + 15px)',
-                      'position': 'relative',
-                      'height': '0'
+                    "imgWrapper": {
+                      "padding-top": "calc(75% + 15px)",
+                      "position": "relative",
+                      "height": "0"
                     }
                   },
-                  button: {
-                    'background-color': '#2d1b4e',
-                    ':hover': {
-                      'background-color': '#1e3a5f'
+                  "button": {
+                    ":hover": {
+                      "background-color": "#173981"
+                    },
+                    "background-color": "#1a3f8f",
+                    ":focus": {
+                      "background-color": "#173981"
                     }
                   }
                 },
-                text: {
-                  button: 'Add to cart'
+                "text": {
+                  "button": "Add to cart"
                 }
               },
-              cart: {
-                styles: {
-                  button: {
-                    'background-color': '#c9a227',
-                    ':hover': {
-                      'background-color': '#b8922a'
+              "productSet": {
+                "styles": {
+                  "products": {
+                    "@media (min-width: 601px)": {
+                      "margin-left": "-20px"
                     }
                   }
                 }
               },
-              modalProduct: {
-                contents: {
-                  img: false,
-                  imgWithCarousel: true,
-                  button: false,
-                  buttonWithQuantity: true
+              "modalProduct": {
+                "contents": {
+                  "img": false,
+                  "imgWithCarousel": true,
+                  "button": false,
+                  "buttonWithQuantity": true
                 },
-                styles: {
-                  product: {
-                    '@media (min-width: 601px)': {
-                      'max-width': '100%',
-                      'margin-left': '0px',
-                      'margin-bottom': '0px'
+                "styles": {
+                  "product": {
+                    "@media (min-width: 601px)": {
+                      "max-width": "100%",
+                      "margin-left": "0px",
+                      "margin-bottom": "0px"
                     }
                   },
-                  button: {
-                    'background-color': '#2d1b4e',
-                    ':hover': {
-                      'background-color': '#1e3a5f'
+                  "button": {
+                    ":hover": {
+                      "background-color": "#173981"
+                    },
+                    "background-color": "#1a3f8f",
+                    ":focus": {
+                      "background-color": "#173981"
+                    }
+                  }
+                },
+                "text": {
+                  "button": "Add to cart"
+                }
+              },
+              "option": {},
+              "cart": {
+                "styles": {
+                  "button": {
+                    ":hover": {
+                      "background-color": "#173981"
+                    },
+                    "background-color": "#1a3f8f",
+                    ":focus": {
+                      "background-color": "#173981"
+                    }
+                  }
+                },
+                "text": {
+                  "total": "Subtotal",
+                  "button": "Checkout"
+                }
+              },
+              "toggle": {
+                "styles": {
+                  "toggle": {
+                    "background-color": "#1a3f8f",
+                    ":hover": {
+                      "background-color": "#173981"
+                    },
+                    ":focus": {
+                      "background-color": "#173981"
                     }
                   }
                 }
               }
-            }
+            },
           });
         });
       }
-    };
-
-    return () => {
-      document.body.removeChild(script);
-    };
+    }
+    
+    if (window.ShopifyBuy) {
+      if (window.ShopifyBuy.UI) {
+        ShopifyBuyInit();
+      } else {
+        loadScript();
+      }
+    } else {
+      loadScript();
+    }
   }, []);
 
   return (
