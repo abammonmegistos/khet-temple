@@ -200,7 +200,7 @@ export default function Bazaar() {
       {/* Products Grid */}
       <section className="py-12 px-6 bg-[#FAF8F5]">
         <div className="max-w-6xl mx-auto">
-          <div id="shopify-collection-component"></div>
+          <div id='collection-component-1770250776589'></div>
         </div>
       </section>
 
