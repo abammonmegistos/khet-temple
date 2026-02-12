@@ -114,13 +114,16 @@ export default function DashboardNav() {
         <DialogContent>
           <DialogHeader>
             <DialogTitle>
-              {mode === 'choose' ? 'Access Your Dashboard' : 'Member Login'}
+              {mode === 'choose' && 'Access Your Dashboard'}
+              {mode === 'login' && 'Member Login'}
+              {mode === 'forgot' && 'Reset Password'}
+              {mode === 'resetSent' && 'Check Your Email'}
             </DialogTitle>
             <DialogDescription>
-              {mode === 'choose' 
-                ? 'Login to your account or apply for membership'
-                : 'Enter your credentials to access your dashboard'
-              }
+              {mode === 'choose' && 'Login to your account or apply for membership'}
+              {mode === 'login' && 'Enter your credentials to access your dashboard'}
+              {mode === 'forgot' && 'Enter your email and we\'ll send you a reset link'}
+              {mode === 'resetSent' && 'A password reset link has been sent to your email'}
             </DialogDescription>
           </DialogHeader>
 
