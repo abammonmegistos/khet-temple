@@ -184,19 +184,22 @@ export default function StudentPortal() {
           </TabsList>
 
           <TabsContent value="home">
-            <StudentPortalHome membership={membership} courses={courses} assignments={assignments} />
+            <StudentPortalHome membership={membership} enrollments={enrollments} assignments={assignments} />
           </TabsContent>
           <TabsContent value="courses">
-            <StudentCourses courses={courses} assignments={assignments} />
+            <CourseCatalog userEmail={user.email} />
+          </TabsContent>
+          <TabsContent value="myclasses">
+            <MyClasses userEmail={user.email} membership={membership} />
           </TabsContent>
           <TabsContent value="assignments">
-            <StudentAssignments assignments={assignments} courses={courses} />
+            <StudentAssignments assignments={assignments} />
           </TabsContent>
           <TabsContent value="grades">
-            <StudentGrades courses={courses} />
+            <StudentGrades enrollments={enrollments} />
           </TabsContent>
           <TabsContent value="instructors">
-            <StudentInstructors courses={courses} />
+            <StudentInstructors enrollments={enrollments} />
           </TabsContent>
         </Tabs>
       </div>
