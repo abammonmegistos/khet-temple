@@ -151,10 +151,16 @@ export default function DashboardNav() {
               </Button>
             </div>
           ) : (
+            {mode === 'login' && (
             <form onSubmit={handleLogin} className="space-y-4 mt-4">
               {pendingMessage && (
                 <div className="bg-yellow-50 border border-yellow-200 text-yellow-800 rounded-lg p-4 text-sm">
                   {pendingMessage}
+                </div>
+              )}
+              {loginError && (
+                <div className="bg-red-50 border border-red-200 text-red-700 rounded-lg p-4 text-sm">
+                  {loginError}
                 </div>
               )}
               <div className="space-y-2">
@@ -187,15 +193,78 @@ export default function DashboardNav() {
                 {submitting ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <LogIn className="w-4 h-4 mr-2" />}
                 {submitting ? 'Logging in...' : 'Login'}
               </Button>
+              <div className="flex items-center justify-between">
+                <Button 
+                  type="button" 
+                  variant="ghost" 
+                  size="sm"
+                  onClick={() => setMode('choose')}
+                >
+                  Back
+                </Button>
+                <Button 
+                  type="button" 
+                  variant="link" 
+                  size="sm"
+                  className="text-[#1a3f8f]"
+                  onClick={() => { setMode('forgot'); setLoginError(''); }}
+                >
+                  Forgot password?
+                </Button>
+              </div>
+            </form>
+            )}
+
+            {mode === 'forgot' && (
+            <form onSubmit={handleForgotPassword} className="space-y-4 mt-4">
+              {loginError && (
+                <div className="bg-red-50 border border-red-200 text-red-700 rounded-lg p-4 text-sm">
+                  {loginError}
+                </div>
+              )}
+              <div className="space-y-2">
+                <Label htmlFor="resetEmail">Email</Label>
+                <Input
+                  id="resetEmail"
+                  type="email"
+                  placeholder="your@email.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                />
+              </div>
+              <Button 
+                type="submit" 
+                className="w-full bg-[#1a3f8f] hover:bg-[#0f2a5f]"
+                disabled={submitting}
+              >
+                {submitting ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : null}
+                {submitting ? 'Sending...' : 'Send Reset Link'}
+              </Button>
               <Button 
                 type="button" 
                 variant="ghost" 
                 className="w-full"
-                onClick={() => setMode('choose')}
+                onClick={() => { setMode('login'); setLoginError(''); }}
               >
-                Back
+                Back to Login
               </Button>
             </form>
+            )}
+
+            {mode === 'resetSent' && (
+            <div className="mt-4 space-y-4">
+              <div className="bg-green-50 border border-green-200 text-green-800 rounded-lg p-4 text-sm">
+                We've sent a password reset link to <strong>{email}</strong>. Please check your inbox (and spam folder) and follow the instructions.
+              </div>
+              <Button 
+                className="w-full bg-[#1a3f8f] hover:bg-[#0f2a5f]"
+                onClick={() => { setMode('login'); setLoginError(''); }}
+              >
+                Back to Login
+              </Button>
+            </div>
+            )}
           )}
         </DialogContent>
       </Dialog>
