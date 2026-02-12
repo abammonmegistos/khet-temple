@@ -133,9 +133,7 @@ export default function Layout({ children, currentPageName }) {
                   </div>
 
                   <div className="p-6 border-t space-y-3">
-                    <div onClick={() => setMobileMenuOpen(false)}>
-                      <DashboardNav />
-                    </div>
+                    <DashboardNav onNavigate={() => setMobileMenuOpen(false)} />
                     <Button 
                       asChild
                       className="w-full bg-[#d4a044] hover:bg-[#c2903a] text-white font-semibold"
