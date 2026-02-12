@@ -79,6 +79,7 @@ export default function MagusContent({ user }) {
         <TabsList className="bg-white">
           <TabsTrigger value="applications"><Users className="w-4 h-4 mr-2" />Applications</TabsTrigger>
           <TabsTrigger value="students"><GraduationCap className="w-4 h-4 mr-2" />Students</TabsTrigger>
+          <TabsTrigger value="canvas"><RefreshCw className="w-4 h-4 mr-2" />Canvas Sync</TabsTrigger>
           <TabsTrigger value="documents"><BookOpen className="w-4 h-4 mr-2" />Documents</TabsTrigger>
           <TabsTrigger value="events"><Calendar className="w-4 h-4 mr-2" />Events</TabsTrigger>
         </TabsList>
