@@ -168,19 +168,6 @@ export default function StudentManagement() {
                       </Button>
                     )}
 
-                    {/* Sync Canvas */}
-                    {m.student_status === 'active' && (
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        onClick={() => handleSyncCanvas(m)}
-                        disabled={syncingId === m.id}
-                      >
-                        <RefreshCw className={`w-3 h-3 mr-1 ${syncingId === m.id ? 'animate-spin' : ''}`} />
-                        {syncingId === m.id ? 'Syncing...' : 'Sync Canvas'}
-                      </Button>
-                    )}
-
                     {/* View application details */}
                     <Dialog>
                       <DialogTrigger asChild>
