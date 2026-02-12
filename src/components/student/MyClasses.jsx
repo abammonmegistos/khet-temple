@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Progress } from "@/components/ui/progress";
+
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { 
   BookOpen, RefreshCw, ExternalLink, User, Mail, AlertCircle, 
@@ -191,13 +191,37 @@ export default function MyClasses({ userEmail, membership }) {
                     </div>
                   )}
 
-                  {/* Progress */}
+                  {/* Week Progress Blocks */}
                   <div>
-                    <div className="flex items-center justify-between mb-1">
-                      <span className="text-xs text-[#4A4A4A]">Progress</span>
-                      <span className="text-xs text-[#4A4A4A]">{enrollment.progress_percentage || 0}%</span>
+                    <div className="flex items-center justify-between mb-1.5">
+                      <span className="text-xs text-[#4A4A4A]">Course Progress</span>
+                      <span className="text-xs text-[#4A4A4A]">
+                        Week {Math.min(Math.max(Math.ceil((enrollment.progress_percentage || 0) / 12.5), enrollment.progress_percentage > 0 ? 1 : 0), 8)} of 8
+                      </span>
                     </div>
-                    <Progress value={enrollment.progress_percentage || 0} className="h-2" />
+                    <div className="flex gap-1.5">
+                      {Array.from({ length: 8 }).map((_, i) => {
+                        const currentWeek = Math.ceil((enrollment.progress_percentage || 0) / 12.5);
+                        const isCompleted = i < currentWeek;
+                        const isCurrent = i === currentWeek - 1 && enrollment.completion_status !== 'completed';
+                        return (
+                          <div
+                            key={i}
+                            className={`flex-1 h-7 rounded flex items-center justify-center text-[10px] font-medium transition-colors ${
+                              enrollment.completion_status === 'completed'
+                                ? 'bg-green-500 text-white'
+                                : isCurrent
+                                  ? 'bg-[#1a3f8f] text-white ring-2 ring-[#1a3f8f]/30'
+                                  : isCompleted
+                                    ? 'bg-[#1a3f8f]/70 text-white'
+                                    : 'bg-gray-100 text-gray-400'
+                            }`}
+                          >
+                            {i + 1}
+                          </div>
+                        );
+                      })}
+                    </div>
                   </div>
 
                   {/* Upcoming assignments */}
