@@ -127,7 +127,7 @@ export default function CanvasSync({ user }) {
       </Card>
 
       {/* Sync Button */}
-      {isLinked && (
+      {(
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -164,7 +164,7 @@ export default function CanvasSync({ user }) {
       )}
 
       {/* Staged Courses */}
-      {isLinked && staged.length > 0 && (
+      {staged.length > 0 && (
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -211,7 +211,7 @@ export default function CanvasSync({ user }) {
       )}
 
       {/* Published Courses */}
-      {isLinked && published.length > 0 && (
+      {published.length > 0 && (
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
