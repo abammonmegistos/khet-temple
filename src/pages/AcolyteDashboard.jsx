@@ -46,6 +46,14 @@ export default function AcolyteDashboard() {
     );
   }
 
+  if (membershipLoading) {
+    return (
+      <div className="min-h-screen bg-[#FAF8F5] flex items-center justify-center">
+        <Sparkles className="w-12 h-12 text-[#C9A227] animate-pulse" />
+      </div>
+    );
+  }
+
   if (!membership) {
     return (
       <div className="min-h-screen bg-[#FAF8F5] flex items-center justify-center px-6">
