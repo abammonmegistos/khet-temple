@@ -109,52 +109,20 @@ export default function CanvasSync({ user }) {
                 Canvas Account
               </CardTitle>
               <CardDescription>
-                Enter your Canvas instance URL and a personal API access token
+                Canvas API credentials are configured via app secrets (CANVAS_API_TOKEN and CANVAS_API_URL).
+                Using Free Teacher account at canvas.instructure.com.
               </CardDescription>
             </div>
-            {isLinked && (
-              <Badge className="bg-green-100 text-green-800">
-                <CheckCircle2 className="w-3 h-3 mr-1" /> Connected
-              </Badge>
-            )}
+            <Badge className="bg-green-100 text-green-800">
+              <CheckCircle2 className="w-3 h-3 mr-1" /> Configured via Secrets
+            </Badge>
           </div>
         </CardHeader>
-        <CardContent className="space-y-4">
-          <div>
-            <Label>Canvas URL</Label>
-            <Input
-              placeholder="https://yourschool.instructure.com"
-              value={canvasUrl}
-              onChange={(e) => setCanvasUrl(e.target.value)}
-            />
-          </div>
-          <div>
-            <Label>API Access Token</Label>
-            <Input
-              type="password"
-              placeholder="Enter your Canvas API token"
-              value={canvasToken}
-              onChange={(e) => setCanvasToken(e.target.value)}
-            />
-            <p className="text-xs text-[#4A4A4A] mt-1">
-              Generate a token in Canvas: Account → Settings → New Access Token.{' '}
-              <a href="https://community.canvaslms.com/t5/Admin-Guide/How-do-I-manage-API-access-tokens-as-an-admin/ta-p/89" 
-                target="_blank" rel="noopener noreferrer" className="text-[#1a3f8f] underline">
-                Learn more <ExternalLink className="w-3 h-3 inline" />
-              </a>
-            </p>
-          </div>
-          <div className="flex gap-2">
-            <Button onClick={handleSaveCredentials} disabled={saving}>
-              <Save className="w-4 h-4 mr-2" />
-              {saving ? 'Saving...' : 'Save Credentials'}
-            </Button>
-            {isLinked && (
-              <Button variant="outline" onClick={handleDisconnect} className="text-red-600 hover:text-red-700">
-                Disconnect
-              </Button>
-            )}
-          </div>
+        <CardContent>
+          <p className="text-sm text-[#4A4A4A]">
+            The Canvas API token and URL are set in the app's environment secrets. 
+            To update them, go to Dashboard → Settings → Environment Variables.
+          </p>
         </CardContent>
       </Card>
 
