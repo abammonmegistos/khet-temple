@@ -83,6 +83,8 @@ export default function DashboardNav() {
     setMode('choose');
     setEmail('');
     setPassword('');
+    setPendingMessage('');
+    setLoginError('');
   };
 
   if (loading) return null;
