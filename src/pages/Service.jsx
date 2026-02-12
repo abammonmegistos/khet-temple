@@ -289,7 +289,7 @@ export default function Service() {
                     Become a Recognized Member
                   </h3>
                   <p className="text-white/70 mb-6">
-                    Join our congregation as a recognized member and receive:
+                    Join our Esoteric Temple as a recognized member and receive:
                   </p>
                   <ul className="space-y-3 text-white/80">
                     <li className="flex items-center gap-2">
