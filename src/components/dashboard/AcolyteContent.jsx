@@ -1,0 +1,207 @@
+import React, { useState } from 'react';
+import { base44 } from '@/api/base44Client';
+import { useQuery } from '@tanstack/react-query';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Link } from 'react-router-dom';
+import { createPageUrl } from '../../utils';
+import { 
+  Sparkles, Calendar, Download, Mail, BookOpen, Gift, Copy, Check, 
+  IdCard, Heart
+} from 'lucide-react';
+
+export default function AcolyteContent({ user, membership }) {
+  const [copied, setCopied] = useState(false);
+
+  const { data: documents = [] } = useQuery({
+    queryKey: ['documents'],
+    queryFn: () => base44.entities.Document.filter({ access_level: 'acolyte' }, '-publish_date'),
+    enabled: !!membership && membership.status === 'active',
+  });
+
+  const { data: events = [] } = useQuery({
+    queryKey: ['events'],
+    queryFn: () => base44.entities.Event.list('-event_date', 10),
+    enabled: !!membership && membership.status === 'active',
+  });
+
+  const copyToClipboard = (text) => {
+    navigator.clipboard.writeText(text);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  const newsletters = documents.filter(d => d.type === 'newsletter');
+  const rituals = documents.filter(d => d.type === 'ritual');
+  const library = documents.filter(d => d.type === 'library');
+  const indoctrination = documents.filter(d => d.type === 'indoctrination');
+
+  return (
+    <div>
+      {/* Info Cards */}
+      <div className="grid md:grid-cols-3 gap-6 mb-8">
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-lg flex items-center gap-2">
+              <IdCard className="w-5 h-5 text-[#C9A227]" />
+              Membership ID
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <code className="block bg-[#2D1B4E]/5 px-3 py-2 rounded text-sm font-mono mb-3">
+              {membership.membership_id || 'Pending approval'}
+            </code>
+            <p className="text-xs text-[#4A4A4A] mb-3">
+              Your certificate of indoctrination and Esoteric Temple ID will be mailed upon completion of indoctrination.
+            </p>
+            <Badge variant="outline" className={
+              user.indoctrination_status === 'completed' 
+                ? 'border-green-500 text-green-700' 
+                : 'border-yellow-500 text-yellow-700'
+            }>
+              {user.indoctrination_status === 'completed' ? 'Completed' : 
+               user.indoctrination_status === 'in_progress' ? 'In Progress' : 'Not Started'}
+            </Badge>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-lg flex items-center gap-2">
+              <Gift className="w-5 h-5 text-[#C9A227]" />
+              Bazaar Discount
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-sm text-[#4A4A4A] mb-3">Your 5% discount code:</p>
+            <div className="flex items-center gap-2">
+              <code className="flex-1 bg-[#2D1B4E]/5 px-3 py-2 rounded text-sm font-mono">
+                {membership.discount_code}
+              </code>
+              <Button size="icon" variant="outline" onClick={() => copyToClipboard(membership.discount_code)}>
+                {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+              </Button>
+            </div>
+            <Button className="w-full mt-4" variant="outline" onClick={() => window.location.href = '/bazaar'}>
+              Visit Bazaar
+            </Button>
+          </CardContent>
+        </Card>
+
+        <Card className="border-[#C9A227]">
+          <CardHeader>
+            <CardTitle className="text-lg flex items-center gap-2">
+              <Heart className="w-5 h-5 text-[#C9A227]" />
+              Monthly Patronage
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            {membership.patron_tier && membership.patron_tier !== 'none' ? (
+              <div>
+                <Badge className="bg-[#C9A227]/10 text-[#C9A227] border-[#C9A227]/30 mb-3">
+                  {membership.patron_tier.charAt(0).toUpperCase() + membership.patron_tier.slice(1)} Patron
+                </Badge>
+                <p className="text-sm text-[#4A4A4A] mb-3">
+                  ${membership.patron_amount}/month — Thank you for your support!
+                </p>
+                <Button className="w-full" variant="outline" asChild>
+                  <Link to={createPageUrl('Patrons')}>Manage Patronage</Link>
+                </Button>
+              </div>
+            ) : (
+              <div>
+                <p className="text-sm text-[#4A4A4A] mb-4">
+                  Support our mission with a monthly donation and earn special perks
+                </p>
+                <Button className="w-full bg-[#C9A227] hover:bg-[#B8922A] text-[#2D1B4E]" asChild>
+                  <Link to={createPageUrl('Patrons')}>Become a Monthly Patron</Link>
+                </Button>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Content Tabs */}
+      <Tabs defaultValue="indoctrination" className="space-y-6">
+        <TabsList className="bg-white">
+          <TabsTrigger value="indoctrination"><BookOpen className="w-4 h-4 mr-2" />Indoctrination</TabsTrigger>
+          <TabsTrigger value="newsletters"><Mail className="w-4 h-4 mr-2" />Newsletters</TabsTrigger>
+          <TabsTrigger value="rituals"><Sparkles className="w-4 h-4 mr-2" />Rituals</TabsTrigger>
+          <TabsTrigger value="library"><BookOpen className="w-4 h-4 mr-2" />Library</TabsTrigger>
+          <TabsTrigger value="events"><Calendar className="w-4 h-4 mr-2" />Events</TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="indoctrination">
+          <Card>
+            <CardHeader>
+              <CardTitle>Indoctrination Materials</CardTitle>
+              <CardDescription>Complete these documents to finish your indoctrination process</CardDescription>
+            </CardHeader>
+            <CardContent>
+              {indoctrination.length === 0 ? (
+                <p className="text-center text-[#4A4A4A] py-8">No documents available yet</p>
+              ) : (
+                <div className="space-y-3">
+                  {indoctrination.map((doc) => (
+                    <div key={doc.id} className="flex items-center justify-between p-4 border rounded-lg">
+                      <div>
+                        <h3 className="font-medium text-[#2D1B4E]">{doc.title}</h3>
+                        <p className="text-sm text-[#4A4A4A]">{doc.description}</p>
+                      </div>
+                      <Button variant="outline" onClick={() => window.open(doc.file_url, '_blank')}>
+                        <Download className="w-4 h-4 mr-2" />Download
+                      </Button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="newsletters">
+          <div className="space-y-4">
+            {newsletters.length === 0 ? (
+              <Card><CardContent className="p-8 text-center"><Mail className="w-12 h-12 text-[#4A4A4A] mx-auto mb-4" /><p className="text-[#4A4A4A]">No newsletters available yet</p></CardContent></Card>
+            ) : newsletters.map((n) => (
+              <Card key={n.id}><CardContent className="p-6"><div className="flex items-center justify-between"><div><h3 className="font-serif text-[#2D1B4E] mb-1">{n.title}</h3><p className="text-sm text-[#4A4A4A]">{n.publish_date}</p></div><Button variant="outline" onClick={() => window.open(n.file_url, '_blank')}><Download className="w-4 h-4 mr-2" />Download</Button></div></CardContent></Card>
+            ))}
+          </div>
+        </TabsContent>
+
+        <TabsContent value="rituals">
+          <div className="grid md:grid-cols-2 gap-4">
+            {rituals.length === 0 ? (
+              <Card className="md:col-span-2"><CardContent className="p-8 text-center"><Sparkles className="w-12 h-12 text-[#4A4A4A] mx-auto mb-4" /><p className="text-[#4A4A4A]">No rituals available yet</p></CardContent></Card>
+            ) : rituals.map((r) => (
+              <Card key={r.id}><CardContent className="p-6"><div className="flex items-center justify-between"><div className="flex items-center gap-3"><div className="w-10 h-10 bg-[#2D1B4E]/10 rounded-lg flex items-center justify-center"><Sparkles className="w-5 h-5 text-[#2D1B4E]" /></div><div><h3 className="font-medium text-[#2D1B4E]">{r.title}</h3><p className="text-xs text-[#4A4A4A]">PDF</p></div></div><Button size="sm" variant="outline" onClick={() => window.open(r.file_url, '_blank')}><Download className="w-4 h-4" /></Button></div></CardContent></Card>
+            ))}
+          </div>
+        </TabsContent>
+
+        <TabsContent value="library">
+          <div className="grid md:grid-cols-2 gap-4">
+            {library.length === 0 ? (
+              <Card className="md:col-span-2"><CardContent className="p-8 text-center"><BookOpen className="w-12 h-12 text-[#4A4A4A] mx-auto mb-4" /><p className="text-[#4A4A4A]">No library documents available yet</p></CardContent></Card>
+            ) : library.map((doc) => (
+              <Card key={doc.id}><CardContent className="p-6"><div className="flex items-center justify-between"><div className="flex items-center gap-3"><div className="w-10 h-10 bg-[#2D1B4E]/10 rounded-lg flex items-center justify-center"><BookOpen className="w-5 h-5 text-[#2D1B4E]" /></div><div><h3 className="font-medium text-[#2D1B4E]">{doc.title}</h3><p className="text-xs text-[#4A4A4A]">PDF</p></div></div><Button size="sm" variant="outline" onClick={() => window.open(doc.file_url, '_blank')}><Download className="w-4 h-4" /></Button></div></CardContent></Card>
+            ))}
+          </div>
+        </TabsContent>
+
+        <TabsContent value="events">
+          <div className="space-y-4">
+            {events.length === 0 ? (
+              <Card><CardContent className="p-8 text-center"><Calendar className="w-12 h-12 text-[#4A4A4A] mx-auto mb-4" /><p className="text-[#4A4A4A]">No upcoming events</p></CardContent></Card>
+            ) : events.map((event) => (
+              <Card key={event.id}><CardContent className="p-6"><div className="flex items-center justify-between"><div><h3 className="font-serif text-[#2D1B4E] mb-1">{event.title}</h3><p className="text-sm text-[#4A4A4A] mb-2">{event.description}</p><div className="flex items-center gap-4 text-sm"><span className="flex items-center gap-1"><Calendar className="w-4 h-4" />{new Date(event.event_date).toLocaleDateString()}</span><Badge variant="outline">{event.event_format}</Badge></div></div><Button asChild><Link to={createPageUrl('Events')}>View Details</Link></Button></div></CardContent></Card>
+            ))}
+          </div>
+        </TabsContent>
+      </Tabs>
+    </div>
+  );
+}
