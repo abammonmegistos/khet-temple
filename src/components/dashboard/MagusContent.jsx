@@ -10,10 +10,11 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
-import { Calendar, BookOpen, Plus, Trash2, Users, GraduationCap } from 'lucide-react';
+import { Calendar, BookOpen, Plus, Trash2, Users, GraduationCap, RefreshCw } from 'lucide-react';
 import { toast } from 'sonner';
 import ApplicationReview from '../admin/ApplicationReview';
 import StudentManagement from '../admin/StudentManagement';
+import CanvasSync from '../admin/CanvasSync';
 
 export default function MagusContent({ user }) {
   const [uploadDialogOpen, setUploadDialogOpen] = useState(false);
