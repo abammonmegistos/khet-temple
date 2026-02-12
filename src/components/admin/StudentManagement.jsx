@@ -9,13 +9,15 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { 
-  GraduationCap, Check, X, UserCog, Eye, Filter
+  GraduationCap, Check, X, UserCog, Eye, Filter, RefreshCw
 } from 'lucide-react';
 import { toast } from 'sonner';
 
 export default function StudentManagement() {
   const [statusFilter, setStatusFilter] = useState('all');
   const [selectedStudent, setSelectedStudent] = useState(null);
+  const [syncingId, setSyncingId] = useState(null);
+  const [canvasIdEdit, setCanvasIdEdit] = useState({});
   const queryClient = useQueryClient();
 
   const { data: memberships = [] } = useQuery({
@@ -55,6 +57,31 @@ export default function StudentManagement() {
       toast.success('Student status updated');
     }
   });
+
+  const handleSyncCanvas = async (membership) => {
+    setSyncingId(membership.id);
+    try {
+      const res = await base44.functions.invoke('syncCanvasData', {
+        student_email: membership.user_email,
+        canvas_user_id: membership.canvas_user_id || undefined
+      });
+      toast.success(`Synced ${res.data.courses_synced} courses, ${res.data.assignments_synced} assignments`);
+      queryClient.invalidateQueries({ queryKey: ['all-memberships-students'] });
+    } catch (e) {
+      toast.error(e?.response?.data?.error || 'Canvas sync failed');
+    } finally {
+      setSyncingId(null);
+    }
+  };
+
+  const saveCanvasId = async (membership) => {
+    const newId = canvasIdEdit[membership.id];
+    if (!newId) return;
+    await base44.entities.Membership.update(membership.id, { canvas_user_id: newId });
+    queryClient.invalidateQueries({ queryKey: ['all-memberships-students'] });
+    setCanvasIdEdit(prev => { const n = {...prev}; delete n[membership.id]; return n; });
+    toast.success('Canvas User ID saved');
+  };
 
   const statusColors = {
     applicant: 'bg-yellow-100 text-yellow-800',
@@ -112,6 +139,7 @@ export default function StudentManagement() {
                       {m.program && <span>Program: {m.program}</span>}
                       {m.student_id && <span>ID: {m.student_id}</span>}
                       {m.enrollment_date && <span>Enrolled: {m.enrollment_date}</span>}
+                      {m.canvas_user_id && <span>Canvas ID: {m.canvas_user_id}</span>}
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
@@ -157,36 +185,64 @@ export default function StudentManagement() {
                       </Button>
                     )}
 
+                    {/* Sync Canvas */}
+                    {m.student_status === 'active' && (
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() => handleSyncCanvas(m)}
+                        disabled={syncingId === m.id}
+                      >
+                        <RefreshCw className={`w-3 h-3 mr-1 ${syncingId === m.id ? 'animate-spin' : ''}`} />
+                        {syncingId === m.id ? 'Syncing...' : 'Sync Canvas'}
+                      </Button>
+                    )}
+
                     {/* View application details */}
-                    {m.statement_of_purpose && (
-                      <Dialog>
-                        <DialogTrigger asChild>
-                          <Button size="sm" variant="outline">
-                            <Eye className="w-3 h-3 mr-1" />
-                            Details
-                          </Button>
-                        </DialogTrigger>
-                        <DialogContent>
-                          <DialogHeader>
-                            <DialogTitle>Student Application: {m.full_name || m.username}</DialogTitle>
-                          </DialogHeader>
-                          <div className="space-y-4">
+                    <Dialog>
+                      <DialogTrigger asChild>
+                        <Button size="sm" variant="outline">
+                          <Eye className="w-3 h-3 mr-1" />
+                          Details
+                        </Button>
+                      </DialogTrigger>
+                      <DialogContent>
+                        <DialogHeader>
+                          <DialogTitle>{m.full_name || m.username}</DialogTitle>
+                        </DialogHeader>
+                        <div className="space-y-4">
+                          {m.program && (
                             <div>
                               <Label className="text-xs text-[#4A4A4A]">Program</Label>
                               <p className="font-medium">{m.program}</p>
                             </div>
+                          )}
+                          {m.educational_background && (
                             <div>
                               <Label className="text-xs text-[#4A4A4A]">Educational Background</Label>
                               <p className="text-sm">{m.educational_background}</p>
                             </div>
+                          )}
+                          {m.statement_of_purpose && (
                             <div>
                               <Label className="text-xs text-[#4A4A4A]">Statement of Purpose</Label>
                               <p className="text-sm">{m.statement_of_purpose}</p>
                             </div>
+                          )}
+                          <div>
+                            <Label className="text-xs text-[#4A4A4A]">Canvas User ID</Label>
+                            <div className="flex gap-2 mt-1">
+                              <Input
+                                placeholder={m.canvas_user_id || 'Enter Canvas user ID'}
+                                value={canvasIdEdit[m.id] ?? (m.canvas_user_id || '')}
+                                onChange={(e) => setCanvasIdEdit(prev => ({...prev, [m.id]: e.target.value}))}
+                              />
+                              <Button size="sm" onClick={() => saveCanvasId(m)}>Save</Button>
+                            </div>
                           </div>
-                        </DialogContent>
-                      </Dialog>
-                    )}
+                        </div>
+                      </DialogContent>
+                    </Dialog>
                   </div>
                 </div>
               </CardContent>

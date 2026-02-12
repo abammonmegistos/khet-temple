@@ -58,9 +58,28 @@ export default function StudentPortal() {
     enabled: !!user && !!membership?.is_student,
   });
 
+  const [syncing, setSyncing] = useState(false);
+
   const handleRefresh = () => {
     refetchCourses();
     refetchAssignments();
+  };
+
+  const handleCanvasSync = async () => {
+    if (!membership) return;
+    setSyncing(true);
+    try {
+      await base44.functions.invoke('syncCanvasData', {
+        student_email: user.email,
+        canvas_user_id: membership.canvas_user_id || undefined
+      });
+      refetchCourses();
+      refetchAssignments();
+    } catch (e) {
+      console.error('Canvas sync failed:', e);
+    } finally {
+      setSyncing(false);
+    }
   };
 
   if (!user || membershipLoading) {
@@ -134,11 +153,11 @@ export default function StudentPortal() {
                 variant="ghost" 
                 size="sm" 
                 className="text-white hover:bg-white/10"
-                onClick={handleRefresh}
-                disabled={isLoading}
+                onClick={handleCanvasSync}
+                disabled={syncing}
               >
-                <RefreshCw className={`w-4 h-4 mr-1 ${isLoading ? 'animate-spin' : ''}`} />
-                Refresh
+                <RefreshCw className={`w-4 h-4 mr-1 ${syncing ? 'animate-spin' : ''}`} />
+                {syncing ? 'Syncing...' : 'Sync Canvas'}
               </Button>
               <Button
                 onClick={() => base44.auth.logout()}
