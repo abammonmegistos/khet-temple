@@ -5,9 +5,19 @@ import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ClipboardList, Clock, CheckCircle2, AlertTriangle, ExternalLink, Filter } from 'lucide-react';
 
-export default function StudentAssignments({ assignments, courses }) {
+export default function StudentAssignments({ assignments }) {
   const [filter, setFilter] = useState('all');
   const [courseFilter, setCourseFilter] = useState('all');
+
+  // Get unique courses from assignments
+  const courses = [];
+  const seenCourseIds = new Set();
+  assignments.forEach(a => {
+    if (a.course_id && !seenCourseIds.has(a.course_id)) {
+      seenCourseIds.add(a.course_id);
+      courses.push({ id: a.course_id, course_code: a.course_code, course_name: a.course_name });
+    }
+  });
 
   const now = new Date();
 
