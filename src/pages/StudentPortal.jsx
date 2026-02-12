@@ -12,7 +12,8 @@ import {
   Users, ArrowLeft, LogOut, RefreshCw
 } from 'lucide-react';
 import StudentPortalHome from '../components/student/StudentPortalHome';
-import StudentCourses from '../components/student/StudentCourses';
+import CourseCatalog from '../components/student/CourseCatalog';
+import MyClasses from '../components/student/MyClasses';
 import StudentAssignments from '../components/student/StudentAssignments';
 import StudentGrades from '../components/student/StudentGrades';
 import StudentInstructors from '../components/student/StudentInstructors';
