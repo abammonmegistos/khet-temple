@@ -36,11 +36,13 @@ export default function DashboardNav() {
   }, []);
 
   const [pendingMessage, setPendingMessage] = useState('');
+  const [loginError, setLoginError] = useState('');
 
   const handleLogin = async (e) => {
     e.preventDefault();
     setSubmitting(true);
     setPendingMessage('');
+    setLoginError('');
     try {
       await base44.auth.loginViaEmailPassword(email, password);
       
@@ -58,8 +60,21 @@ export default function DashboardNav() {
       
       window.location.href = createPageUrl('AcolyteDashboard');
     } catch (error) {
-      const msg = error?.response?.data?.message || error?.message || 'Invalid email or password';
-      toast.error(msg);
+      setLoginError('Incorrect email or password. Please try again.');
+      setSubmitting(false);
+    }
+  };
+
+  const handleForgotPassword = async (e) => {
+    e.preventDefault();
+    setSubmitting(true);
+    setLoginError('');
+    try {
+      await base44.auth.resetPasswordRequest(email);
+      setMode('resetSent');
+    } catch (error) {
+      setLoginError('Could not send reset email. Please check your email address.');
+    } finally {
       setSubmitting(false);
     }
   };
