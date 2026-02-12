@@ -41,11 +41,11 @@ export default function StudentPortal() {
     enabled: !!user,
   });
 
-  const { data: courses = [], isLoading: coursesLoading, refetch: refetchCourses } = useQuery({
-    queryKey: ['student-courses', user?.email],
+  const { data: enrollments = [], isLoading: enrollmentsLoading, refetch: refetchEnrollments } = useQuery({
+    queryKey: ['my-enrollments', user?.email],
     queryFn: async () => {
-      const allCourses = await base44.entities.StudentCourse.list();
-      return allCourses.filter(c => c.student_email?.toLowerCase() === user.email.toLowerCase());
+      const all = await base44.entities.StudentEnrollment.list();
+      return all.filter(e => e.student_email?.toLowerCase() === user.email.toLowerCase());
     },
     enabled: !!user && !!membership?.is_student,
   });
@@ -60,7 +60,7 @@ export default function StudentPortal() {
   });
 
   const handleRefresh = () => {
-    refetchCourses();
+    refetchEnrollments();
     refetchAssignments();
   };
 
