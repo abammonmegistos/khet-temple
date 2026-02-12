@@ -266,6 +266,7 @@ export default function DashboardNav() {
               </Button>
             </div>
             )}
+            </>
           )}
         </DialogContent>
       </Dialog>
