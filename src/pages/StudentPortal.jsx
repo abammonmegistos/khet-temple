@@ -134,11 +134,10 @@ export default function StudentPortal() {
                 variant="ghost" 
                 size="sm" 
                 className="text-white hover:bg-white/10"
-                onClick={handleCanvasSync}
-                disabled={syncing}
+                onClick={handleRefresh}
               >
-                <RefreshCw className={`w-4 h-4 mr-1 ${syncing ? 'animate-spin' : ''}`} />
-                {syncing ? 'Syncing...' : 'Sync Canvas'}
+                <RefreshCw className="w-4 h-4 mr-1" />
+                Refresh
               </Button>
               <Button
                 onClick={() => base44.auth.logout()}
