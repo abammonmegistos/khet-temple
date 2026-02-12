@@ -9,7 +9,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { 
-  GraduationCap, Check, X, UserCog, Eye, Filter, RefreshCw
+  GraduationCap, Check, X, UserCog, Eye, Filter
 } from 'lucide-react';
 import { toast } from 'sonner';
 
