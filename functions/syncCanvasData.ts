@@ -49,16 +49,36 @@ Deno.serve(async (req) => {
       const courseCode = course.course_code || `COURSE-${courseId}`;
       const canvasCourseUrl = `${baseUrl}/courses/${course.id}`;
       
-      // Try to get the self-enrollment URL
+      // Try to get the self-enrollment / join code URL
       let enrollmentSecretUrl = '';
       try {
-        // Canvas self-enrollment link format
+        // First try self_enrollment_url
         const courseDetail = await canvasFetch(`/courses/${course.id}?include[]=self_enrollment_url`);
         if (courseDetail.self_enrollment_url) {
           enrollmentSecretUrl = courseDetail.self_enrollment_url;
         }
+        
+        // If no self_enrollment_url, try to get the join code (secret code from Settings)
+        if (!enrollmentSecretUrl && courseDetail.self_enrollment_code) {
+          enrollmentSecretUrl = `${baseUrl}/enroll/${courseDetail.self_enrollment_code}`;
+        }
+        
+        // Also check for the course's enrollment term join code via settings endpoint
+        if (!enrollmentSecretUrl) {
+          try {
+            const settings = await canvasFetch(`/courses/${course.id}/settings`);
+            console.log(`Course ${courseId} settings keys:`, Object.keys(settings));
+            if (settings.self_enrollment_code) {
+              enrollmentSecretUrl = `${baseUrl}/enroll/${settings.self_enrollment_code}`;
+            }
+          } catch (settingsErr) {
+            console.log(`Could not fetch settings for course ${courseId}:`, settingsErr.message);
+          }
+        }
+        
+        console.log(`Course ${courseId} enrollment URL: "${enrollmentSecretUrl}", self_enrollment_code: "${courseDetail.self_enrollment_code || 'none'}", self_enrollment_url: "${courseDetail.self_enrollment_url || 'none'}"`);
       } catch (e) {
-        console.log(`Could not fetch enrollment URL for course ${courseId}`);
+        console.log(`Could not fetch enrollment URL for course ${courseId}:`, e.message);
       }
 
       const payload = {
