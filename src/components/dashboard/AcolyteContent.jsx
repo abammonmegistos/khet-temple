@@ -9,11 +9,14 @@ import { Link } from 'react-router-dom';
 import { createPageUrl } from '../../utils';
 import { 
   Sparkles, Calendar, Download, Mail, BookOpen, Gift, Copy, Check, 
-  IdCard, Heart
+  IdCard, Heart, GraduationCap
 } from 'lucide-react';
+import SeminaryApplicationForm from '../student/SeminaryApplicationForm';
+import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 
 export default function AcolyteContent({ user, membership }) {
   const [copied, setCopied] = useState(false);
+  const [applyDialogOpen, setApplyDialogOpen] = useState(false);
 
   const { data: documents = [] } = useQuery({
     queryKey: ['documents'],
@@ -40,6 +43,73 @@ export default function AcolyteContent({ user, membership }) {
 
   return (
     <div>
+      {/* Student Portal / Seminary Application */}
+      {membership.is_student && membership.student_status === 'active' && (
+        <div className="mb-6">
+          <Card className="bg-gradient-to-r from-[#1a3f8f] to-[#2D1B4E] text-white">
+            <CardContent className="p-6 flex items-center justify-between flex-wrap gap-4">
+              <div className="flex items-center gap-3">
+                <GraduationCap className="w-8 h-8" />
+                <div>
+                  <h3 className="font-serif text-lg">Student Portal</h3>
+                  <p className="text-white/70 text-sm">{membership.program} • ID: {membership.student_id}</p>
+                </div>
+              </div>
+              <Button asChild className="bg-white text-[#1a3f8f] hover:bg-white/90">
+                <Link to={createPageUrl('StudentPortal')}>
+                  <GraduationCap className="w-4 h-4 mr-2" />
+                  Open Student Portal
+                </Link>
+              </Button>
+            </CardContent>
+          </Card>
+        </div>
+      )}
+
+      {membership.is_student && membership.student_status === 'applicant' && (
+        <div className="mb-6">
+          <Card className="border-yellow-200 bg-yellow-50">
+            <CardContent className="p-6 flex items-center gap-3">
+              <GraduationCap className="w-6 h-6 text-yellow-600" />
+              <div>
+                <h3 className="font-medium text-[#2D1B4E]">Seminary Application Pending</h3>
+                <p className="text-sm text-[#4A4A4A]">Your application for {membership.program} is under review.</p>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      )}
+
+      {!membership.is_student && (
+        <div className="mb-6">
+          <Card className="border-[#1a3f8f]/20">
+            <CardContent className="p-6 flex items-center justify-between flex-wrap gap-4">
+              <div className="flex items-center gap-3">
+                <GraduationCap className="w-6 h-6 text-[#1a3f8f]" />
+                <div>
+                  <h3 className="font-medium text-[#2D1B4E]">College Seminary</h3>
+                  <p className="text-sm text-[#4A4A4A]">Pursue theological and esoteric studies</p>
+                </div>
+              </div>
+              <Dialog open={applyDialogOpen} onOpenChange={setApplyDialogOpen}>
+                <DialogTrigger asChild>
+                  <Button className="bg-[#1a3f8f] hover:bg-[#153278]">
+                    <GraduationCap className="w-4 h-4 mr-2" />
+                    Apply for Seminary
+                  </Button>
+                </DialogTrigger>
+                <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+                  <SeminaryApplicationForm 
+                    membership={membership} 
+                    onApplicationSubmitted={() => setApplyDialogOpen(false)} 
+                  />
+                </DialogContent>
+              </Dialog>
+            </CardContent>
+          </Card>
+        </div>
+      )}
+
       {/* Info Cards */}
       <div className="grid md:grid-cols-3 gap-6 mb-8">
         <Card>

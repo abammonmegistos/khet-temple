@@ -10,9 +10,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
-import { Calendar, BookOpen, Plus, Trash2, Users } from 'lucide-react';
+import { Calendar, BookOpen, Plus, Trash2, Users, GraduationCap } from 'lucide-react';
 import { toast } from 'sonner';
 import ApplicationReview from '../admin/ApplicationReview';
+import StudentManagement from '../admin/StudentManagement';
 
 export default function MagusContent({ user }) {
   const [uploadDialogOpen, setUploadDialogOpen] = useState(false);
@@ -76,6 +77,7 @@ export default function MagusContent({ user }) {
       <Tabs defaultValue="applications" className="space-y-6">
         <TabsList className="bg-white">
           <TabsTrigger value="applications"><Users className="w-4 h-4 mr-2" />Applications</TabsTrigger>
+          <TabsTrigger value="students"><GraduationCap className="w-4 h-4 mr-2" />Students</TabsTrigger>
           <TabsTrigger value="documents"><BookOpen className="w-4 h-4 mr-2" />Documents</TabsTrigger>
           <TabsTrigger value="events"><Calendar className="w-4 h-4 mr-2" />Events</TabsTrigger>
         </TabsList>
@@ -86,6 +88,10 @@ export default function MagusContent({ user }) {
             <p className="text-[#4A4A4A] text-sm mt-1">Review and approve or deny pending membership applications</p>
           </div>
           <ApplicationReview />
+        </TabsContent>
+
+        <TabsContent value="students">
+          <StudentManagement />
         </TabsContent>
 
         <TabsContent value="documents">
