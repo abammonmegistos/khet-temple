@@ -10,43 +10,15 @@ import { RefreshCw, Link2, CheckCircle2, AlertCircle, Save, ExternalLink, Upload
 import { toast } from 'sonner';
 
 export default function CanvasSync({ user }) {
-  const [canvasUrl, setCanvasUrl] = useState('');
-  const [canvasToken, setCanvasToken] = useState('');
-  const [saving, setSaving] = useState(false);
   const [syncing, setSyncing] = useState(false);
   const [syncResult, setSyncResult] = useState(null);
-  const [isLinked, setIsLinked] = useState(false);
 
   const queryClient = useQueryClient();
-
-  useEffect(() => {
-    if (user) {
-      setCanvasUrl(user.canvas_api_url || 'https://canvas.instructure.com');
-      setCanvasToken(user.canvas_api_token || '');
-      setIsLinked(!!(user.canvas_api_token));
-    }
-  }, [user]);
 
   const { data: syncedCourses = [], isLoading: loadingSynced } = useQuery({
     queryKey: ['synced-courses'],
     queryFn: () => base44.entities.CanvasSyncedCourse.list('-sync_date'),
-    enabled: isLinked,
   });
-
-  const handleSaveCredentials = async () => {
-    if (!canvasUrl || !canvasToken) {
-      toast.error('Please enter both your Canvas URL and API token');
-      return;
-    }
-    setSaving(true);
-    await base44.auth.updateMe({
-      canvas_api_url: canvasUrl.replace(/\/+$/, ''),
-      canvas_api_token: canvasToken
-    });
-    setIsLinked(true);
-    toast.success('Canvas credentials saved');
-    setSaving(false);
-  };
 
   const handleSync = async () => {
     setSyncing(true);
@@ -77,15 +49,6 @@ export default function CanvasSync({ user }) {
         : 'Unpublished from Student Portal');
     },
   });
-
-  const handleDisconnect = async () => {
-    await base44.auth.updateMe({ canvas_api_url: '', canvas_api_token: '' });
-    setCanvasUrl('');
-    setCanvasToken('');
-    setIsLinked(false);
-    setSyncResult(null);
-    toast.success('Canvas account disconnected');
-  };
 
   const staged = syncedCourses.filter(c => !c.published_to_portal);
   const published = syncedCourses.filter(c => c.published_to_portal);
