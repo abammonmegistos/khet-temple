@@ -42,8 +42,7 @@ export default function AcolyteDashboard() {
     queryKey: ['membership', user?.email],
     queryFn: async () => {
       const memberships = await base44.entities.Membership.filter({ 
-        user_email: user.email,
-        tier: 'acolyte'
+        user_email: user.email
       });
       return memberships[0] || null;
     },
@@ -180,7 +179,7 @@ export default function AcolyteDashboard() {
                 {membership.membership_id || 'Pending approval'}
               </code>
               <p className="text-xs text-[#4A4A4A] mb-3">
-                Your certificate of indoctrination and church ID will be mailed upon completion of indoctrination.
+                Your certificate of indoctrination and Esoteric Temple ID will be mailed upon completion of indoctrination.
               </p>
               <Badge variant="outline" className={
                 user.indoctrination_status === 'completed' 

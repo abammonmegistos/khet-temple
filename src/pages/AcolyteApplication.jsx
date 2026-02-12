@@ -142,13 +142,13 @@ export default function AcolyteApplication() {
         <div className="text-center mb-8">
           <Badge className="bg-[#2D1B4E] text-white mb-4">
             <Sparkles className="w-4 h-4 mr-2" />
-            Church Membership
+            Esoteric Temple Membership
           </Badge>
           <h1 className="text-3xl md:text-4xl font-serif text-[#2D1B4E] mb-4">
             Apply to Become a Member
           </h1>
           <p className="text-[#4A4A4A]">
-            Join The Adept's College of Magicians as a recognized Acolyte member of our church.
+            Join The Adept's College of Magicians as a recognized Acolyte member of our Esoteric Temple.
           </p>
         </div>
 

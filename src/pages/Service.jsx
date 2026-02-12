@@ -331,11 +331,13 @@ export default function Service() {
                   </div>
                   <div className="mt-8 pt-8 border-t">
                     <Button 
+                      asChild
                       className="w-full bg-[#2D1B4E] hover:bg-[#1E3A5F] text-white"
-                      onClick={() => base44.auth.redirectToLogin(createPageUrl('AcolyteApplication'))}
                     >
-                      Apply for Membership
-                      <ChevronRight className="ml-2 w-4 h-4" />
+                      <Link to={createPageUrl('AcolyteApplication')}>
+                        Apply for Membership
+                        <ChevronRight className="ml-2 w-4 h-4" />
+                      </Link>
                     </Button>
                   </div>
                 </div>
