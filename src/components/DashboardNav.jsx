@@ -103,7 +103,7 @@ export default function DashboardNav({ onNavigate }) {
   return (
     <>
       <Button 
-        onClick={() => { setShowDialog(true); resetDialog(); }}
+        onClick={(e) => { e.stopPropagation(); setShowDialog(true); resetDialog(); }}
         className="bg-[#1a3f8f] hover:bg-[#0f2a5f] text-white font-semibold"
       >
         <Sparkles className="w-4 h-4 mr-2" />
