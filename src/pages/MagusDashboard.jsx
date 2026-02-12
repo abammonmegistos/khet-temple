@@ -19,9 +19,11 @@ import {
   Mail,
   Plus,
   Edit,
-  Trash2
+  Trash2,
+  Users
 } from 'lucide-react';
 import { toast } from 'sonner';
+import ApplicationReview from '../components/admin/ApplicationReview';
 
 export default function MagusDashboard() {
   const [user, setUser] = useState(null);
@@ -142,8 +144,12 @@ export default function MagusDashboard() {
       </div>
 
       <div className="max-w-7xl mx-auto px-6 py-8">
-        <Tabs defaultValue="documents" className="space-y-6">
+        <Tabs defaultValue="applications" className="space-y-6">
           <TabsList className="bg-white">
+            <TabsTrigger value="applications">
+              <Users className="w-4 h-4 mr-2" />
+              Applications
+            </TabsTrigger>
             <TabsTrigger value="documents">
               <BookOpen className="w-4 h-4 mr-2" />
               Documents
@@ -153,6 +159,14 @@ export default function MagusDashboard() {
               Events
             </TabsTrigger>
           </TabsList>
+
+          <TabsContent value="applications">
+            <div className="mb-6">
+              <h2 className="text-2xl font-serif text-[#2D1B4E]">Membership Applications</h2>
+              <p className="text-[#4A4A4A] text-sm mt-1">Review and approve or deny pending membership applications</p>
+            </div>
+            <ApplicationReview />
+          </TabsContent>
 
           <TabsContent value="documents">
             <div className="mb-6 flex justify-between items-center">
