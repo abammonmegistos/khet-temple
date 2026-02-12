@@ -35,7 +35,9 @@ Deno.serve(async (req) => {
 });
 
 async function syncSingleMembership(base44, membership) {
-  const users = await base44.asServiceRole.entities.User.filter({ email: membership.user_email });
+  const emailLower = membership.user_email.toLowerCase();
+  const allUsers = await base44.asServiceRole.entities.User.list();
+  const users = allUsers.filter(u => u.email.toLowerCase() === emailLower);
   if (users.length === 0) return;
 
   const user = users[0];
