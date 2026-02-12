@@ -3,9 +3,9 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.6';
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
-    const { email, password, full_name, username, location, magical_practice } = await req.json();
+    const { email, password, full_name, username, location, magical_practice, why_seeking_membership, practice_goals, why_esoteric_community } = await req.json();
 
-    if (!email || !password || !full_name || !username || !location || !magical_practice) {
+    if (!email || !password || !full_name || !username || !location || !magical_practice || !why_seeking_membership || !practice_goals || !why_esoteric_community) {
       return Response.json({ error: 'All fields are required' }, { status: 400 });
     }
 
@@ -30,6 +30,9 @@ Deno.serve(async (req) => {
       username,
       location,
       magical_practice,
+      why_seeking_membership,
+      practice_goals,
+      why_esoteric_community,
       status: 'pending_verification',
       email_verified: false,
       start_date: new Date().toISOString().split('T')[0],
