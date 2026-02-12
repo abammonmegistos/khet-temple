@@ -58,28 +58,9 @@ export default function StudentPortal() {
     enabled: !!user && !!membership?.is_student,
   });
 
-  const [syncing, setSyncing] = useState(false);
-
   const handleRefresh = () => {
     refetchCourses();
     refetchAssignments();
-  };
-
-  const handleCanvasSync = async () => {
-    if (!membership) return;
-    setSyncing(true);
-    try {
-      await base44.functions.invoke('syncCanvasData', {
-        student_email: user.email,
-        canvas_user_id: membership.canvas_user_id || undefined
-      });
-      refetchCourses();
-      refetchAssignments();
-    } catch (e) {
-      console.error('Canvas sync failed:', e);
-    } finally {
-      setSyncing(false);
-    }
   };
 
   if (!user || membershipLoading) {
