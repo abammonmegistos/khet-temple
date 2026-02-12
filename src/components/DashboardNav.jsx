@@ -151,6 +151,7 @@ export default function DashboardNav() {
               </Button>
             </div>
           ) : (
+            <>
             {mode === 'login' && (
             <form onSubmit={handleLogin} className="space-y-4 mt-4">
               {pendingMessage && (
