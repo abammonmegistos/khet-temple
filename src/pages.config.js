@@ -62,6 +62,7 @@ import MagusDashboard from './pages/MagusDashboard';
 import MemberDashboard from './pages/MemberDashboard';
 import Patrons from './pages/Patrons';
 import Service from './pages/Service';
+import StudentPortal from './pages/StudentPortal';
 import __Layout from './Layout.jsx';
 
 
@@ -81,6 +82,7 @@ export const PAGES = {
     "MemberDashboard": MemberDashboard,
     "Patrons": Patrons,
     "Service": Service,
+    "StudentPortal": StudentPortal,
 }
 
 export const pagesConfig = {
