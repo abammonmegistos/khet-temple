@@ -5,7 +5,8 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Button } from "@/components/ui/button";
 
 import { Badge } from "@/components/ui/badge";
-import { RefreshCw, Link2, CheckCircle2, AlertCircle, Upload, XCircle, BookOpen } from 'lucide-react';
+import { Input } from "@/components/ui/input";
+import { RefreshCw, Link2, CheckCircle2, AlertCircle, Upload, XCircle, BookOpen, Save } from 'lucide-react';
 import { toast } from 'sonner';
 
 export default function CanvasSync({ user }) {
@@ -48,6 +49,21 @@ export default function CanvasSync({ user }) {
         : 'Unpublished from Student Portal');
     },
   });
+
+  const [editingUrls, setEditingUrls] = useState({});
+
+  const handleUrlChange = (courseId, value) => {
+    setEditingUrls(prev => ({ ...prev, [courseId]: value }));
+  };
+
+  const handleSaveUrl = async (course) => {
+    const newUrl = editingUrls[course.id];
+    if (newUrl === undefined) return;
+    await base44.entities.CanvasSyncedCourse.update(course.id, { enrollment_secret_url: newUrl });
+    queryClient.invalidateQueries({ queryKey: ['synced-courses'] });
+    setEditingUrls(prev => { const copy = { ...prev }; delete copy[course.id]; return copy; });
+    toast.success('Enrollment URL saved');
+  };
 
   const staged = syncedCourses.filter(c => !c.published_to_portal);
   const published = syncedCourses.filter(c => c.published_to_portal);
@@ -149,21 +165,33 @@ export default function CanvasSync({ user }) {
                     <p className="text-xs text-[#4A4A4A]">
                       {course.instructor_name} • {course.term || 'No term'} • Synced {new Date(course.sync_date).toLocaleDateString()}
                     </p>
-                    {course.enrollment_secret_url && (
-                      <p className="text-xs text-green-600 mt-1">✓ Enrollment URL available</p>
-                    )}
-                    {!course.enrollment_secret_url && (
-                      <p className="text-xs text-yellow-600 mt-1">⚠ No self-enrollment URL found</p>
+                    <div className="flex items-center gap-2 mt-2">
+                      <Input
+                        placeholder="Paste Canvas join/enrollment URL here"
+                        className="text-xs h-8 flex-1"
+                        value={editingUrls[course.id] !== undefined ? editingUrls[course.id] : (course.enrollment_secret_url || '')}
+                        onChange={(e) => handleUrlChange(course.id, e.target.value)}
+                      />
+                      {editingUrls[course.id] !== undefined && (
+                        <Button size="sm" variant="outline" className="h-8 px-2" onClick={() => handleSaveUrl(course)}>
+                          <Save className="w-3 h-3" />
+                        </Button>
+                      )}
+                    </div>
+                    {course.enrollment_secret_url ? (
+                      <p className="text-xs text-green-600 mt-1">✓ Enrollment URL set</p>
+                    ) : (
+                      <p className="text-xs text-yellow-600 mt-1">⚠ Paste the Canvas secret join URL from your course Settings</p>
                     )}
                   </div>
                   <Button 
                     size="sm"
-                    className="bg-[#1a3f8f] hover:bg-[#15357a]"
+                    className="bg-[#1a3f8f] hover:bg-[#15357a] self-start mt-1"
                     onClick={() => publishMutation.mutate({ synced_course_id: course.id, action: 'publish' })}
                     disabled={publishMutation.isPending}
                   >
                     <Upload className="w-3 h-3 mr-1" />
-                    Publish to Portal
+                    Publish
                   </Button>
                 </div>
               ))}
@@ -194,6 +222,19 @@ export default function CanvasSync({ user }) {
                     <p className="text-xs text-[#4A4A4A]">
                       {course.instructor_name} • {course.term || 'No term'}
                     </p>
+                    <div className="flex items-center gap-2 mt-2">
+                      <Input
+                        placeholder="Paste Canvas join/enrollment URL here"
+                        className="text-xs h-8 flex-1"
+                        value={editingUrls[course.id] !== undefined ? editingUrls[course.id] : (course.enrollment_secret_url || '')}
+                        onChange={(e) => handleUrlChange(course.id, e.target.value)}
+                      />
+                      {editingUrls[course.id] !== undefined && (
+                        <Button size="sm" variant="outline" className="h-8 px-2" onClick={() => handleSaveUrl(course)}>
+                          <Save className="w-3 h-3" />
+                        </Button>
+                      )}
+                    </div>
                   </div>
                   <Button 
                     size="sm"
