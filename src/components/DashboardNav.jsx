@@ -13,7 +13,7 @@ export default function DashboardNav() {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [showDialog, setShowDialog] = useState(false);
-  const [mode, setMode] = useState('choose'); // 'choose', 'login'
+  const [mode, setMode] = useState('choose'); // 'choose', 'login', 'forgot', 'resetSent'
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [submitting, setSubmitting] = useState(false);
