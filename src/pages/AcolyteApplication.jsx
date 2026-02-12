@@ -20,7 +20,10 @@ export default function AcolyteApplication() {
     password: '',
     confirm_password: '',
     location: '',
-    magical_practice: ''
+    magical_practice: '',
+    why_seeking_membership: '',
+    practice_goals: '',
+    why_esoteric_community: ''
   });
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
@@ -39,7 +42,8 @@ export default function AcolyteApplication() {
   const passwordsMatch = formData.password === formData.confirm_password && formData.confirm_password.length > 0;
 
   const isFormValid = formData.full_name && isEmailValid && formData.username && 
-    isPasswordLong && passwordsMatch && formData.location && formData.magical_practice;
+    isPasswordLong && passwordsMatch && formData.location && formData.magical_practice &&
+    formData.why_seeking_membership && formData.practice_goals && formData.why_esoteric_community;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -52,7 +56,10 @@ export default function AcolyteApplication() {
       full_name: formData.full_name,
       username: formData.username,
       location: formData.location,
-      magical_practice: formData.magical_practice
+      magical_practice: formData.magical_practice,
+      why_seeking_membership: formData.why_seeking_membership,
+      practice_goals: formData.practice_goals,
+      why_esoteric_community: formData.why_esoteric_community
     });
 
     if (response.data.error) {
@@ -332,6 +339,42 @@ export default function AcolyteApplication() {
                   placeholder="Tell us about your magical interests and practice..."
                   value={formData.magical_practice}
                   onChange={(e) => setFormData({ ...formData, magical_practice: e.target.value })}
+                  rows={4}
+                  required
+                />
+              </div>
+
+              <div>
+                <Label htmlFor="why_seeking_membership">Why are you seeking membership with the College of Adept's? *</Label>
+                <Textarea
+                  id="why_seeking_membership"
+                  placeholder="Tell us why you'd like to join..."
+                  value={formData.why_seeking_membership}
+                  onChange={(e) => setFormData({ ...formData, why_seeking_membership: e.target.value })}
+                  rows={4}
+                  required
+                />
+              </div>
+
+              <div>
+                <Label htmlFor="practice_goals">What are your goals with your practice? *</Label>
+                <Textarea
+                  id="practice_goals"
+                  placeholder="Describe what you hope to achieve..."
+                  value={formData.practice_goals}
+                  onChange={(e) => setFormData({ ...formData, practice_goals: e.target.value })}
+                  rows={4}
+                  required
+                />
+              </div>
+
+              <div>
+                <Label htmlFor="why_esoteric_community">Why do you seek an esoteric community? *</Label>
+                <Textarea
+                  id="why_esoteric_community"
+                  placeholder="Share what community means to your path..."
+                  value={formData.why_esoteric_community}
+                  onChange={(e) => setFormData({ ...formData, why_esoteric_community: e.target.value })}
                   rows={4}
                   required
                 />
