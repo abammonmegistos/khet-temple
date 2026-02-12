@@ -48,7 +48,6 @@
  * The mainPage value must match a key in the PAGES object exactly.
  */
 import About from './pages/About';
-import AcolyteApplication from './pages/AcolyteApplication';
 import AcolyteDashboard from './pages/AcolyteDashboard';
 import Bazaar from './pages/Bazaar';
 import Clergy from './pages/Clergy';
@@ -67,7 +66,6 @@ import __Layout from './Layout.jsx';
 
 export const PAGES = {
     "About": About,
-    "AcolyteApplication": AcolyteApplication,
     "AcolyteDashboard": AcolyteDashboard,
     "Bazaar": Bazaar,
     "Clergy": Clergy,
