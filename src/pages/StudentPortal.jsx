@@ -165,6 +165,10 @@ export default function StudentPortal() {
               <BookOpen className="w-4 h-4 mr-2" />
               Courses
             </TabsTrigger>
+            <TabsTrigger value="myclasses">
+              <Library className="w-4 h-4 mr-2" />
+              My Classes
+            </TabsTrigger>
             <TabsTrigger value="assignments">
               <ClipboardList className="w-4 h-4 mr-2" />
               Assignments
