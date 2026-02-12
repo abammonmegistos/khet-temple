@@ -21,9 +21,9 @@ export default function CanvasSync({ user }) {
 
   useEffect(() => {
     if (user) {
-      setCanvasUrl(user.canvas_api_url || '');
+      setCanvasUrl(user.canvas_api_url || 'https://canvas.instructure.com');
       setCanvasToken(user.canvas_api_token || '');
-      setIsLinked(!!(user.canvas_api_url && user.canvas_api_token));
+      setIsLinked(!!(user.canvas_api_token));
     }
   }, [user]);
 
@@ -52,10 +52,7 @@ export default function CanvasSync({ user }) {
     setSyncing(true);
     setSyncResult(null);
     try {
-      const res = await base44.functions.invoke('syncCanvasData', {
-        canvas_api_token: canvasToken,
-        canvas_api_url: canvasUrl.replace(/\/+$/, '')
-      });
+      const res = await base44.functions.invoke('syncCanvasData', {});
       setSyncResult(res.data);
       queryClient.invalidateQueries({ queryKey: ['synced-courses'] });
       toast.success(`Synced ${res.data.courses_synced} courses from Canvas`);
