@@ -9,7 +9,7 @@ import { createPageUrl } from '../utils';
 import { Sparkles, LogIn, UserPlus, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 
-export default function DashboardNav() {
+export default function DashboardNav({ onNavigate }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [showDialog, setShowDialog] = useState(false);
