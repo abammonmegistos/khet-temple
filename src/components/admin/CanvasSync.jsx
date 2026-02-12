@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { base44 } from '@/api/base44Client';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
-import { RefreshCw, Link2, CheckCircle2, AlertCircle, Save, ExternalLink } from 'lucide-react';
+import { RefreshCw, Link2, CheckCircle2, AlertCircle, Save, ExternalLink, Upload, XCircle, BookOpen } from 'lucide-react';
 import { toast } from 'sonner';
 
 export default function CanvasSync({ user }) {
@@ -16,6 +17,8 @@ export default function CanvasSync({ user }) {
   const [syncResult, setSyncResult] = useState(null);
   const [isLinked, setIsLinked] = useState(false);
 
+  const queryClient = useQueryClient();
+
   useEffect(() => {
     if (user) {
       setCanvasUrl(user.canvas_api_url || '');
@@ -24,48 +27,52 @@ export default function CanvasSync({ user }) {
     }
   }, [user]);
 
+  const { data: syncedCourses = [], isLoading: loadingSynced } = useQuery({
+    queryKey: ['synced-courses'],
+    queryFn: () => base44.entities.CanvasSyncedCourse.list('-sync_date'),
+    enabled: isLinked,
+  });
+
   const handleSaveCredentials = async () => {
     if (!canvasUrl || !canvasToken) {
       toast.error('Please enter both your Canvas URL and API token');
       return;
     }
     setSaving(true);
-    try {
-      await base44.auth.updateMe({
-        canvas_api_url: canvasUrl.replace(/\/+$/, ''),
-        canvas_api_token: canvasToken
-      });
-      setIsLinked(true);
-      toast.success('Canvas credentials saved');
-    } catch (e) {
-      toast.error('Failed to save credentials');
-    } finally {
-      setSaving(false);
-    }
+    await base44.auth.updateMe({
+      canvas_api_url: canvasUrl.replace(/\/+$/, ''),
+      canvas_api_token: canvasToken
+    });
+    setIsLinked(true);
+    toast.success('Canvas credentials saved');
+    setSaving(false);
   };
 
   const handleSync = async () => {
-    if (!canvasUrl || !canvasToken) {
-      toast.error('Please save your Canvas credentials first');
-      return;
-    }
     setSyncing(true);
     setSyncResult(null);
-    try {
-      const res = await base44.functions.invoke('syncCanvasData', {
-        canvas_api_token: canvasToken,
-        canvas_api_url: canvasUrl.replace(/\/+$/, '')
-      });
-      setSyncResult(res.data);
-      toast.success(`Synced ${res.data.courses_synced} courses for ${res.data.students_synced} students`);
-    } catch (e) {
-      const msg = e?.response?.data?.error || 'Canvas sync failed';
-      toast.error(msg);
-      setSyncResult({ error: msg });
-    } finally {
-      setSyncing(false);
-    }
+    const res = await base44.functions.invoke('syncCanvasData', {
+      canvas_api_token: canvasToken,
+      canvas_api_url: canvasUrl.replace(/\/+$/, '')
+    });
+    setSyncResult(res.data);
+    queryClient.invalidateQueries({ queryKey: ['synced-courses'] });
+    toast.success(`Synced ${res.data.courses_synced} courses from Canvas`);
+    setSyncing(false);
   };
+
+  const publishMutation = useMutation({
+    mutationFn: async ({ synced_course_id, action }) => {
+      const res = await base44.functions.invoke('publishCourse', { synced_course_id, action });
+      return res.data;
+    },
+    onSuccess: (data) => {
+      queryClient.invalidateQueries({ queryKey: ['synced-courses'] });
+      toast.success(data.action === 'published' 
+        ? `Published! Code: ${data.portal_course_code}` 
+        : 'Unpublished from Student Portal');
+    },
+  });
 
   const handleDisconnect = async () => {
     await base44.auth.updateMe({ canvas_api_url: '', canvas_api_token: '' });
@@ -76,12 +83,15 @@ export default function CanvasSync({ user }) {
     toast.success('Canvas account disconnected');
   };
 
+  const staged = syncedCourses.filter(c => !c.published_to_portal);
+  const published = syncedCourses.filter(c => c.published_to_portal);
+
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-serif text-[#2D1B4E]">Canvas LMS Sync</h2>
+        <h2 className="text-2xl font-serif text-[#2D1B4E]">Canvas LMS Integration</h2>
         <p className="text-sm text-[#4A4A4A] mt-1">
-          Link your personal Canvas instructor account to sync your courses and student data into the Student Portal.
+          Link your Canvas instructor account, sync courses, and publish them to the Student Portal.
         </p>
       </div>
 
@@ -113,7 +123,6 @@ export default function CanvasSync({ user }) {
               value={canvasUrl}
               onChange={(e) => setCanvasUrl(e.target.value)}
             />
-            <p className="text-xs text-[#4A4A4A] mt-1">Your Canvas instance URL (e.g. https://yourschool.instructure.com)</p>
           </div>
           <div>
             <Label>API Access Token</Label>
@@ -125,12 +134,8 @@ export default function CanvasSync({ user }) {
             />
             <p className="text-xs text-[#4A4A4A] mt-1">
               Generate a token in Canvas: Account → Settings → New Access Token.{' '}
-              <a 
-                href="https://community.canvaslms.com/t5/Admin-Guide/How-do-I-manage-API-access-tokens-as-an-admin/ta-p/89" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="text-[#1a3f8f] underline"
-              >
+              <a href="https://community.canvaslms.com/t5/Admin-Guide/How-do-I-manage-API-access-tokens-as-an-admin/ta-p/89" 
+                target="_blank" rel="noopener noreferrer" className="text-[#1a3f8f] underline">
                 Learn more <ExternalLink className="w-3 h-3 inline" />
               </a>
             </p>
@@ -149,63 +154,126 @@ export default function CanvasSync({ user }) {
         </CardContent>
       </Card>
 
-      {/* Sync Card */}
+      {/* Sync Button */}
       {isLinked && (
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <RefreshCw className="w-5 h-5 text-[#1a3f8f]" />
-              Sync Courses & Students
+              Sync Published Courses
             </CardTitle>
             <CardDescription>
-              Pull your Canvas courses and match enrolled students to their Student Portal accounts. 
-              Students are matched by their email address.
+              Pull published courses from your Canvas account into the staging area below.
             </CardDescription>
           </CardHeader>
-          <CardContent className="space-y-4">
-            <Button 
-              onClick={handleSync} 
-              disabled={syncing}
-              className="bg-[#1a3f8f] hover:bg-[#15357a]"
-            >
+          <CardContent>
+            <Button onClick={handleSync} disabled={syncing} className="bg-[#1a3f8f] hover:bg-[#15357a]">
               <RefreshCw className={`w-4 h-4 mr-2 ${syncing ? 'animate-spin' : ''}`} />
               {syncing ? 'Syncing with Canvas...' : 'Sync Now'}
             </Button>
-
             {syncResult && !syncResult.error && (
-              <div className="bg-green-50 border border-green-200 rounded-lg p-4 space-y-2">
+              <div className="mt-4 bg-green-50 border border-green-200 rounded-lg p-4">
                 <div className="flex items-center gap-2 text-green-800 font-medium">
                   <CheckCircle2 className="w-4 h-4" />
-                  Sync Complete
+                  Sync Complete — {syncResult.courses_synced} courses found
                 </div>
-                <div className="text-sm text-green-700 space-y-1">
-                  <p>Instructor: {syncResult.instructor}</p>
-                  <p>Courses synced: {syncResult.courses_synced}</p>
-                  <p>Students matched: {syncResult.students_synced}</p>
-                  <p>Assignments synced: {syncResult.assignments_synced}</p>
-                </div>
-                {syncResult.course_details?.length > 0 && (
-                  <div className="mt-2">
-                    <p className="text-xs font-medium text-green-800 mb-1">Course Details:</p>
-                    <ul className="text-xs text-green-700 space-y-0.5">
-                      {syncResult.course_details.map((c, i) => (
-                        <li key={i}>• {c}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
               </div>
             )}
-
             {syncResult?.error && (
-              <div className="bg-red-50 border border-red-200 rounded-lg p-4">
+              <div className="mt-4 bg-red-50 border border-red-200 rounded-lg p-4">
                 <div className="flex items-center gap-2 text-red-800 font-medium">
                   <AlertCircle className="w-4 h-4" />
-                  Sync Failed
+                  {syncResult.error}
                 </div>
-                <p className="text-sm text-red-700 mt-1">{syncResult.error}</p>
               </div>
             )}
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Staged Courses */}
+      {isLinked && staged.length > 0 && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <BookOpen className="w-5 h-5 text-[#d4a044]" />
+              Staged Courses ({staged.length})
+            </CardTitle>
+            <CardDescription>
+              These courses were synced from Canvas but not yet published to the Student Portal.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-3">
+              {staged.map(course => (
+                <div key={course.id} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg border">
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2 mb-1">
+                      <span className="font-medium text-[#2D1B4E]">{course.course_name}</span>
+                      <Badge variant="outline" className="text-xs">{course.course_code}</Badge>
+                    </div>
+                    <p className="text-xs text-[#4A4A4A]">
+                      {course.instructor_name} • {course.term || 'No term'} • Synced {new Date(course.sync_date).toLocaleDateString()}
+                    </p>
+                    {course.enrollment_secret_url && (
+                      <p className="text-xs text-green-600 mt-1">✓ Enrollment URL available</p>
+                    )}
+                    {!course.enrollment_secret_url && (
+                      <p className="text-xs text-yellow-600 mt-1">⚠ No self-enrollment URL found</p>
+                    )}
+                  </div>
+                  <Button 
+                    size="sm"
+                    className="bg-[#1a3f8f] hover:bg-[#15357a]"
+                    onClick={() => publishMutation.mutate({ synced_course_id: course.id, action: 'publish' })}
+                    disabled={publishMutation.isPending}
+                  >
+                    <Upload className="w-3 h-3 mr-1" />
+                    Publish to Portal
+                  </Button>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Published Courses */}
+      {isLinked && published.length > 0 && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <CheckCircle2 className="w-5 h-5 text-green-600" />
+              Published to Student Portal ({published.length})
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-3">
+              {published.map(course => (
+                <div key={course.id} className="flex items-center justify-between p-4 bg-green-50 rounded-lg border border-green-200">
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2 mb-1">
+                      <span className="font-medium text-[#2D1B4E]">{course.course_name}</span>
+                      <Badge className="bg-green-100 text-green-800 text-xs">{course.portal_course_code}</Badge>
+                      <Badge variant="outline" className="text-xs">{course.course_code}</Badge>
+                    </div>
+                    <p className="text-xs text-[#4A4A4A]">
+                      {course.instructor_name} • {course.term || 'No term'}
+                    </p>
+                  </div>
+                  <Button 
+                    size="sm"
+                    variant="outline"
+                    className="text-red-600 hover:text-red-700"
+                    onClick={() => publishMutation.mutate({ synced_course_id: course.id, action: 'unpublish' })}
+                    disabled={publishMutation.isPending}
+                  >
+                    <XCircle className="w-3 h-3 mr-1" />
+                    Unpublish
+                  </Button>
+                </div>
+              ))}
+            </div>
           </CardContent>
         </Card>
       )}
@@ -218,10 +286,10 @@ export default function CanvasSync({ user }) {
         <CardContent>
           <ol className="list-decimal list-inside space-y-2 text-sm text-[#4A4A4A]">
             <li>Save your Canvas URL and API token above</li>
-            <li>Click "Sync Now" to pull your courses from Canvas</li>
-            <li>The system matches Canvas students to seminary students by email address</li>
-            <li>Matched students will see their courses, assignments, and grades in the Student Portal</li>
-            <li>Run sync again anytime to refresh grades and assignments</li>
+            <li>Click "Sync Now" to pull your published courses from Canvas</li>
+            <li>Review staged courses and click "Publish to Portal" for each course you want students to see</li>
+            <li>Students can browse published courses in the Courses tab and click "Enroll" to be directed to the Canvas enrollment URL</li>
+            <li>After enrolling in Canvas, students click "Refresh My Enrollments" to sync their progress</li>
           </ol>
         </CardContent>
       </Card>
