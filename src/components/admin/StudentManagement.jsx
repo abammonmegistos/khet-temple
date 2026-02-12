@@ -57,22 +57,6 @@ export default function StudentManagement() {
     }
   });
 
-  const handleSyncCanvas = async (membership) => {
-    setSyncingId(membership.id);
-    try {
-      const res = await base44.functions.invoke('syncCanvasData', {
-        student_email: membership.user_email,
-        canvas_user_id: membership.canvas_user_id || undefined
-      });
-      toast.success(`Synced ${res.data.courses_synced} courses, ${res.data.assignments_synced} assignments`);
-      queryClient.invalidateQueries({ queryKey: ['all-memberships-students'] });
-    } catch (e) {
-      toast.error(e?.response?.data?.error || 'Canvas sync failed');
-    } finally {
-      setSyncingId(null);
-    }
-  };
-
   const saveCanvasId = async (membership) => {
     const newId = canvasIdEdit[membership.id];
     if (!newId) return;
