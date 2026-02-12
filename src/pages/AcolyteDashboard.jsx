@@ -16,7 +16,8 @@ import {
   Check,
   ExternalLink,
   IdCard,
-  LogOut
+  LogOut,
+  Heart
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '../utils';
@@ -141,16 +142,26 @@ export default function AcolyteDashboard() {
               Logout
             </Button>
           </div>
-          <h1 className="text-3xl md:text-4xl font-serif mb-2">
-            Welcome, {user.username || user.full_name}
-          </h1>
-          <p className="text-white/70 mb-4">
-            {user.location || 'Acolyte of The Adept\'s College of Magicians'}
-          </p>
-          <div className="flex items-center gap-2">
-            <IdCard className="w-4 h-4" />
-            <span className="text-sm">Membership ID: {user.membership_id}</span>
+          <div className="flex items-center gap-3 mb-2">
+            <h1 className="text-3xl md:text-4xl font-serif">
+              Welcome, {user.username || user.full_name}
+            </h1>
+            {membership.patron_tier && membership.patron_tier !== 'none' && (
+              <Badge className="bg-[#C9A227] text-white">
+                <Heart className="w-3 h-3 mr-1" />
+                {membership.patron_tier.charAt(0).toUpperCase() + membership.patron_tier.slice(1)} Patron
+              </Badge>
+            )}
           </div>
+          <p className="text-white/70 mb-4">
+            {user.location || 'Member of The Adept\'s College of Magicians'}
+          </p>
+          {membership.membership_id && (
+            <div className="flex items-center gap-2">
+              <IdCard className="w-4 h-4" />
+              <span className="text-sm">Membership ID: {membership.membership_id}</span>
+            </div>
+          )}
         </div>
       </div>
 
@@ -166,7 +177,7 @@ export default function AcolyteDashboard() {
             </CardHeader>
             <CardContent>
               <code className="block bg-[#2D1B4E]/5 px-3 py-2 rounded text-sm font-mono mb-3">
-                {user.membership_id}
+                {membership.membership_id || 'Pending approval'}
               </code>
               <p className="text-xs text-[#4A4A4A] mb-3">
                 Your certificate of indoctrination and church ID will be mailed upon completion of indoctrination.
@@ -214,24 +225,44 @@ export default function AcolyteDashboard() {
             </CardContent>
           </Card>
 
-          {/* Upgrade */}
+          {/* Patron Status */}
           <Card className="border-[#C9A227]">
             <CardHeader>
               <CardTitle className="text-lg flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-[#C9A227]" />
-                Upgrade Membership
+                <Heart className="w-5 h-5 text-[#C9A227]" />
+                Monthly Patronage
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-sm text-[#4A4A4A] mb-4">
-                Unlock premium benefits with a paid membership tier
-              </p>
-              <Button 
-                className="w-full bg-[#C9A227] hover:bg-[#B8922A] text-[#2D1B4E]"
-                onClick={() => window.location.href = '/patrons'}
-              >
-                View Tiers
-              </Button>
+              {membership.patron_tier && membership.patron_tier !== 'none' ? (
+                <div>
+                  <Badge className="bg-[#C9A227]/10 text-[#C9A227] border-[#C9A227]/30 mb-3">
+                    {membership.patron_tier.charAt(0).toUpperCase() + membership.patron_tier.slice(1)} Patron
+                  </Badge>
+                  <p className="text-sm text-[#4A4A4A] mb-3">
+                    ${membership.patron_amount}/month — Thank you for your support!
+                  </p>
+                  <Button 
+                    className="w-full" 
+                    variant="outline"
+                    asChild
+                  >
+                    <Link to={createPageUrl('Patrons')}>Manage Patronage</Link>
+                  </Button>
+                </div>
+              ) : (
+                <div>
+                  <p className="text-sm text-[#4A4A4A] mb-4">
+                    Support our mission with a monthly donation and earn special perks
+                  </p>
+                  <Button 
+                    className="w-full bg-[#C9A227] hover:bg-[#B8922A] text-[#2D1B4E]"
+                    asChild
+                  >
+                    <Link to={createPageUrl('Patrons')}>Become a Monthly Patron</Link>
+                  </Button>
+                </div>
+              )}
             </CardContent>
           </Card>
         </div>

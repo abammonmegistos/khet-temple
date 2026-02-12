@@ -7,12 +7,15 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
-import { Clock, Sparkles } from 'lucide-react';
+import { Clock, Sparkles, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 
 export default function AcolyteApplication() {
-  const [user, setUser] = useState(null);
+  const [checkingAuth, setCheckingAuth] = useState(true);
+  const [alreadyMember, setAlreadyMember] = useState(false);
   const [formData, setFormData] = useState({
+    full_name: '',
+    email: '',
     username: '',
     location: '',
     magical_practice: ''
@@ -21,30 +24,33 @@ export default function AcolyteApplication() {
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
-    const fetchUser = async () => {
-      try {
-        const isAuthenticated = await base44.auth.isAuthenticated();
-        if (!isAuthenticated) {
-          window.location.href = createPageUrl('Home');
-          return;
-        }
-
-        const currentUser = await base44.auth.me();
-        setUser(currentUser);
-        
-        // Check if already has acolyte membership
+    const checkExisting = async () => {
+      const isAuthenticated = await base44.auth.isAuthenticated();
+      if (isAuthenticated) {
+        const user = await base44.auth.me();
+        // Check if already has membership
         const memberships = await base44.entities.Membership.filter({ 
-          user_email: currentUser.email,
-          tier: 'acolyte'
+          user_email: user.email 
         });
         if (memberships.length > 0) {
-          window.location.href = createPageUrl('AcolyteDashboard');
+          if (memberships[0].status === 'active') {
+            window.location.href = createPageUrl('AcolyteDashboard');
+            return;
+          }
+          if (memberships[0].status === 'pending') {
+            setSubmitted(true);
+          }
         }
-      } catch (error) {
-        window.location.href = createPageUrl('Home');
+        // Pre-fill form with user data
+        setFormData(prev => ({
+          ...prev,
+          full_name: user.full_name || '',
+          email: user.email || ''
+        }));
       }
+      setCheckingAuth(false);
     };
-    fetchUser();
+    checkExisting();
   }, []);
 
   const handleSubmit = async (e) => {
@@ -52,36 +58,53 @@ export default function AcolyteApplication() {
     setLoading(true);
 
     try {
-      // Generate unique membership ID
-      const membershipId = 'ACM-' + Date.now().toString(36).toUpperCase();
+      // Check if user is already authenticated
+      const isAuthenticated = await base44.auth.isAuthenticated();
+      
+      if (!isAuthenticated) {
+        // Not logged in — redirect to Base44 signup/login flow, then come back
+        base44.auth.redirectToLogin(createPageUrl('AcolyteApplication'));
+        return;
+      }
 
-      // Update user profile
+      const user = await base44.auth.me();
+
+      // Check if membership already exists
+      const existing = await base44.entities.Membership.filter({ user_email: user.email });
+      if (existing.length > 0) {
+        toast.error('You already have a membership application.');
+        setLoading(false);
+        return;
+      }
+
+      // Save profile info on user
       await base44.auth.updateMe({
         username: formData.username,
         location: formData.location,
-        magical_practice: formData.magical_practice,
-        membership_id: membershipId
+        magical_practice: formData.magical_practice
       });
 
-      // Create acolyte membership as pending (requires admin approval)
-      const discountCode = 'WASPSH144';
+      // Create pending membership
       await base44.entities.Membership.create({
         user_email: user.email,
-        tier: 'acolyte',
+        full_name: formData.full_name || user.full_name,
+        username: formData.username,
+        location: formData.location,
+        magical_practice: formData.magical_practice,
         status: 'pending',
         start_date: new Date().toISOString().split('T')[0],
-        discount_code: discountCode
+        discount_code: 'WASPSH144'
       });
 
       setSubmitted(true);
-      toast.success('Application submitted! Awaiting approval.');
+      toast.success('Application submitted! Awaiting admin approval.');
     } catch (error) {
-      toast.error('Failed to submit application');
+      toast.error('Failed to submit application. Please try again.');
       setLoading(false);
     }
   };
 
-  if (!user) {
+  if (checkingAuth) {
     return (
       <div className="min-h-screen bg-[#FAF8F5] flex items-center justify-center">
         <Sparkles className="w-12 h-12 text-[#C9A227] animate-pulse" />
@@ -97,7 +120,8 @@ export default function AcolyteApplication() {
             <Clock className="w-16 h-16 text-[#C9A227] mx-auto mb-4" />
             <h2 className="text-2xl font-serif text-[#2D1B4E] mb-2">Application Submitted!</h2>
             <p className="text-[#4A4A4A] mb-4">
-              Your application is now pending review. You will receive access once an administrator approves your membership.
+              Your membership application is now pending review by an administrator. 
+              Once approved, your Membership ID will be generated and you'll have full access to your dashboard.
             </p>
             <Button 
               asChild
@@ -118,34 +142,51 @@ export default function AcolyteApplication() {
         <div className="text-center mb-8">
           <Badge className="bg-[#2D1B4E] text-white mb-4">
             <Sparkles className="w-4 h-4 mr-2" />
-            Acolyte Membership
+            Church Membership
           </Badge>
           <h1 className="text-3xl md:text-4xl font-serif text-[#2D1B4E] mb-4">
-            Become a Recognized Member
+            Apply to Become a Member
           </h1>
           <p className="text-[#4A4A4A]">
-            Join The Adept's College of Magicians as an Acolyte and gain access to our community, resources, and services.
+            Join The Adept's College of Magicians as a recognized Acolyte member of our church.
           </p>
         </div>
 
         <Card>
           <CardHeader>
-            <CardTitle>Application Form</CardTitle>
+            <CardTitle>Membership Application</CardTitle>
             <CardDescription>
-              Tell us a bit about yourself to complete your membership
+              Fill out the form below. After submitting, your application will be reviewed by an administrator. Once approved, you'll receive your Membership ID and dashboard access.
             </CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-6">
               <div>
-                <Label htmlFor="email">Email Address</Label>
+                <Label htmlFor="full_name">Full Name *</Label>
+                <Input
+                  id="full_name"
+                  type="text"
+                  placeholder="Your full legal name"
+                  value={formData.full_name}
+                  onChange={(e) => setFormData({ ...formData, full_name: e.target.value })}
+                  required
+                />
+              </div>
+
+              <div>
+                <Label htmlFor="email">Email Address *</Label>
                 <Input
                   id="email"
                   type="email"
-                  value={user.email}
-                  disabled
-                  className="bg-gray-50"
+                  placeholder="your@email.com"
+                  value={formData.email}
+                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  required
+                  disabled={!!formData.email && checkingAuth === false}
                 />
+                <p className="text-xs text-[#4A4A4A] mt-1">
+                  This will be your login email. You'll set your password during account creation.
+                </p>
               </div>
 
               <div>
@@ -185,15 +226,22 @@ export default function AcolyteApplication() {
               </div>
 
               <div className="bg-[#2D1B4E]/5 p-4 rounded-lg">
-                <h3 className="font-serif text-[#2D1B4E] mb-2">As an Acolyte, you'll receive:</h3>
+                <h3 className="font-serif text-[#2D1B4E] mb-2">As a Member, you'll receive:</h3>
                 <ul className="space-y-1 text-sm text-[#4A4A4A]">
                   <li>✓ Access to monthly newsletters</li>
                   <li>✓ View community events calendar</li>
                   <li>✓ Indoctrination documents and materials</li>
                   <li>✓ Access to ritual library and PDF resources</li>
                   <li>✓ 5% discount code for the Bazaar</li>
-                  <li>✓ Unique membership ID and certificate</li>
+                  <li>✓ Unique Membership ID and certificate</li>
                 </ul>
+              </div>
+
+              <div className="bg-yellow-50 border border-yellow-200 p-4 rounded-lg">
+                <p className="text-sm text-yellow-800">
+                  <strong>How it works:</strong> After clicking submit, you'll be asked to create an account (email & password). 
+                  Your application will then be reviewed by an administrator. Once approved, you'll be able to log in and access your member dashboard.
+                </p>
               </div>
 
               <Button 
@@ -201,7 +249,14 @@ export default function AcolyteApplication() {
                 className="w-full bg-[#2D1B4E] hover:bg-[#1E3A5F] text-white"
                 disabled={loading}
               >
-                {loading ? 'Submitting...' : 'Submit Application'}
+                {loading ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin mr-2" />
+                    Submitting...
+                  </>
+                ) : (
+                  'Submit Application'
+                )}
               </Button>
             </form>
           </CardContent>
