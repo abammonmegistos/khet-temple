@@ -91,7 +91,7 @@ export default function DashboardNav({ onNavigate }) {
 
   if (user) {
     return (
-      <Button asChild className="bg-[#1a3f8f] hover:bg-[#0f2a5f] text-white font-semibold">
+      <Button asChild className="bg-[#1a3f8f] hover:bg-[#0f2a5f] text-white font-semibold" onClick={onNavigate}>
         <Link to={createPageUrl('AcolyteDashboard')}>
           <Sparkles className="w-4 h-4 mr-2" />
           Dashboard
