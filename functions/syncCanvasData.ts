@@ -8,11 +8,12 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Admin access required' }, { status: 403 });
     }
 
-    const body = await req.json();
-    const { canvas_api_token, canvas_api_url } = body;
+    // Use server-side secrets — no need for user to pass credentials
+    const canvas_api_token = Deno.env.get('CANVAS_API_TOKEN');
+    const canvas_api_url = Deno.env.get('CANVAS_API_URL') || 'https://canvas.instructure.com';
 
-    if (!canvas_api_token || !canvas_api_url) {
-      return Response.json({ error: 'canvas_api_token and canvas_api_url are required' }, { status: 400 });
+    if (!canvas_api_token) {
+      return Response.json({ error: 'CANVAS_API_TOKEN secret is not set' }, { status: 400 });
     }
 
     const baseUrl = canvas_api_url.replace(/\/+$/, '');
