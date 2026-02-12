@@ -1,20 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.6';
 
-const CANVAS_API_URL = Deno.env.get("CANVAS_API_URL"); 
-const CANVAS_API_TOKEN = Deno.env.get("CANVAS_API_TOKEN");
-
-async function canvasFetch(path) {
-  const url = `${CANVAS_API_URL}/api/v1${path}`;
-  const res = await fetch(url, {
-    headers: { 'Authorization': `Bearer ${CANVAS_API_TOKEN}` }
-  });
-  if (!res.ok) {
-    const text = await res.text();
-    throw new Error(`Canvas API error ${res.status}: ${text}`);
-  }
-  return res.json();
-}
-
 function calcLetterGrade(pct) {
   if (pct >= 93) return 'A';
   if (pct >= 90) return 'A-';
@@ -33,209 +18,244 @@ Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
     const user = await base44.auth.me();
-    if (!user) {
-      return Response.json({ error: 'Unauthorized' }, { status: 401 });
+    if (!user || user.role !== 'admin') {
+      return Response.json({ error: 'Admin access required' }, { status: 403 });
     }
 
     const body = await req.json();
-    const { student_email, canvas_user_id } = body;
+    const { canvas_api_token, canvas_api_url } = body;
 
-    if (!student_email) {
-      return Response.json({ error: 'student_email is required' }, { status: 400 });
+    if (!canvas_api_token || !canvas_api_url) {
+      return Response.json({ error: 'canvas_api_token and canvas_api_url are required' }, { status: 400 });
     }
 
-    // If admin is syncing for a student, allow it. If student, only allow self.
-    if (user.role !== 'admin' && user.email.toLowerCase() !== student_email.toLowerCase()) {
-      return Response.json({ error: 'Forbidden' }, { status: 403 });
-    }
+    const baseUrl = canvas_api_url.replace(/\/+$/, '');
 
-    // Step 1: Determine Canvas user ID
-    let canvasUserId = canvas_user_id;
-    
-    if (!canvasUserId) {
-      // Look up the membership to get stored canvas_user_id
-      const memberships = await base44.asServiceRole.entities.Membership.filter({ user_email: student_email });
-      const membership = memberships[0];
-      if (membership?.canvas_user_id) {
-        canvasUserId = membership.canvas_user_id;
+    async function canvasFetch(path) {
+      const url = `${baseUrl}/api/v1${path}`;
+      const res = await fetch(url, {
+        headers: { 'Authorization': `Bearer ${canvas_api_token}` }
+      });
+      if (!res.ok) {
+        const text = await res.text();
+        throw new Error(`Canvas API error ${res.status}: ${text}`);
       }
+      return res.json();
     }
 
-    if (!canvasUserId) {
-      return Response.json({ 
-        error: 'No Canvas User ID found for this student. An admin must set it in Student Management > Details before syncing.' 
-      }, { status: 400 });
-    }
+    // Step 1: Get the instructor's own Canvas user profile
+    const selfProfile = await canvasFetch('/users/self/profile');
+    const instructorName = selfProfile.name || user.full_name;
+    const instructorEmail = selfProfile.primary_email || selfProfile.login_id || user.email;
 
-    // Step 2: Fetch enrollments (courses) for the user
-    const enrollments = await canvasFetch(`/users/${canvasUserId}/enrollments?state[]=active&state[]=completed&per_page=50`);
-    
-    // Get existing courses in our DB for this student
-    const existingCourses = await base44.asServiceRole.entities.StudentCourse.filter({ student_email: student_email });
-    const existingCourseMap = {};
-    existingCourses.forEach(c => { existingCourseMap[c.canvas_course_id] = c; });
+    // Step 2: Get courses where this teacher is an instructor
+    const courses = await canvasFetch('/courses?enrollment_type=teacher&state[]=available&state[]=completed&per_page=100');
 
-    const courseIds = [...new Set(enrollments.map(e => e.course_id))];
-    
-    // Step 3: Fetch full course details and sync
-    const syncedCourses = [];
-    const syncedAssignments = [];
+    // Step 3: Get all student memberships from our DB for matching
+    const allMemberships = await base44.asServiceRole.entities.Membership.filter({ is_student: true });
+    const membershipByEmail = {};
+    allMemberships.forEach(m => {
+      if (m.user_email) membershipByEmail[m.user_email.toLowerCase()] = m;
+    });
 
-    for (const courseId of courseIds) {
-      const enrollment = enrollments.find(e => e.course_id === courseId);
-      
-      let courseData;
+    // Also get existing StudentCourse and Assignment records for upsert
+    const allStudentCourses = await base44.asServiceRole.entities.StudentCourse.list();
+    const allAssignments = await base44.asServiceRole.entities.Assignment.list();
+
+    let totalCoursesSynced = 0;
+    let totalStudentsSynced = 0;
+    let totalAssignmentsSynced = 0;
+    const syncedCourseNames = [];
+
+    for (const course of courses) {
+      const courseId = course.id;
+      const courseName = course.name || 'Unnamed Course';
+      const courseCode = course.course_code || `COURSE-${courseId}`;
+      const termName = course.term?.name || '';
+      const canvasCourseUrl = `${baseUrl}/courses/${courseId}`;
+
+      // Get all student enrollments for this course
+      let enrollments = [];
       try {
-        courseData = await canvasFetch(`/courses/${courseId}?include[]=total_students&include[]=term`);
+        enrollments = await canvasFetch(`/courses/${courseId}/enrollments?type[]=StudentEnrollment&per_page=100`);
       } catch (e) {
-        console.log(`Skipping course ${courseId}: ${e.message}`);
+        console.log(`Could not fetch enrollments for course ${courseId}: ${e.message}`);
         continue;
       }
 
-      // Determine enrollment status
-      let enrollmentStatus = 'enrolled';
-      if (enrollment.enrollment_state === 'completed' || enrollment.enrollment_state === 'concluded') {
-        enrollmentStatus = 'completed';
-      } else if (enrollment.enrollment_state === 'inactive' || enrollment.enrollment_state === 'deleted') {
-        enrollmentStatus = 'dropped';
-      }
-
-      // Get grade info
-      const currentGrade = enrollment.grades?.current_score || null;
-      const letterGrade = currentGrade != null ? calcLetterGrade(currentGrade) : null;
-
-      // Try to get instructor info
-      let instructorName = '';
-      let instructorEmail = '';
-      try {
-        const teachers = await canvasFetch(`/courses/${courseId}/users?enrollment_type[]=teacher&per_page=1`);
-        if (teachers.length > 0) {
-          instructorName = teachers[0].name || '';
-          instructorEmail = teachers[0].email || '';
-        }
-      } catch (e) {
-        console.log(`Could not fetch instructor for course ${courseId}`);
-      }
-
-      // Compute progress: completed_requirements / total_requirements if available
-      let progressPercentage = 0;
-      try {
-        const progress = await canvasFetch(`/courses/${courseId}/modules?per_page=100`);
-        if (progress.length > 0) {
-          const totalItems = progress.reduce((sum, m) => sum + (m.items_count || 0), 0);
-          const completedItems = progress.filter(m => m.state === 'completed').reduce((sum, m) => sum + (m.items_count || 0), 0);
-          progressPercentage = totalItems > 0 ? Math.round((completedItems / totalItems) * 100) : 0;
-        }
-      } catch (e) {
-        console.log(`Could not fetch modules for course ${courseId}`);
-      }
-
-      const courseCode = courseData.course_code || `COURSE-${courseId}`;
-      const courseName = courseData.name || 'Unnamed Course';
-      const termName = courseData.term?.name || '';
-      const canvasCourseUrl = `${CANVAS_API_URL}/courses/${courseId}`;
-
-      const coursePayload = {
-        student_email: student_email,
-        canvas_course_id: String(courseId),
-        course_name: courseName,
-        course_code: courseCode,
-        enrollment_status: enrollmentStatus,
-        current_grade: currentGrade,
-        letter_grade: letterGrade,
-        progress_percentage: progressPercentage,
-        credit_hours: 3,
-        instructor_name: instructorName,
-        instructor_email: instructorEmail,
-        term: termName,
-        last_activity_date: enrollment.last_activity_at || null,
-        canvas_course_url: canvasCourseUrl
-      };
-
-      // Upsert course
-      const existing = existingCourseMap[String(courseId)];
-      let courseRecordId;
-      if (existing) {
-        await base44.asServiceRole.entities.StudentCourse.update(existing.id, coursePayload);
-        courseRecordId = existing.id;
-      } else {
-        const created = await base44.asServiceRole.entities.StudentCourse.create(coursePayload);
-        courseRecordId = created.id;
-      }
-      syncedCourses.push({ courseId, courseName, courseRecordId });
-
-      // Step 4: Fetch assignments for this course
-      let courseAssignments;
+      // Get assignments for this course
+      let courseAssignments = [];
       try {
         courseAssignments = await canvasFetch(`/courses/${courseId}/assignments?per_page=100&order_by=due_at`);
       } catch (e) {
         console.log(`Could not fetch assignments for course ${courseId}: ${e.message}`);
-        continue;
       }
 
-      // Fetch submissions for the student to get grades
-      let submissions;
+      // Get progress (modules) for the course
+      let modules = [];
       try {
-        submissions = await canvasFetch(`/courses/${courseId}/students/submissions?student_ids[]=${canvasUserId}&per_page=100`);
+        modules = await canvasFetch(`/courses/${courseId}/modules?per_page=100`);
       } catch (e) {
-        console.log(`Could not fetch submissions for course ${courseId}: ${e.message}`);
-        submissions = [];
+        console.log(`Could not fetch modules for course ${courseId}`);
       }
 
-      const submissionMap = {};
-      submissions.forEach(s => { submissionMap[s.assignment_id] = s; });
+      let courseSyncedStudents = 0;
 
-      // Get existing assignments in our DB for this course+student
-      const existingAssignments = await base44.asServiceRole.entities.Assignment.filter({ student_email: student_email, course_id: courseRecordId });
-      const existingAssignmentMap = {};
-      existingAssignments.forEach(a => { existingAssignmentMap[a.canvas_assignment_id] = a; });
+      for (const enrollment of enrollments) {
+        // Try to match Canvas student to a local membership by email
+        const canvasUserId = enrollment.user_id;
+        let studentEmail = null;
 
-      for (const assignment of courseAssignments) {
-        const submission = submissionMap[assignment.id];
-        
-        let submissionStatus = 'not_submitted';
-        let grade = null;
+        // Canvas enrollment includes user object with login_id
+        if (enrollment.user?.login_id) {
+          studentEmail = enrollment.user.login_id.toLowerCase();
+        }
+        if (!studentEmail && enrollment.user?.email) {
+          studentEmail = enrollment.user.email.toLowerCase();
+        }
 
-        if (submission) {
-          if (submission.grade != null && submission.score != null) {
-            submissionStatus = 'graded';
-            grade = submission.score;
-          } else if (submission.workflow_state === 'submitted' || submission.submitted_at) {
-            submissionStatus = 'submitted';
+        // If we can't determine email, try fetching the user profile
+        if (!studentEmail) {
+          try {
+            const canvasUser = await canvasFetch(`/users/${canvasUserId}/profile`);
+            studentEmail = (canvasUser.primary_email || canvasUser.login_id || '').toLowerCase();
+          } catch (e) {
+            console.log(`Could not get profile for Canvas user ${canvasUserId}`);
+            continue;
           }
         }
 
-        const assignmentPayload = {
-          student_email: student_email,
-          course_id: courseRecordId,
+        if (!studentEmail) continue;
+
+        // Check if this student exists in our system
+        const membership = membershipByEmail[studentEmail];
+        if (!membership) {
+          console.log(`No local student found for email: ${studentEmail}`);
+          continue;
+        }
+
+        // Save canvas_user_id on membership if not set
+        if (!membership.canvas_user_id) {
+          await base44.asServiceRole.entities.Membership.update(membership.id, { canvas_user_id: String(canvasUserId) });
+        }
+
+        // Determine enrollment status
+        let enrollmentStatus = 'enrolled';
+        if (enrollment.enrollment_state === 'completed' || enrollment.enrollment_state === 'concluded') {
+          enrollmentStatus = 'completed';
+        } else if (enrollment.enrollment_state === 'inactive' || enrollment.enrollment_state === 'deleted') {
+          enrollmentStatus = 'dropped';
+        }
+
+        // Grade info
+        const currentGrade = enrollment.grades?.current_score || null;
+        const letterGrade = currentGrade != null ? calcLetterGrade(currentGrade) : null;
+
+        // Progress 
+        let progressPercentage = 0;
+        if (modules.length > 0) {
+          const totalItems = modules.reduce((sum, m) => sum + (m.items_count || 0), 0);
+          const completedItems = modules.filter(m => m.state === 'completed').reduce((sum, m) => sum + (m.items_count || 0), 0);
+          progressPercentage = totalItems > 0 ? Math.round((completedItems / totalItems) * 100) : 0;
+        }
+
+        const coursePayload = {
+          student_email: membership.user_email,
+          canvas_course_id: String(courseId),
           course_name: courseName,
           course_code: courseCode,
-          assignment_name: assignment.name,
-          due_date: assignment.due_at || null,
-          submission_status: submissionStatus,
-          grade: grade,
-          points_possible: assignment.points_possible || 0,
-          canvas_assignment_id: String(assignment.id),
-          canvas_assignment_url: assignment.html_url || `${CANVAS_API_URL}/courses/${courseId}/assignments/${assignment.id}`
+          enrollment_status: enrollmentStatus,
+          current_grade: currentGrade,
+          letter_grade: letterGrade,
+          progress_percentage: progressPercentage,
+          credit_hours: 3,
+          instructor_name: instructorName,
+          instructor_email: instructorEmail,
+          term: termName,
+          last_activity_date: enrollment.last_activity_at || null,
+          canvas_course_url: canvasCourseUrl
         };
 
-        const existingAssignment = existingAssignmentMap[String(assignment.id)];
-        if (existingAssignment) {
-          await base44.asServiceRole.entities.Assignment.update(existingAssignment.id, assignmentPayload);
+        // Upsert StudentCourse
+        const existingCourse = allStudentCourses.find(
+          c => c.student_email?.toLowerCase() === membership.user_email.toLowerCase() && c.canvas_course_id === String(courseId)
+        );
+        let courseRecordId;
+        if (existingCourse) {
+          await base44.asServiceRole.entities.StudentCourse.update(existingCourse.id, coursePayload);
+          courseRecordId = existingCourse.id;
         } else {
-          await base44.asServiceRole.entities.Assignment.create(assignmentPayload);
+          const created = await base44.asServiceRole.entities.StudentCourse.create(coursePayload);
+          courseRecordId = created.id;
+          allStudentCourses.push({ ...coursePayload, id: courseRecordId });
         }
-        syncedAssignments.push(assignment.name);
+
+        // Fetch submissions for this student
+        let submissions = [];
+        try {
+          submissions = await canvasFetch(`/courses/${courseId}/students/submissions?student_ids[]=${canvasUserId}&per_page=100`);
+        } catch (e) {
+          console.log(`Could not fetch submissions for user ${canvasUserId} in course ${courseId}`);
+        }
+        const submissionMap = {};
+        submissions.forEach(s => { submissionMap[s.assignment_id] = s; });
+
+        // Sync assignments
+        for (const assignment of courseAssignments) {
+          const submission = submissionMap[assignment.id];
+          let submissionStatus = 'not_submitted';
+          let grade = null;
+
+          if (submission) {
+            if (submission.grade != null && submission.score != null) {
+              submissionStatus = 'graded';
+              grade = submission.score;
+            } else if (submission.workflow_state === 'submitted' || submission.submitted_at) {
+              submissionStatus = 'submitted';
+            }
+          }
+
+          const assignmentPayload = {
+            student_email: membership.user_email,
+            course_id: courseRecordId,
+            course_name: courseName,
+            course_code: courseCode,
+            assignment_name: assignment.name,
+            due_date: assignment.due_at || null,
+            submission_status: submissionStatus,
+            grade: grade,
+            points_possible: assignment.points_possible || 0,
+            canvas_assignment_id: String(assignment.id),
+            canvas_assignment_url: assignment.html_url || `${baseUrl}/courses/${courseId}/assignments/${assignment.id}`
+          };
+
+          const existingAssignment = allAssignments.find(
+            a => a.student_email?.toLowerCase() === membership.user_email.toLowerCase() && a.canvas_assignment_id === String(assignment.id)
+          );
+          if (existingAssignment) {
+            await base44.asServiceRole.entities.Assignment.update(existingAssignment.id, assignmentPayload);
+          } else {
+            const created = await base44.asServiceRole.entities.Assignment.create(assignmentPayload);
+            allAssignments.push({ ...assignmentPayload, id: created.id });
+          }
+          totalAssignmentsSynced++;
+        }
+
+        courseSyncedStudents++;
+        totalStudentsSynced++;
       }
+
+      totalCoursesSynced++;
+      syncedCourseNames.push(`${courseName} (${courseSyncedStudents} students)`);
     }
 
     return Response.json({
       success: true,
-      student_email,
-      canvas_user_id: canvasUserId,
-      courses_synced: syncedCourses.length,
-      assignments_synced: syncedAssignments.length,
-      course_names: syncedCourses.map(c => c.courseName)
+      instructor: instructorName,
+      courses_synced: totalCoursesSynced,
+      students_synced: totalStudentsSynced,
+      assignments_synced: totalAssignmentsSynced,
+      course_details: syncedCourseNames
     });
 
   } catch (error) {
