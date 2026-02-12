@@ -35,11 +35,27 @@ export default function DashboardNav() {
     checkAuth();
   }, []);
 
+  const [pendingMessage, setPendingMessage] = useState('');
+
   const handleLogin = async (e) => {
     e.preventDefault();
     setSubmitting(true);
+    setPendingMessage('');
     try {
       await base44.auth.loginViaEmailPassword(email, password);
+      
+      // Check membership status before redirecting
+      const memberships = await base44.entities.Membership.filter({ user_email: email });
+      if (memberships.length > 0) {
+        const membership = memberships[0];
+        if (membership.status === 'pending' || membership.status === 'pending_verification') {
+          setPendingMessage('Your application is still pending. You will be emailed when it is approved.');
+          setSubmitting(false);
+          await base44.auth.logout();
+          return;
+        }
+      }
+      
       window.location.href = createPageUrl('AcolyteDashboard');
     } catch (error) {
       const msg = error?.response?.data?.message || error?.message || 'Invalid email or password';
