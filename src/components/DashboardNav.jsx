@@ -49,9 +49,9 @@ export default function DashboardNav() {
       if (memberships.length > 0) {
         const membership = memberships[0];
         if (membership.status === 'pending' || membership.status === 'pending_verification') {
+          await base44.auth.logout();
           setPendingMessage('Your application is still pending. You will be emailed when it is approved.');
           setSubmitting(false);
-          await base44.auth.logout();
           return;
         }
       }
