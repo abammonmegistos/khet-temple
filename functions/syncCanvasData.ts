@@ -1,6 +1,6 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.6';
 
-const CANVAS_API_URL = Deno.env.get("CANVAS_API_URL");
+const CANVAS_API_URL = Deno.env.get("CANVAS_API_URL"); 
 const CANVAS_API_TOKEN = Deno.env.get("CANVAS_API_TOKEN");
 
 async function canvasFetch(path) {
