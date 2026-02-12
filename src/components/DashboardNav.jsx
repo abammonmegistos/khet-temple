@@ -42,7 +42,8 @@ export default function DashboardNav() {
       await base44.auth.loginViaEmailPassword(email, password);
       window.location.href = createPageUrl('AcolyteDashboard');
     } catch (error) {
-      toast.error('Invalid email or password');
+      const msg = error?.response?.data?.message || error?.message || 'Invalid email or password';
+      toast.error(msg);
       setSubmitting(false);
     }
   };
