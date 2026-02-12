@@ -62,19 +62,9 @@ Deno.serve(async (req) => {
     }
 
     if (!canvasUserId) {
-      // Try to find user by email in Canvas
-      const canvasUsers = await canvasFetch(`/accounts/self/users?search_term=${encodeURIComponent(student_email)}`);
-      const match = canvasUsers.find(u => u.login_id?.toLowerCase() === student_email.toLowerCase() || u.email?.toLowerCase() === student_email.toLowerCase());
-      if (match) {
-        canvasUserId = String(match.id);
-        // Save canvas_user_id on membership
-        const memberships = await base44.asServiceRole.entities.Membership.filter({ user_email: student_email });
-        if (memberships[0]) {
-          await base44.asServiceRole.entities.Membership.update(memberships[0].id, { canvas_user_id: canvasUserId });
-        }
-      } else {
-        return Response.json({ error: 'Could not find student in Canvas LMS. Please set their Canvas User ID manually.', canvas_users_found: canvasUsers.length }, { status: 404 });
-      }
+      return Response.json({ 
+        error: 'No Canvas User ID found for this student. An admin must set it in Student Management > Details before syncing.' 
+      }, { status: 400 });
     }
 
     // Step 2: Fetch enrollments (courses) for the user
