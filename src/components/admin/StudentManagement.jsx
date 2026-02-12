@@ -16,7 +16,6 @@ import { toast } from 'sonner';
 export default function StudentManagement() {
   const [statusFilter, setStatusFilter] = useState('all');
   const [selectedStudent, setSelectedStudent] = useState(null);
-  const [syncingId, setSyncingId] = useState(null);
   const [canvasIdEdit, setCanvasIdEdit] = useState({});
   const queryClient = useQueryClient();
 
