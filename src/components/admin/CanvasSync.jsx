@@ -51,14 +51,21 @@ export default function CanvasSync({ user }) {
   const handleSync = async () => {
     setSyncing(true);
     setSyncResult(null);
-    const res = await base44.functions.invoke('syncCanvasData', {
-      canvas_api_token: canvasToken,
-      canvas_api_url: canvasUrl.replace(/\/+$/, '')
-    });
-    setSyncResult(res.data);
-    queryClient.invalidateQueries({ queryKey: ['synced-courses'] });
-    toast.success(`Synced ${res.data.courses_synced} courses from Canvas`);
-    setSyncing(false);
+    try {
+      const res = await base44.functions.invoke('syncCanvasData', {
+        canvas_api_token: canvasToken,
+        canvas_api_url: canvasUrl.replace(/\/+$/, '')
+      });
+      setSyncResult(res.data);
+      queryClient.invalidateQueries({ queryKey: ['synced-courses'] });
+      toast.success(`Synced ${res.data.courses_synced} courses from Canvas`);
+    } catch (err) {
+      const msg = err?.response?.data?.error || err.message || 'Sync failed';
+      setSyncResult({ error: msg });
+      toast.error(msg);
+    } finally {
+      setSyncing(false);
+    }
   };
 
   const publishMutation = useMutation({
