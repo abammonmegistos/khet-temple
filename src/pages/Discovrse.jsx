@@ -167,7 +167,7 @@ export default function Discovrse() {
               transition={{ delay: 0.2 }}
             >
               <Card className="h-full border-none shadow-lg hover:shadow-xl transition-all duration-300 group cursor-pointer"
-                onClick={() => window.open('https://open.spotify.com', '_blank')}
+                onClick={() => window.open('https://open.spotify.com/show/3ufEJvPwJ4vBF0UHiFjU10', '_blank')}
               >
                 <CardContent className="p-8 text-center">
                   <div className="w-16 h-16 bg-green-600 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
@@ -187,7 +187,7 @@ export default function Discovrse() {
               transition={{ delay: 0.3 }}
             >
               <Card className="h-full border-none shadow-lg hover:shadow-xl transition-all duration-300 group cursor-pointer"
-                onClick={() => window.open('https://www.instagram.com/@discovrse.occult', '_blank')}
+                onClick={() => window.open('https://www.instagram.com/discovrse.occult/', '_blank')}
               >
                 <CardContent className="p-8 text-center">
                   <div className="w-16 h-16 bg-gradient-to-br from-purple-600 to-pink-600 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">

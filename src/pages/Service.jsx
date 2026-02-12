@@ -50,39 +50,9 @@ export default function Service() {
     gathering: Users
   };
 
-  const resources = [
-    {
-      title: "Opening Ritual Script",
-      type: "PDF Document",
-      size: "245 KB",
-      icon: Scroll
-    },
-    {
-      title: "Invocation of the Elements",
-      type: "PDF Document",
-      size: "128 KB",
-      icon: Scroll
-    },
-    {
-      title: "Banishing Ritual Guide",
-      type: "PDF Document",
-      size: "312 KB",
-      icon: Scroll
-    },
-    {
-      title: "Meditation Techniques",
-      type: "PDF Document",
-      size: "189 KB",
-      icon: FileText
-    }
-  ];
+  const resources = [];
 
-  const newsletters = [
-    { title: "The Adept's Lamp - February 2026", date: "Feb 1, 2026" },
-    { title: "The Adept's Lamp - January 2026", date: "Jan 1, 2026" },
-    { title: "The Adept's Lamp - December 2025", date: "Dec 1, 2025" },
-    { title: "The Adept's Lamp - November 2025", date: "Nov 1, 2025" }
-  ];
+  const newsletters = [];
 
   return (
     <div className="min-h-screen bg-[#FAF8F5]">
@@ -125,7 +95,7 @@ export default function Service() {
                 className="bg-[#C9A227] hover:bg-[#B8922A] text-[#2D1B4E] font-semibold px-8 py-6 text-lg"
               >
                 <Video className="mr-2 w-5 h-5" />
-                Next Service: Sunday 11 AM
+                Next Service: Sunday 12:30 PM PST
               </Button>
               <Button 
                 asChild
@@ -166,7 +136,7 @@ export default function Service() {
                   </div>
                   <div className="flex items-center gap-3 text-white/80">
                     <Clock className="w-5 h-5 text-[#C9A227]" />
-                    <span>11:00 AM EST / 4:00 PM GMT</span>
+                    <span>12:30 PM PST</span>
                   </div>
                 </div>
                 <Button className="w-full bg-[#C9A227] hover:bg-[#B8922A] text-[#2D1B4E]">
@@ -188,28 +158,28 @@ export default function Service() {
                       <p className="font-medium text-[#2D1B4E]">Weekly Mass</p>
                       <p className="text-sm text-[#4A4A4A]">Every Sunday</p>
                     </div>
-                    <span className="text-[#C9A227]">11:00 AM</span>
+                    <span className="text-[#C9A227]">12:30 PM</span>
                   </div>
                   <div className="flex items-center justify-between p-3 bg-[#FAF8F5] rounded-lg">
                     <div>
                       <p className="font-medium text-[#2D1B4E]">Full Moon Ritual</p>
-                      <p className="text-sm text-[#4A4A4A]">Monthly</p>
+                      <p className="text-sm text-[#4A4A4A]">Monthly (First Nocturnal Lunar Hour PST)</p>
                     </div>
-                    <span className="text-[#C9A227]">8:00 PM</span>
+                    <span className="text-[#C9A227]">Monthly</span>
                   </div>
                   <div className="flex items-center justify-between p-3 bg-[#FAF8F5] rounded-lg">
                     <div>
-                      <p className="font-medium text-[#2D1B4E]">New Moon Working</p>
-                      <p className="text-sm text-[#4A4A4A]">Monthly</p>
-                    </div>
-                    <span className="text-[#C9A227]">9:00 PM</span>
-                  </div>
-                  <div className="flex items-center justify-between p-3 bg-[#FAF8F5] rounded-lg">
-                    <div>
-                      <p className="font-medium text-[#2D1B4E]">Sabbat Celebrations</p>
+                      <p className="font-medium text-[#2D1B4E]">Pagan Holidays</p>
                       <p className="text-sm text-[#4A4A4A]">8 times yearly</p>
                     </div>
                     <span className="text-[#C9A227]">Varies</span>
+                  </div>
+                  <div className="flex items-center justify-between p-3 bg-[#FAF8F5] rounded-lg">
+                    <div>
+                      <p className="font-medium text-[#2D1B4E]">Initiation Cycles</p>
+                      <p className="text-sm text-[#4A4A4A]">Annually (Starts Every Spring Equinox)</p>
+                    </div>
+                    <span className="text-[#C9A227]">Annually</span>
                   </div>
                 </div>
               </CardContent>
@@ -289,62 +259,18 @@ export default function Service() {
             </TabsContent>
 
             <TabsContent value="rituals">
-              <div className="grid md:grid-cols-2 gap-6">
-                {resources.map((resource, index) => (
-                  <motion.div
-                    key={resource.title}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.1 }}
-                  >
-                    <Card className="border-none shadow-md hover:shadow-lg transition-shadow group cursor-pointer">
-                      <CardContent className="p-6">
-                        <div className="flex items-center gap-4">
-                          <div className="w-12 h-12 bg-[#1E3A5F] rounded-xl flex items-center justify-center group-hover:bg-[#2D1B4E] transition-colors">
-                            <resource.icon className="w-6 h-6 text-[#C9A227]" />
-                          </div>
-                          <div className="flex-1">
-                            <h3 className="font-medium text-[#2D1B4E] group-hover:text-[#C9A227] transition-colors">
-                              {resource.title}
-                            </h3>
-                            <p className="text-sm text-[#4A4A4A]">{resource.type} • {resource.size}</p>
-                          </div>
-                          <Download className="w-5 h-5 text-[#4A4A4A] group-hover:text-[#C9A227] transition-colors" />
-                        </div>
-                      </CardContent>
-                    </Card>
-                  </motion.div>
-                ))}
+              <div className="text-center py-12">
+                <Scroll className="w-16 h-16 text-gray-300 mx-auto mb-4" />
+                <p className="text-[#4A4A4A]">No published rituals available yet</p>
+                <p className="text-sm text-[#4A4A4A]/60 mt-2">Check back soon for new ritual publications</p>
               </div>
             </TabsContent>
 
             <TabsContent value="newsletters">
-              <div className="grid md:grid-cols-2 gap-6">
-                {newsletters.map((newsletter, index) => (
-                  <motion.div
-                    key={newsletter.title}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.1 }}
-                  >
-                    <Card className="border-none shadow-md hover:shadow-lg transition-shadow group cursor-pointer">
-                      <CardContent className="p-6">
-                        <div className="flex items-center gap-4">
-                          <div className="w-12 h-12 bg-[#C9A227]/10 rounded-xl flex items-center justify-center">
-                            <Mail className="w-6 h-6 text-[#C9A227]" />
-                          </div>
-                          <div className="flex-1">
-                            <h3 className="font-medium text-[#2D1B4E] group-hover:text-[#C9A227] transition-colors">
-                              {newsletter.title}
-                            </h3>
-                            <p className="text-sm text-[#4A4A4A]">{newsletter.date}</p>
-                          </div>
-                          <ChevronRight className="w-5 h-5 text-[#4A4A4A] group-hover:text-[#C9A227] transition-colors" />
-                        </div>
-                      </CardContent>
-                    </Card>
-                  </motion.div>
-                ))}
+              <div className="text-center py-12">
+                <Mail className="w-16 h-16 text-gray-300 mx-auto mb-4" />
+                <p className="text-[#4A4A4A]">No newsletters available yet</p>
+                <p className="text-sm text-[#4A4A4A]/60 mt-2">Newsletters are published every New Moon</p>
               </div>
             </TabsContent>
           </Tabs>
@@ -404,11 +330,12 @@ export default function Service() {
                     </Button>
                   </div>
                   <div className="mt-8 pt-8 border-t">
-                    <Button asChild className="w-full bg-[#2D1B4E] hover:bg-[#1E3A5F] text-white">
-                      <Link to={createPageUrl('AcolyteApplication')}>
-                        Apply for Membership
-                        <ChevronRight className="ml-2 w-4 h-4" />
-                      </Link>
+                    <Button 
+                      className="w-full bg-[#2D1B4E] hover:bg-[#1E3A5F] text-white"
+                      onClick={() => base44.auth.redirectToLogin(createPageUrl('AcolyteApplication'))}
+                    >
+                      Apply for Membership
+                      <ChevronRight className="ml-2 w-4 h-4" />
                     </Button>
                   </div>
                 </div>

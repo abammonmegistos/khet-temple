@@ -266,16 +266,7 @@ export default function Clergy() {
                 ))}
               </div>
 
-              <Button 
-                asChild
-                size="lg"
-                className="bg-[#f59e0b] hover:bg-[#f59e0b]/90 text-white font-semibold"
-              >
-                <Link to={createPageUrl('Contact')}>
-                  Apply for Licensing
-                  <ChevronRight className="ml-2 w-5 h-5" />
-                </Link>
-              </Button>
+              <p className="text-lg font-serif text-[#f59e0b] italic">Coming Soon...</p>
             </div>
 
             <Card className="bg-gradient-to-br from-[#183ad6] to-[#36348E] border-none">

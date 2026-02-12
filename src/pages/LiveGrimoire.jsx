@@ -143,14 +143,7 @@ export default function LiveGrimoire() {
                   <BookOpen className="mr-2 w-5 h-5" />
                   Start Your Grimoire
                 </Button>
-                <Button
-                    size="lg"
-                    variant="outline" className="bg-slate-950 text-white px-8 py-6 text-lg font-medium rounded-md inline-flex items-center justify-center gap-2 whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border shadow-sm h-10 border-white/30 hover:bg-white/10 hover:text-white">
 
-
-                  <Play className="mr-2 w-5 h-5" />
-                  Watch Demo
-                </Button>
               </div>
               </div>
             </motion.div>
@@ -162,13 +155,35 @@ export default function LiveGrimoire() {
               className="relative hidden md:block">
 
               <div className="relative">
-                {/* LiveGrimoire Screenshot */}
+                {/* Mock App Interface */}
                 <div className="bg-white rounded-2xl shadow-2xl p-4 transform rotate-3 hover:rotate-0 transition-transform duration-500">
-                  <img 
-                    src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6982a7e7e105946213d1eef2/2f11c9093_livegrimoire_one.png"
-                    alt="LiveGrimoire Electional Chart Interface"
-                    className="w-full h-auto rounded-lg"
-                  />
+                  <div className="aspect-[4/3] bg-gradient-to-br from-[#FAF8F5] to-white rounded-lg overflow-hidden">
+                    <div className="p-6">
+                      <div className="flex items-center gap-3 mb-6">
+                        <div className="w-10 h-10 bg-[#2D1B4E] rounded-lg flex items-center justify-center">
+                          <BookOpen className="w-5 h-5 text-[#C9A227]" />
+                        </div>
+                        <div>
+                          <p className="font-serif text-[#2D1B4E]">My Grimoire</p>
+                          <p className="text-xs text-[#4A4A4A]">12 entries</p>
+                        </div>
+                      </div>
+                      <div className="space-y-3">
+                        <div className="bg-white p-3 rounded-lg shadow-sm border border-[#C9A227]/20">
+                          <p className="text-sm font-medium text-[#2D1B4E]">Full Moon Ritual</p>
+                          <p className="text-xs text-[#4A4A4A]">Feb 12, 2026 • Protection</p>
+                        </div>
+                        <div className="bg-white p-3 rounded-lg shadow-sm border border-[#2D1B4E]/10">
+                          <p className="text-sm font-medium text-[#2D1B4E]">Prosperity Spell</p>
+                          <p className="text-xs text-[#4A4A4A]">Feb 8, 2026 • Abundance</p>
+                        </div>
+                        <div className="bg-white p-3 rounded-lg shadow-sm border border-[#2D1B4E]/10">
+                          <p className="text-sm font-medium text-[#2D1B4E]">Meditation Notes</p>
+                          <p className="text-xs text-[#4A4A4A]">Feb 5, 2026 • Practice</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
                 
                 {/* Floating Elements */}
@@ -248,60 +263,7 @@ export default function LiveGrimoire() {
         </div>
       </section>
 
-      {/* Tutorials */}
-      <section className="py-20 px-6 bg-white">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-serif text-[#2D1B4E] mb-4">
-              Learn How to Use LiveGrimoire
-            </h2>
-            <p className="text-[#4A4A4A]">
-              Video tutorials to help you get the most out of your digital grimoire
-            </p>
-          </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            {tutorials.map((tutorial, index) =>
-            <motion.div
-              key={tutorial.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.1 }}
-              className="group cursor-pointer">
-
-                <div className="relative aspect-video rounded-xl overflow-hidden mb-4 shadow-lg">
-                  <img
-                  src={tutorial.thumbnail}
-                  alt={tutorial.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-
-                  <div className="absolute inset-0 bg-[#2D1B4E]/40 group-hover:bg-[#2D1B4E]/50 transition-colors flex items-center justify-center">
-                    <div className="w-14 h-14 bg-[#C9A227] rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
-                      <Play className="w-6 h-6 text-white ml-1" fill="white" />
-                    </div>
-                  </div>
-                  <div className="absolute bottom-3 right-3 bg-black/70 text-white text-sm px-2 py-1 rounded">
-                    {tutorial.duration}
-                  </div>
-                </div>
-                <h3 className="font-medium text-[#2D1B4E] group-hover:text-[#C9A227] transition-colors">
-                  {tutorial.title}
-                </h3>
-              </motion.div>
-            )}
-          </div>
-
-          <div className="text-center mt-10">
-            <Button
-              variant="outline"
-              className="border-[#2D1B4E] text-[#2D1B4E] hover:bg-[#2D1B4E] hover:text-white">
-
-              View All Tutorials
-              <ExternalLink className="ml-2 w-4 h-4" />
-            </Button>
-          </div>
-        </div>
-      </section>
 
       {/* FAQ */}
       <section className="py-20 px-6 bg-[#FAF8F5]">
