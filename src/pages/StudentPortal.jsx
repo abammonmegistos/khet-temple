@@ -108,7 +108,7 @@ export default function StudentPortal() {
     );
   }
 
-  const isLoading = coursesLoading || assignmentsLoading;
+  const isLoading = enrollmentsLoading || assignmentsLoading;
 
   return (
     <div className="min-h-screen bg-[#FAF8F5]">
