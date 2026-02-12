@@ -132,6 +132,11 @@ export default function DashboardNav() {
             </div>
           ) : (
             <form onSubmit={handleLogin} className="space-y-4 mt-4">
+              {pendingMessage && (
+                <div className="bg-yellow-50 border border-yellow-200 text-yellow-800 rounded-lg p-4 text-sm">
+                  {pendingMessage}
+                </div>
+              )}
               <div className="space-y-2">
                 <Label htmlFor="email">Email</Label>
                 <Input
