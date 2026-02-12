@@ -25,7 +25,7 @@ import {
   Moon,
   Sun,
   BookOpen,
-  Church,
+  Landmark,
   Sparkles
 } from 'lucide-react';
 import { format, isFuture } from 'date-fns';
@@ -45,8 +45,8 @@ export default function Service() {
   const eventTypeIcons = {
     workshop: BookOpen,
     lecture: Sparkles,
-    ritual: Church,
-    ceremony: Church,
+    ritual: Landmark,
+    ceremony: Landmark,
     gathering: Users
   };
 
