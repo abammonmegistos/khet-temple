@@ -45,14 +45,12 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Canvas User ID not set. Please enter your Canvas User ID in your profile.' }, { status: 400 });
     }
 
-    // We need an instructor's API key to query Canvas.
-    // Find the instructor for each course and use their credentials.
-    // Get all admin users who have canvas credentials
-    const allUsers = await base44.asServiceRole.entities.User.list();
-    const instructors = allUsers.filter(u => u.canvas_api_token && u.canvas_api_url);
+    // Use app-level Canvas API secrets
+    const canvasToken = Deno.env.get("CANVAS_API_TOKEN");
+    const canvasBaseUrl = (Deno.env.get("CANVAS_API_URL") || "https://canvas.instructure.com").replace(/\/+$/, '');
 
-    if (instructors.length === 0) {
-      return Response.json({ error: 'No instructor Canvas credentials found. Please contact your administrator.' }, { status: 400 });
+    if (!canvasToken) {
+      return Response.json({ error: 'Canvas API token not configured. Please contact your administrator.' }, { status: 400 });
     }
 
     // Get portal courses for enrollment matching
@@ -72,18 +70,10 @@ Deno.serve(async (req) => {
       const portalCourse = portalCourseMap[enrollment.portal_course_code];
       if (!portalCourse) continue;
 
-      // Find instructor with canvas credentials matching this course
-      const instructor = instructors.find(i => {
-        return i.email?.toLowerCase() === portalCourse.instructor_email?.toLowerCase();
-      }) || instructors[0]; // fallback to first available instructor
-
-      const baseUrl = instructor.canvas_api_url.replace(/\/+$/, '');
-      const token = instructor.canvas_api_token;
-
       async function canvasFetch(path) {
-        const url = `${baseUrl}/api/v1${path}`;
+        const url = `${canvasBaseUrl}/api/v1${path}`;
         const res = await fetch(url, {
-          headers: { 'Authorization': `Bearer ${token}` }
+          headers: { 'Authorization': `Bearer ${canvasToken}` }
         });
         if (!res.ok) throw new Error(`Canvas API error ${res.status}`);
         return res.json();
@@ -163,7 +153,7 @@ Deno.serve(async (req) => {
                 grade: grade,
                 points_possible: assignment.points_possible || 0,
                 canvas_assignment_id: String(assignment.id),
-                canvas_assignment_url: assignment.html_url || `${baseUrl}/courses/${canvasCourseId}/assignments/${assignment.id}`
+                canvas_assignment_url: assignment.html_url || `${canvasBaseUrl}/courses/${canvasCourseId}/assignments/${assignment.id}`
               };
 
               const existingAssignment = existingAssignments.find(
