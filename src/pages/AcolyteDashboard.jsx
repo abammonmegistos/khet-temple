@@ -26,13 +26,14 @@ export default function AcolyteDashboard() {
     fetchUser();
   }, []);
 
-  const { data: membership } = useQuery({
+  const { data: membership, isLoading: membershipLoading } = useQuery({
     queryKey: ['membership', user?.email],
     queryFn: async () => {
-      const memberships = await base44.entities.Membership.filter({ 
-        user_email: user.email
-      });
-      return memberships[0] || null;
+      const allMemberships = await base44.entities.Membership.list();
+      const match = allMemberships.find(
+        m => m.user_email?.toLowerCase() === user.email.toLowerCase()
+      );
+      return match || null;
     },
     enabled: !!user,
   });
