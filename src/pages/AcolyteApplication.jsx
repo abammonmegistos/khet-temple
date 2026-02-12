@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
-import { CheckCircle, Sparkles } from 'lucide-react';
+import { Clock, Sparkles } from 'lucide-react';
 import { toast } from 'sonner';
 
 export default function AcolyteApplication() {
@@ -63,22 +63,18 @@ export default function AcolyteApplication() {
         membership_id: membershipId
       });
 
-      // Create acolyte membership
+      // Create acolyte membership as pending (requires admin approval)
       const discountCode = 'WASPSH144';
       await base44.entities.Membership.create({
         user_email: user.email,
         tier: 'acolyte',
-        status: 'active',
+        status: 'pending',
         start_date: new Date().toISOString().split('T')[0],
         discount_code: discountCode
       });
 
       setSubmitted(true);
-      toast.success('Application submitted successfully!');
-      
-      setTimeout(() => {
-        window.location.href = '/AcolyteDashboard';
-      }, 2000);
+      toast.success('Application submitted! Awaiting approval.');
     } catch (error) {
       toast.error('Failed to submit application');
       setLoading(false);
@@ -98,11 +94,18 @@ export default function AcolyteApplication() {
       <div className="min-h-screen bg-[#FAF8F5] flex items-center justify-center px-6">
         <Card className="max-w-md">
           <CardContent className="p-8 text-center">
-            <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-4" />
-            <h2 className="text-2xl font-serif text-[#2D1B4E] mb-2">Welcome, Acolyte!</h2>
-            <p className="text-[#4A4A4A]">
-              Your application has been approved. Redirecting to your dashboard...
+            <Clock className="w-16 h-16 text-[#C9A227] mx-auto mb-4" />
+            <h2 className="text-2xl font-serif text-[#2D1B4E] mb-2">Application Submitted!</h2>
+            <p className="text-[#4A4A4A] mb-4">
+              Your application is now pending review. You will receive access once an administrator approves your membership.
             </p>
+            <Button 
+              asChild
+              variant="outline"
+              className="border-[#2D1B4E] text-[#2D1B4E]"
+            >
+              <a href={createPageUrl('Home')}>Return Home</a>
+            </Button>
           </CardContent>
         </Card>
       </div>

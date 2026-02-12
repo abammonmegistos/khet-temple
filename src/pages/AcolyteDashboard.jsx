@@ -69,10 +69,48 @@ export default function AcolyteDashboard() {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  if (!user || !membership) {
+  if (!user) {
     return (
       <div className="min-h-screen bg-[#FAF8F5] flex items-center justify-center">
         <Sparkles className="w-12 h-12 text-[#C9A227] animate-pulse" />
+      </div>
+    );
+  }
+
+  if (!membership) {
+    return (
+      <div className="min-h-screen bg-[#FAF8F5] flex items-center justify-center px-6">
+        <Card className="max-w-md">
+          <CardContent className="p-8 text-center">
+            <Sparkles className="w-12 h-12 text-[#C9A227] mx-auto mb-4" />
+            <h2 className="text-2xl font-serif text-[#2D1B4E] mb-2">No Membership Found</h2>
+            <p className="text-[#4A4A4A] mb-6">You don't have an active membership yet.</p>
+            <Button asChild className="bg-[#2D1B4E] hover:bg-[#1E3A5F] text-white">
+              <Link to={createPageUrl('AcolyteApplication')}>Apply for Membership</Link>
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
+  if (membership.status === 'pending') {
+    return (
+      <div className="min-h-screen bg-[#FAF8F5] flex items-center justify-center px-6">
+        <Card className="max-w-md">
+          <CardContent className="p-8 text-center">
+            <div className="w-16 h-16 bg-[#C9A227]/10 rounded-full flex items-center justify-center mx-auto mb-4">
+              <Sparkles className="w-8 h-8 text-[#C9A227]" />
+            </div>
+            <h2 className="text-2xl font-serif text-[#2D1B4E] mb-2">Application Pending</h2>
+            <p className="text-[#4A4A4A] mb-6">
+              Your membership application is currently under review. You'll gain full access once an administrator approves it.
+            </p>
+            <Button asChild variant="outline" className="border-[#2D1B4E] text-[#2D1B4E]">
+              <Link to={createPageUrl('Home')}>Return Home</Link>
+            </Button>
+          </CardContent>
+        </Card>
       </div>
     );
   }
