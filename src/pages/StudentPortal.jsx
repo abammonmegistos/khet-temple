@@ -9,7 +9,7 @@ import { Link } from 'react-router-dom';
 import { createPageUrl } from '../utils';
 import { 
   GraduationCap, BookOpen, ClipboardList, TrendingUp, 
-  Users, ArrowLeft, LogOut, RefreshCw
+  Users, ArrowLeft, LogOut, RefreshCw, Library
 } from 'lucide-react';
 import StudentPortalHome from '../components/student/StudentPortalHome';
 import CourseCatalog from '../components/student/CourseCatalog';
