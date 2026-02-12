@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { base44 } from '@/api/base44Client';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -60,9 +60,25 @@ export default function StudentPortal() {
     enabled: !!user && !!membership?.is_student,
   });
 
-  const handleRefresh = () => {
-    refetchEnrollments();
-    refetchAssignments();
+  const queryClient = useQueryClient();
+  const [refreshing, setRefreshing] = useState(false);
+
+  const handleRefresh = async () => {
+    setRefreshing(true);
+    try {
+      await base44.functions.invoke('syncStudentProgress', {});
+      queryClient.invalidateQueries({ queryKey: ['my-enrollments'] });
+      queryClient.invalidateQueries({ queryKey: ['student-assignments'] });
+      queryClient.invalidateQueries({ queryKey: ['my-class-assignments'] });
+      queryClient.invalidateQueries({ queryKey: ['portal-courses'] });
+      queryClient.invalidateQueries({ queryKey: ['student-membership'] });
+      await refetchEnrollments();
+      await refetchAssignments();
+    } catch (err) {
+      console.log('Refresh error:', err);
+    } finally {
+      setRefreshing(false);
+    }
   };
 
   if (!user || membershipLoading) {
@@ -137,9 +153,10 @@ export default function StudentPortal() {
                 size="sm" 
                 className="text-white hover:bg-white/10"
                 onClick={handleRefresh}
+                disabled={refreshing}
               >
-                <RefreshCw className="w-4 h-4 mr-1" />
-                Refresh
+                <RefreshCw className={`w-4 h-4 mr-1 ${refreshing ? 'animate-spin' : ''}`} />
+                {refreshing ? 'Syncing...' : 'Refresh'}
               </Button>
               <Button
                 onClick={() => base44.auth.logout()}
