@@ -43,7 +43,7 @@ export default function AcolyteContent({ user, membership }) {
 
   return (
     <div>
-      {/* Student Portal / Seminary Application */}
+      {/* Seminary / Student Portal — HIDDEN UNTIL LAUNCH
       {membership.is_student && membership.student_status === 'active' && (
         <div className="mb-6">
           <Card className="bg-gradient-to-r from-[#1a3f8f] to-[#2D1B4E] text-white">
@@ -109,6 +109,7 @@ export default function AcolyteContent({ user, membership }) {
           </Card>
         </div>
       )}
+      END HIDDEN UNTIL LAUNCH */}
 
       {/* Info Cards */}
       <div className="grid md:grid-cols-3 gap-6 mb-8">
