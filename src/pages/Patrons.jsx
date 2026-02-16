@@ -75,8 +75,8 @@ export default function Patrons() {
 
   const patronTiers = [
     {
-      name: "Neophyte",
-      tier: "neophyte",
+      name: "Initiate",
+      tier: "initiate",
       priceId: "price_1SxL2gAPg4rWQXKATbywkv86",
       amount: 10,
       benefits: [
@@ -89,10 +89,10 @@ export default function Patrons() {
     {
       name: "Adeptus",
       tier: "adeptus",
-      priceId: "price_adeptus_placeholder",
+      priceId: "price_1SxL4sAPg4rWQXKAaQhspRZp",
       amount: 25,
       benefits: [
-        "All Neophyte benefits",
+        "All Initiate benefits",
         "Early access to new content",
         "15% Bazaar discount",
         "Exclusive Q&A sessions"
@@ -102,15 +102,14 @@ export default function Patrons() {
     {
       name: "Magus",
       tier: "magus",
-      priceId: "price_magus_placeholder",
+      priceId: "price_1SxL7sAPg4rWQXKADGZxB2QK",
       amount: 50,
       benefits: [
         "All Adeptus benefits",
         "Monthly ritual participation",
         "20% Bazaar discount",
         "Direct clergy consultation"
-      ],
-      comingSoon: true
+      ]
     }
   ];
 
