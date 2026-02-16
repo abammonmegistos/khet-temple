@@ -1,9 +1,7 @@
 import React from 'react';
-import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Calendar, Clock, Sparkles, BookOpen, Landmark, Users } from 'lucide-react';
 import { format, isFuture } from 'date-fns';
-import { motion } from 'framer-motion';
 
 const eventTypeIcons = {
   workshop: BookOpen,
@@ -19,57 +17,43 @@ export default function NewsletterEvents({ events = [] }) {
     .slice(0, 6);
 
   return (
-    <motion.section 
-      initial={{ opacity: 0, y: 20 }} 
-      animate={{ opacity: 1, y: 0 }} 
-      transition={{ delay: 0.2 }}
-      className="py-10 px-6 bg-[#2697ff]/5"
-    >
-      <div className="max-w-3xl mx-auto">
-        <div className="text-center mb-8">
-          <p className="text-[#2697ff] tk-subheading text-sm tracking-widest mb-1">UPCOMING</p>
-          <h2 className="text-3xl text-[#2697ff] tk-heading">Events & Gatherings</h2>
-          <div className="h-1 w-16 mx-auto tk-accent-gradient rounded-full mt-3" />
-        </div>
-
-        {upcoming.length === 0 ? (
-          <p className="text-center text-gray-500 tk-body py-8">No upcoming events at this time.</p>
-        ) : (
-          <div className="grid sm:grid-cols-2 gap-4">
-            {upcoming.map((event, i) => {
-              const Icon = eventTypeIcons[event.event_type] || Sparkles;
-              return (
-                <Card key={event.id} className="border-none shadow-md hover:shadow-lg hover:-translate-y-1 transition-all">
-                  <CardContent className="p-5">
-                    {event.image_url && (
-                      <img src={event.image_url} alt="" className="w-full h-32 object-cover rounded-lg mb-3" />
-                    )}
-                    <div className="flex items-start gap-3">
-                      <div className="w-10 h-10 bg-[#2697ff] rounded-lg flex items-center justify-center flex-shrink-0">
-                        <Icon className="w-5 h-5 text-[#fffd7e]" />
-                      </div>
-                      <div>
-                        <Badge className="bg-[#fffd7e]/20 text-[#2697ff] text-xs mb-1">{event.event_type}</Badge>
-                        <h3 className="text-lg text-[#2697ff] tk-heading">{event.title}</h3>
-                        <div className="flex flex-wrap items-center gap-3 text-gray-500 text-sm mt-1">
-                          <span className="flex items-center gap-1">
-                            <Calendar className="w-3.5 h-3.5" />
-                            {format(new Date(event.event_date), 'MMM d, yyyy')}
-                          </span>
-                          <span className="flex items-center gap-1">
-                            <Clock className="w-3.5 h-3.5" />
-                            {format(new Date(event.event_date), 'h:mm a')}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              );
-            })}
-          </div>
-        )}
+    <div>
+      <div className="mb-6">
+        <p className="text-[#2697ff] tk-subheading text-xs tracking-widest mb-1 uppercase">Upcoming</p>
+        <h2 className="text-2xl text-[#1a1a1a] tk-heading">Events & Gatherings</h2>
+        <div className="h-1 w-12 tk-accent-gradient rounded-full mt-2" />
       </div>
-    </motion.section>
+
+      {upcoming.length === 0 ? (
+        <p className="text-[#6b6b6b] tk-body py-4">No upcoming events at this time.</p>
+      ) : (
+        <div className="space-y-3">
+          {upcoming.map((event) => {
+            const Icon = eventTypeIcons[event.event_type] || Sparkles;
+            return (
+              <div key={event.id} className="flex items-start gap-3 p-3 bg-[#2697ff]/8 rounded-lg border border-[#2697ff]/15">
+                <div className="w-9 h-9 bg-[#2697ff] rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <Icon className="w-4 h-4 text-[#fffd7e]" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <Badge className="bg-[#fffd7e]/20 text-[#2697ff] text-[10px] mb-1 border-[#fffd7e]/30">{event.event_type}</Badge>
+                  <h3 className="text-sm text-[#1a1a1a] tk-heading leading-tight">{event.title}</h3>
+                  <div className="flex flex-wrap items-center gap-2 text-[#6b6b6b] text-xs mt-1">
+                    <span className="flex items-center gap-1">
+                      <Calendar className="w-3 h-3" />
+                      {format(new Date(event.event_date), 'MMM d, yyyy')}
+                    </span>
+                    <span className="flex items-center gap-1">
+                      <Clock className="w-3 h-3" />
+                      {format(new Date(event.event_date), 'h:mm a')}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </div>
   );
 }

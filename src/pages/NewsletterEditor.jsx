@@ -74,19 +74,19 @@ export default function NewsletterEditor() {
 
   if (!user || (user && user.role !== 'admin')) {
     return (
-      <div className="min-h-screen flex items-center justify-center tk-page">
-        <p className="text-gray-500 tk-body">Admin access required.</p>
+      <div className="min-h-screen flex items-center justify-center tk-page bg-[#f1eee7]">
+        <p className="text-[#3a3a3a] tk-body">Admin access required.</p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-white tk-page">
+    <div className="min-h-screen bg-[#f1eee7] tk-page">
       {/* Toolbar */}
-      <div className="sticky top-0 z-50 bg-white border-b shadow-sm tk-no-print">
-        <div className="max-w-4xl mx-auto px-4 py-3 flex flex-wrap items-center gap-3">
+      <div className="sticky top-0 z-50 bg-[#f1eee7] border-b border-[#d4cfc5] shadow-sm tk-no-print">
+        <div className="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center gap-3">
           <Select value={selectedId} onValueChange={handleSelectNewsletter}>
-            <SelectTrigger className="w-56">
+            <SelectTrigger className="w-56 bg-[#f1eee7] border-[#d4cfc5]">
               <SelectValue placeholder="Select newsletter..." />
             </SelectTrigger>
             <SelectContent>
@@ -158,13 +158,25 @@ export default function NewsletterEditor() {
         </div>
       </div>
 
-      {/* Newsletter Content */}
+      {/* Newsletter Header Banner */}
       <NewsletterHeader data={formData} onChange={setFormData} editing={editing} />
-      <NewsletterReflection data={formData} onChange={setFormData} editing={editing} />
-      <NewsletterEvents events={events} />
-      <NewsletterAnnouncements data={formData} onChange={setFormData} editing={editing} />
-      <NewsletterHighlights data={formData} onChange={setFormData} editing={editing} />
-      <NewsletterCalendar data={formData} onChange={setFormData} editing={editing} />
+
+      {/* Two-Column Body */}
+      <div className="max-w-5xl mx-auto px-4 py-10">
+        <div className="grid md:grid-cols-2 gap-8">
+          {/* Left Column: Reflection + Announcements */}
+          <div className="space-y-8">
+            <NewsletterReflection data={formData} onChange={setFormData} editing={editing} />
+            <NewsletterAnnouncements data={formData} onChange={setFormData} editing={editing} />
+          </div>
+          {/* Right Column: Events + Calendar + Highlights */}
+          <div className="space-y-8">
+            <NewsletterEvents events={events} />
+            <NewsletterCalendar data={formData} onChange={setFormData} editing={editing} />
+            <NewsletterHighlights data={formData} onChange={setFormData} editing={editing} />
+          </div>
+        </div>
+      </div>
 
       {/* Footer */}
       <div className="py-8 px-6 tk-gradient text-center">
