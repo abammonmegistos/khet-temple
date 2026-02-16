@@ -23,6 +23,8 @@ import {
   Users
 } from 'lucide-react';
 import { toast } from 'sonner';
+import { Link } from 'react-router-dom';
+import { createPageUrl } from '../utils';
 import ApplicationReview from '../components/admin/ApplicationReview';
 
 export default function MagusDashboard() {
@@ -150,6 +152,10 @@ export default function MagusDashboard() {
               <Users className="w-4 h-4 mr-2" />
               Applications
             </TabsTrigger>
+            <TabsTrigger value="newsletters">
+              <Mail className="w-4 h-4 mr-2" />
+              Newsletters
+            </TabsTrigger>
             <TabsTrigger value="documents">
               <BookOpen className="w-4 h-4 mr-2" />
               Documents
@@ -166,6 +172,22 @@ export default function MagusDashboard() {
               <p className="text-[#4A4A4A] text-sm mt-1">Review and approve or deny pending membership applications</p>
             </div>
             <ApplicationReview />
+          </TabsContent>
+
+          <TabsContent value="newsletters">
+            <div className="mb-6 flex justify-between items-center">
+              <div>
+                <h2 className="text-2xl font-serif text-[#2D1B4E]">Monthly Newsletters</h2>
+                <p className="text-[#4A4A4A] text-sm mt-1">Create and publish monthly newsletters for members</p>
+              </div>
+              <Button className="bg-[#C9A227] hover:bg-[#B8922A] text-white" asChild>
+                <Link to={createPageUrl('NewsletterEditor')}>
+                  <Plus className="w-4 h-4 mr-2" />
+                  Create Newsletter
+                </Link>
+              </Button>
+            </div>
+            <NewsletterAdminList />
           </TabsContent>
 
           <TabsContent value="documents">
