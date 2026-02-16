@@ -41,8 +41,8 @@ export default function Service() {
       <section className="relative py-24 md:py-32 px-6 overflow-hidden tk-gradient">
         {/* Decorative elements */}
         <div className="absolute top-0 left-0 w-full h-full opacity-10">
-          <div className="absolute top-10 left-10 w-32 h-32 rounded-full border-2 border-[var(--tk-yellow)]" />
-          <div className="absolute bottom-10 right-10 w-48 h-48 rounded-full border border-[var(--tk-green)]" />
+          <div className="absolute top-10 left-10 w-32 h-32 rounded-full border-2 border-[#fffd7e]" />
+          <div className="absolute bottom-10 right-10 w-48 h-48 rounded-full border border-[#bdf0bd]" />
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 rounded-full border border-white/20" />
         </div>
 
@@ -59,7 +59,7 @@ export default function Service() {
             <h1 className="text-5xl md:text-7xl text-white mb-4 tracking-wide tk-heading">
               Temple Khet
             </h1>
-            <p className="text-xl md:text-2xl text-[var(--tk-yellow)] tk-subheading mb-6">
+            <p className="text-xl md:text-2xl text-[#fffd7e] tk-subheading mb-6">
               The Sacred Temple of The Adept's College of Magicians
             </p>
             <p className="text-lg text-white/80 max-w-2xl mx-auto mb-10 leading-relaxed tk-body">
@@ -72,7 +72,7 @@ export default function Service() {
               <Button 
                 asChild
                 size="lg"
-                className="bg-[var(--tk-yellow)] hover:bg-[#e8e670] text-[#1a1a1a] font-semibold px-8 py-6 text-lg tk-subheading"
+                className="bg-[#fffd7e] hover:bg-[#e8e670] text-[#1a1a1a] font-semibold px-8 py-6 text-lg tk-subheading"
               >
                 <Link to={createPageUrl('AcolyteApplication')}>
                   <Star className="mr-2 w-5 h-5" />
@@ -103,9 +103,9 @@ export default function Service() {
       <section className="py-16 px-6 bg-white">
         <div className="max-w-6xl mx-auto">
           <div className="grid md:grid-cols-2 gap-8">
-            <Card className="border-2 border-[var(--tk-yellow)]/40 bg-[var(--tk-blue)] text-white overflow-hidden">
+            <Card className="border-2 border-[#fffd7e]/40 bg-[#2697ff] text-white overflow-hidden">
               <CardContent className="p-8 relative">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-[var(--tk-green)]/10 rounded-full -translate-y-1/2 translate-x-1/2" />
+                <div className="absolute top-0 right-0 w-32 h-32 bg-[#bdf0bd]/10 rounded-full -translate-y-1/2 translate-x-1/2" />
                 <div className="relative z-10">
                   <div className="flex items-center gap-3 mb-6">
                     <div className="w-3 h-3 bg-gray-400 rounded-full" />
@@ -118,15 +118,15 @@ export default function Service() {
                   </p>
                   <div className="space-y-3 mb-8">
                     <div className="flex items-center gap-3 text-white/80">
-                      <Calendar className="w-5 h-5 text-[var(--tk-yellow)]" />
+                      <Calendar className="w-5 h-5 text-[#fffd7e]" />
                       <span>Every Sunday</span>
                     </div>
                     <div className="flex items-center gap-3 text-white/80">
-                      <Clock className="w-5 h-5 text-[var(--tk-yellow)]" />
+                      <Clock className="w-5 h-5 text-[#fffd7e]" />
                       <span>12:30 PM PST</span>
                     </div>
                   </div>
-                  <Button className="w-full bg-[var(--tk-yellow)] hover:bg-[#e8e670] text-[#1a1a1a] font-semibold">
+                  <Button className="w-full bg-[#fffd7e] hover:bg-[#e8e670] text-[#1a1a1a] font-semibold">
                     <Video className="mr-2 w-5 h-5" />
                     Join Live When Available
                   </Button>
@@ -136,7 +136,7 @@ export default function Service() {
 
             <Card className="border-none shadow-lg">
               <CardContent className="p-8">
-                <h3 className="text-2xl text-[var(--tk-blue)] mb-4 tk-heading">Service Schedule</h3>
+                <h3 className="text-2xl text-[#2697ff] mb-4 tk-heading">Service Schedule</h3>
                 <p className="text-gray-600 mb-6 tk-body">
                   Regular services and special rituals throughout the month
                 </p>
@@ -147,12 +147,12 @@ export default function Service() {
                     { name: 'Pagan Holidays', sub: '8 times yearly', time: 'Varies' },
                     { name: 'Initiation Cycles', sub: 'Annually (Starts Every Spring Equinox)', time: 'Annually' },
                   ].map((item, i) => (
-                    <div key={i} className="flex items-center justify-between p-3 bg-[var(--tk-blue)]/5 rounded-lg">
+                    <div key={i} className="flex items-center justify-between p-3 bg-[#2697ff]/5 rounded-lg">
                       <div>
-                        <p className="font-medium text-[var(--tk-blue)] tk-subheading">{item.name}</p>
+                        <p className="font-medium text-[#2697ff] tk-subheading">{item.name}</p>
                         <p className="text-sm text-gray-500 tk-body">{item.sub}</p>
                       </div>
-                      <span className="text-[var(--tk-yellow)] font-semibold text-sm bg-[var(--tk-blue)] px-3 py-1 rounded-full">{item.time}</span>
+                      <span className="text-[#fffd7e] font-semibold text-sm bg-[#2697ff] px-3 py-1 rounded-full">{item.time}</span>
                     </div>
                   ))}
                 </div>
@@ -163,10 +163,10 @@ export default function Service() {
       </section>
 
       {/* Resources Tabs */}
-      <section className="py-16 px-6 bg-[var(--tk-green)]/15">
+      <section className="py-16 px-6 bg-[#bdf0bd]/15">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl text-[var(--tk-blue)] mb-4 tk-heading">
+            <h2 className="text-3xl md:text-4xl text-[#2697ff] mb-4 tk-heading">
               Community Resources
             </h2>
             <div className="w-24 h-1 tk-accent-gradient mx-auto rounded-full" />
@@ -174,13 +174,13 @@ export default function Service() {
 
           <Tabs defaultValue="events" className="w-full">
             <TabsList className="grid w-full grid-cols-3 max-w-lg mx-auto mb-8 bg-white">
-              <TabsTrigger value="events" className="data-[state=active]:bg-[var(--tk-blue)] data-[state=active]:text-white">
+              <TabsTrigger value="events" className="data-[state=active]:bg-[#2697ff] data-[state=active]:text-white">
                 Upcoming Events
               </TabsTrigger>
-              <TabsTrigger value="rituals" className="data-[state=active]:bg-[var(--tk-blue)] data-[state=active]:text-white">
+              <TabsTrigger value="rituals" className="data-[state=active]:bg-[#2697ff] data-[state=active]:text-white">
                 Published Rituals
               </TabsTrigger>
-              <TabsTrigger value="newsletters" className="data-[state=active]:bg-[var(--tk-blue)] data-[state=active]:text-white">
+              <TabsTrigger value="newsletters" className="data-[state=active]:bg-[#2697ff] data-[state=active]:text-white">
                 Newsletters
               </TabsTrigger>
             </TabsList>
@@ -205,12 +205,12 @@ export default function Service() {
                         <Card className="border-none shadow-md hover:shadow-lg transition-all hover:-translate-y-1">
                           <CardContent className="p-6">
                             <div className="flex items-start gap-4">
-                              <div className="w-12 h-12 bg-[var(--tk-blue)] rounded-xl flex items-center justify-center flex-shrink-0">
-                                <EventIcon className="w-6 h-6 text-[var(--tk-yellow)]" />
+                              <div className="w-12 h-12 bg-[#2697ff] rounded-xl flex items-center justify-center flex-shrink-0">
+                                <EventIcon className="w-6 h-6 text-[#fffd7e]" />
                               </div>
                               <div className="flex-1">
-                                <Badge className="bg-[var(--tk-yellow)]/20 text-[var(--tk-blue)] border-[var(--tk-yellow)]/40 mb-2">{event.event_type}</Badge>
-                                <h3 className="text-xl text-[var(--tk-blue)] mb-2 tk-heading">{event.title}</h3>
+                                <Badge className="bg-[#fffd7e]/20 text-[#2697ff] border-[#fffd7e]/40 mb-2">{event.event_type}</Badge>
+                                <h3 className="text-xl text-[#2697ff] mb-2 tk-heading">{event.title}</h3>
                                 <div className="flex items-center gap-4 text-gray-500 text-sm">
                                   <span className="flex items-center gap-1">
                                     <Calendar className="w-4 h-4" />
@@ -254,13 +254,13 @@ export default function Service() {
       {/* Membership CTA */}
       <section className="py-20 px-6 bg-white">
         <div className="max-w-4xl mx-auto">
-          <Card className="border-2 border-[var(--tk-yellow)]/40 overflow-hidden">
+          <Card className="border-2 border-[#fffd7e]/40 overflow-hidden">
             <CardContent className="p-0">
               <div className="grid md:grid-cols-2">
                 <div className="p-8 md:p-12 tk-gradient relative">
                   <div className="absolute inset-0 bg-black/10" />
                   <div className="relative z-10">
-                    <Heart className="w-12 h-12 text-[var(--tk-yellow)] mb-6" />
+                    <Heart className="w-12 h-12 text-[#fffd7e] mb-6" />
                     <h3 className="text-2xl md:text-3xl text-white mb-4 tk-heading">
                       Become a Member of Temple Khet
                     </h3>
@@ -269,26 +269,26 @@ export default function Service() {
                     </p>
                     <ul className="space-y-3 text-white/90 tk-body">
                       <li className="flex items-center gap-2">
-                        <Star className="w-4 h-4 text-[var(--tk-yellow)] flex-shrink-0" />
+                        <Star className="w-4 h-4 text-[#fffd7e] flex-shrink-0" />
                         Official membership certificate
                       </li>
                       <li className="flex items-center gap-2">
-                        <Star className="w-4 h-4 text-[var(--tk-yellow)] flex-shrink-0" />
+                        <Star className="w-4 h-4 text-[#fffd7e] flex-shrink-0" />
                         Access to members-only rituals
                       </li>
                       <li className="flex items-center gap-2">
-                        <Star className="w-4 h-4 text-[var(--tk-yellow)] flex-shrink-0" />
+                        <Star className="w-4 h-4 text-[#fffd7e] flex-shrink-0" />
                         Private community forums
                       </li>
                       <li className="flex items-center gap-2">
-                        <Star className="w-4 h-4 text-[var(--tk-yellow)] flex-shrink-0" />
+                        <Star className="w-4 h-4 text-[#fffd7e] flex-shrink-0" />
                         Discounts in the Bazaar
                       </li>
                     </ul>
                   </div>
                 </div>
                 <div className="p-8 md:p-12 flex flex-col justify-center">
-                  <h4 className="text-xl text-[var(--tk-blue)] mb-4 tk-subheading">
+                  <h4 className="text-xl text-[#2697ff] mb-4 tk-subheading">
                     Subscribe to Our Newsletter
                   </h4>
                   <p className="text-gray-600 mb-6 tk-body">
@@ -302,14 +302,14 @@ export default function Service() {
                       onChange={(e) => setEmail(e.target.value)}
                       className="flex-1"
                     />
-                    <Button className="bg-[var(--tk-blue)] hover:bg-[var(--tk-blue-dark)] text-white">
+                    <Button className="bg-[#2697ff] hover:bg-[#1a7de0] text-white">
                       Subscribe
                     </Button>
                   </div>
                   <div className="mt-8 pt-8 border-t">
                     <Button 
                       asChild
-                      className="w-full bg-[var(--tk-yellow)] hover:bg-[#e8e670] text-[#1a1a1a] font-semibold"
+                      className="w-full bg-[#fffd7e] hover:bg-[#e8e670] text-[#1a1a1a] font-semibold"
                     >
                       <Link to={createPageUrl('AcolyteApplication')}>
                         Apply for Membership
@@ -325,9 +325,9 @@ export default function Service() {
       </section>
 
       {/* Community Values */}
-      <section className="py-16 px-6 bg-[var(--tk-blue)]/5">
+      <section className="py-16 px-6 bg-[#2697ff]/5">
         <div className="max-w-3xl mx-auto text-center">
-          <h2 className="text-2xl text-[var(--tk-blue)] mb-4 tk-heading">
+          <h2 className="text-2xl text-[#2697ff] mb-4 tk-heading">
             Our Community Values
           </h2>
           <div className="w-16 h-1 tk-accent-gradient mx-auto rounded-full mb-6" />
