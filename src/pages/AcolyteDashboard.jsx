@@ -40,29 +40,29 @@ export default function AcolyteDashboard() {
 
   if (!user) {
     return (
-      <div className="min-h-screen tk-page tk-gradient flex items-center justify-center">
-        <Sparkles className="w-12 h-12 text-[#fffd7e] animate-pulse" />
+      <div className="min-h-screen bg-[#FAF8F5] flex items-center justify-center">
+        <Sparkles className="w-12 h-12 text-[#C9A227] animate-pulse" />
       </div>
     );
   }
 
   if (membershipLoading) {
     return (
-      <div className="min-h-screen tk-page tk-gradient flex items-center justify-center">
-        <Sparkles className="w-12 h-12 text-[#fffd7e] animate-pulse" />
+      <div className="min-h-screen bg-[#FAF8F5] flex items-center justify-center">
+        <Sparkles className="w-12 h-12 text-[#C9A227] animate-pulse" />
       </div>
     );
   }
 
   if (!membership) {
     return (
-      <div className="min-h-screen tk-page bg-[#f1eee7] flex items-center justify-center px-6">
-        <Card className="max-w-md border-[#fffd7e]/30 bg-[#f1eee7]">
+      <div className="min-h-screen bg-[#FAF8F5] flex items-center justify-center px-6">
+        <Card className="max-w-md">
           <CardContent className="p-8 text-center">
-            <Sparkles className="w-12 h-12 text-[#fffd7e] mx-auto mb-4" />
-            <h2 className="text-2xl text-[#2697ff] mb-2 tk-heading">No Membership Found</h2>
-            <p className="text-[#3a3a3a] mb-6 tk-body">You don't have an active membership yet.</p>
-            <Button asChild className="bg-[#2697ff] hover:bg-[#1a7de0] text-white">
+            <Sparkles className="w-12 h-12 text-[#C9A227] mx-auto mb-4" />
+            <h2 className="text-2xl font-serif text-[#2D1B4E] mb-2">No Membership Found</h2>
+            <p className="text-[#4A4A4A] mb-6">You don't have an active membership yet.</p>
+            <Button asChild className="bg-[#2D1B4E] hover:bg-[#1E3A5F] text-white">
               <Link to={createPageUrl('AcolyteApplication')}>Apply for Membership</Link>
             </Button>
           </CardContent>
@@ -73,20 +73,20 @@ export default function AcolyteDashboard() {
 
   if (membership.status === 'pending_verification' || membership.status === 'pending') {
     return (
-      <div className="min-h-screen tk-page bg-[#f1eee7] flex items-center justify-center px-6">
-        <Card className="max-w-md border-[#fffd7e]/30 bg-[#f1eee7]">
+      <div className="min-h-screen bg-[#FAF8F5] flex items-center justify-center px-6">
+        <Card className="max-w-md">
           <CardContent className="p-8 text-center">
-            <div className="w-16 h-16 bg-[#fffd7e]/20 rounded-full flex items-center justify-center mx-auto mb-4">
-              <Sparkles className="w-8 h-8 text-[#2697ff]" />
+            <div className="w-16 h-16 bg-[#C9A227]/10 rounded-full flex items-center justify-center mx-auto mb-4">
+              <Sparkles className="w-8 h-8 text-[#C9A227]" />
             </div>
-            <h2 className="text-2xl text-[#2697ff] mb-2 tk-heading">Application Under Review</h2>
-            <p className="text-gray-600 mb-6 tk-body">
+            <h2 className="text-2xl font-serif text-[#2D1B4E] mb-2">Application Under Review</h2>
+            <p className="text-[#4A4A4A] mb-6">
               {membership.status === 'pending_verification' 
                 ? 'Please verify your email to complete your application. Check your inbox for a verification code.'
                 : 'Your membership application is currently under review. You\'ll receive an email once an administrator has made a decision.'
               }
             </p>
-            <Button asChild variant="outline" className="border-[#2697ff] text-[#2697ff]">
+            <Button asChild variant="outline" className="border-[#2D1B4E] text-[#2D1B4E]">
               <Link to={createPageUrl('Home')}>Return Home</Link>
             </Button>
           </CardContent>
@@ -98,21 +98,18 @@ export default function AcolyteDashboard() {
   const isAdmin = user.role === 'admin';
 
   return (
-    <div className="min-h-screen tk-page bg-[#f1eee7]">
-      {/* Temple Khet Dashboard Header */}
-      <div className="tk-gradient text-white py-12 px-6 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-48 h-48 bg-[#fffd7e]/10 rounded-full -translate-y-1/2 translate-x-1/4" />
-        <div className="absolute bottom-0 left-0 w-32 h-32 bg-[#bdf0bd]/10 rounded-full translate-y-1/2 -translate-x-1/4" />
-        <div className="max-w-7xl mx-auto relative z-10">
+    <div className="min-h-screen bg-[#FAF8F5]">
+      {/* Header */}
+      <div className="bg-gradient-to-r from-[#2D1B4E] to-[#1E3A5F] text-white py-12 px-6">
+        <div className="max-w-7xl mx-auto">
           <div className="flex items-start justify-between mb-4">
             <div>
-              <p className="text-[#fffd7e] tk-subheading text-sm tracking-widest mb-2">TEMPLE KHET</p>
-              <Badge className="bg-[#fffd7e]/20 text-[#fffd7e] border-[#fffd7e]/30 mb-3">
+              <Badge className="bg-purple-100 text-purple-800 mb-3">
                 <Sparkles className="w-4 h-4 mr-2" />
                 Acolyte Member
               </Badge>
               {membership.patron_tier && membership.patron_tier !== 'none' && (
-                <Badge className="bg-[#bdf0bd]/20 text-[#bdf0bd] border-[#bdf0bd]/30 ml-2">
+                <Badge className="bg-[#C9A227] text-white ml-2">
                   <Heart className="w-3 h-3 mr-1" />
                   {membership.patron_tier.charAt(0).toUpperCase() + membership.patron_tier.slice(1)} Patron
                 </Badge>
@@ -121,17 +118,17 @@ export default function AcolyteDashboard() {
             <Button
               onClick={() => base44.auth.logout()}
               variant="outline"
-              className="text-white border-white/40 hover:bg-white/10"
+              className="text-white border-white/50 hover:bg-white/10"
             >
               <LogOut className="w-4 h-4 mr-2" />
               Logout
             </Button>
           </div>
-          <h1 className="text-3xl md:text-4xl mb-2 tk-heading">
+          <h1 className="text-3xl md:text-4xl font-serif mb-2">
             Welcome, {membership.username || user.full_name}
           </h1>
-          <p className="text-white/70 tk-body">
-            {membership.location || 'Member of Temple Khet'}
+          <p className="text-white/70">
+            {membership.location || 'Member of The Adept\'s College of Magicians'}
           </p>
         </div>
       </div>
@@ -139,17 +136,17 @@ export default function AcolyteDashboard() {
       <div className="max-w-7xl mx-auto px-6 py-8">
         {isAdmin ? (
           <Tabs defaultValue="acolyte" className="space-y-8">
-            <TabsList className="bg-[#f1eee7] h-auto p-1 gap-1">
+            <TabsList className="bg-white h-auto p-1 gap-1">
               <TabsTrigger 
                 value="magus" 
-                className="data-[state=active]:bg-[#2697ff] data-[state=active]:text-white px-6 py-3 text-base"
+                className="data-[state=active]:bg-[#2D1B4E] data-[state=active]:text-white px-6 py-3 text-base"
               >
                 <Shield className="w-5 h-5 mr-2" />
                 Magus Administrator
               </TabsTrigger>
               <TabsTrigger 
                 value="acolyte" 
-                className="data-[state=active]:bg-[#2697ff] data-[state=active]:text-white px-6 py-3 text-base"
+                className="data-[state=active]:bg-[#2D1B4E] data-[state=active]:text-white px-6 py-3 text-base"
               >
                 <Sparkles className="w-5 h-5 mr-2" />
                 Acolyte

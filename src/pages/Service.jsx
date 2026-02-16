@@ -4,14 +4,29 @@ import { createPageUrl } from '../utils';
 import { base44 } from '@/api/base44Client';
 import { useQuery } from '@tanstack/react-query';
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { motion } from 'framer-motion';
 import { 
-  Calendar, Clock, Users, Scroll, Mail, Video, ChevronRight, 
-  Heart, Star, BookOpen, Landmark, Sparkles
+  Calendar, 
+  Clock, 
+  Users, 
+  Scroll, 
+  FileText, 
+  Mail, 
+  Video,
+  ChevronRight,
+  Download,
+  Bell,
+  Heart,
+  Star,
+  Moon,
+  Sun,
+  BookOpen,
+  Landmark,
+  Sparkles
 } from 'lucide-react';
 import { format, isFuture } from 'date-fns';
 
@@ -35,55 +50,58 @@ export default function Service() {
     gathering: Users
   };
 
-  return (
-    <div className="min-h-screen tk-page">
-      {/* Temple Khet Hero */}
-      <section className="relative py-24 md:py-32 px-6 overflow-hidden tk-gradient">
-        {/* Decorative elements */}
-        <div className="absolute top-0 left-0 w-full h-full opacity-10">
-          <div className="absolute top-10 left-10 w-32 h-32 rounded-full border-2 border-[#fffd7e]" />
-          <div className="absolute bottom-10 right-10 w-48 h-48 rounded-full border border-[#bdf0bd]" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 rounded-full border border-white/20" />
-        </div>
+  const resources = [];
 
-        <div className="relative z-10 max-w-4xl mx-auto text-center">
+  const newsletters = [];
+
+  return (
+    <div className="min-h-screen bg-[#FAF8F5]">
+      {/* Hero Section */}
+      <section className="relative py-24 px-6 overflow-hidden">
+        <div 
+          className="absolute inset-0 bg-cover bg-center"
+          style={{
+            backgroundImage: `url('https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6982a7e7e105946213d1eef2/e25d2e6b1_stockphoto_censer.png')`
+          }}
+        />
+        
+        <div className="relative z-10 max-w-6xl mx-auto text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.6 }}
+            className="inline-block"
           >
-            <div className="inline-block mb-6">
-              <div className="h-1 w-24 mx-auto tk-accent-gradient rounded-full mb-8" />
-            </div>
+            <div className="bg-[#0047AB]/40 backdrop-blur-sm px-12 py-16 rounded-lg">
+            <Badge className="bg-[#C9A227]/20 text-[#C9A227] border-[#C9A227]/30 mb-6 px-4 py-2">
+              <Users className="w-4 h-4 mr-2" />
+              Community & Ministry
+            </Badge>
             
-            <h1 className="text-5xl md:text-7xl text-white mb-4 tracking-wide tk-heading">
-              Temple Khet
+            <h1 className="text-4xl md:text-6xl font-serif text-white mb-6">
+              Join Our Magical Community
             </h1>
-            <p className="text-xl md:text-2xl text-[#fffd7e] tk-subheading mb-6">
-              The Sacred Temple of The Adept's College of Magicians
+            <p className="text-xl text-[#C9A227] font-serif mb-6">
+              Online Esoteric Services & Occult Mass
             </p>
-            <p className="text-lg text-white/80 max-w-2xl mx-auto mb-10 leading-relaxed tk-body">
-              Temple Khet is the spiritual heart of our community — a sacred space for collective 
-              magical practice, ceremonial worship, and the perpetuation of the Western Esoteric Tradition. 
-              Join us in service, ritual, and fellowship.
+            <p className="text-lg text-white/70 max-w-3xl mx-auto mb-10">
+              Experience the power of collective magical practice through our regular online services, 
+              rituals, and community gatherings.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button 
-                asChild
                 size="lg"
-                className="bg-[#fffd7e] hover:bg-[#e8e670] text-[#1a1a1a] font-semibold px-8 py-6 text-lg tk-subheading"
+                className="bg-[#C9A227] hover:bg-[#B8922A] text-[#2D1B4E] font-semibold px-8 py-6 text-lg"
               >
-                <Link to={createPageUrl('AcolyteApplication')}>
-                  <Star className="mr-2 w-5 h-5" />
-                  Join Temple Khet
-                </Link>
+                <Video className="mr-2 w-5 h-5" />
+                Next Service: Sunday 12:30 PM PST
               </Button>
               <Button 
                 asChild
                 size="lg"
                 variant="outline"
-                className="border-white/40 text-white hover:bg-white/10 px-8 py-6 text-lg"
+                className="border-white/30 text-white hover:bg-white/10 px-8 py-6 text-lg"
               >
                 <Link to={createPageUrl('Events')}>
                   <Calendar className="mr-2 w-5 h-5" />
@@ -91,70 +109,78 @@ export default function Service() {
                 </Link>
               </Button>
             </div>
-
-            <div className="mt-8">
-              <div className="h-1 w-24 mx-auto tk-accent-gradient rounded-full" />
             </div>
           </motion.div>
         </div>
       </section>
 
       {/* Live Service Info */}
-      <section className="py-16 px-6 bg-[#f1eee7]">
+      <section className="py-16 px-6 bg-white">
         <div className="max-w-6xl mx-auto">
           <div className="grid md:grid-cols-2 gap-8">
-            <Card className="border-2 border-[#fffd7e]/40 bg-[#2697ff] text-white overflow-hidden">
-              <CardContent className="p-8 relative">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-[#bdf0bd]/10 rounded-full -translate-y-1/2 translate-x-1/2" />
-                <div className="relative z-10">
-                  <div className="flex items-center gap-3 mb-6">
-                    <div className="w-3 h-3 bg-gray-400 rounded-full" />
-                    <span className="text-white/70 font-medium tk-body">Currently Offline</span>
-                  </div>
-                  <h3 className="text-2xl mb-4 tk-heading">Weekly Magical Mass</h3>
-                  <p className="text-white/70 mb-6 tk-body">
-                    Join us every Sunday for our traditional magical mass, combining ceremonial 
-                    ritual with community worship and magical instruction.
-                  </p>
-                  <div className="space-y-3 mb-8">
-                    <div className="flex items-center gap-3 text-white/80">
-                      <Calendar className="w-5 h-5 text-[#fffd7e]" />
-                      <span>Every Sunday</span>
-                    </div>
-                    <div className="flex items-center gap-3 text-white/80">
-                      <Clock className="w-5 h-5 text-[#fffd7e]" />
-                      <span>12:30 PM PST</span>
-                    </div>
-                  </div>
-                  <Button className="w-full bg-[#fffd7e] hover:bg-[#e8e670] text-[#1a1a1a] font-semibold">
-                    <Video className="mr-2 w-5 h-5" />
-                    Join Live When Available
-                  </Button>
+            <Card className="border-2 border-[#C9A227]/30 bg-gradient-to-br from-[#2D1B4E] to-[#1E3A5F] text-white">
+              <CardContent className="p-8">
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse" />
+                  <span className="text-green-400 font-medium">Currently Offline</span>
                 </div>
+                <h3 className="text-2xl font-serif mb-4">Weekly Magical Mass</h3>
+                <p className="text-white/70 mb-6">
+                  Join us every Sunday for our traditional magical mass, combining ceremonial 
+                  ritual with community worship and magical instruction.
+                </p>
+                <div className="space-y-3 mb-8">
+                  <div className="flex items-center gap-3 text-white/80">
+                    <Calendar className="w-5 h-5 text-[#C9A227]" />
+                    <span>Every Sunday</span>
+                  </div>
+                  <div className="flex items-center gap-3 text-white/80">
+                    <Clock className="w-5 h-5 text-[#C9A227]" />
+                    <span>12:30 PM PST</span>
+                  </div>
+                </div>
+                <Button className="w-full bg-[#C9A227] hover:bg-[#B8922A] text-[#2D1B4E]">
+                  <Video className="mr-2 w-5 h-5" />
+                  Join Live When Available
+                </Button>
               </CardContent>
             </Card>
 
-            <Card className="border-none shadow-lg bg-[#f1eee7]">
+            <Card className="border-none shadow-lg">
               <CardContent className="p-8">
-                <h3 className="text-2xl text-[#2697ff] mb-4 tk-heading">Service Schedule</h3>
-                <p className="text-[#3a3a3a] mb-6 tk-body">
+                <h3 className="text-2xl font-serif text-[#2D1B4E] mb-4">Service Schedule</h3>
+                <p className="text-[#4A4A4A] mb-6">
                   Regular services and special rituals throughout the month
                 </p>
                 <div className="space-y-4">
-                  {[
-                    { name: 'Weekly Mass', sub: 'Every Sunday', time: '12:30 PM' },
-                    { name: 'Full Moon Ritual', sub: 'Monthly (First Nocturnal Lunar Hour PST)', time: 'Monthly' },
-                    { name: 'Pagan Holidays', sub: '8 times yearly', time: 'Varies' },
-                    { name: 'Initiation Cycles', sub: 'Annually (Starts Every Spring Equinox)', time: 'Annually' },
-                  ].map((item, i) => (
-                    <div key={i} className="flex items-center justify-between p-3 bg-[#2697ff]/5 rounded-lg">
-                      <div>
-                        <p className="font-medium text-[#2697ff] tk-subheading">{item.name}</p>
-                        <p className="text-sm text-gray-500 tk-body">{item.sub}</p>
-                      </div>
-                      <span className="text-[#fffd7e] font-semibold text-sm bg-[#2697ff] px-3 py-1 rounded-full">{item.time}</span>
+                  <div className="flex items-center justify-between p-3 bg-[#FAF8F5] rounded-lg">
+                    <div>
+                      <p className="font-medium text-[#2D1B4E]">Weekly Mass</p>
+                      <p className="text-sm text-[#4A4A4A]">Every Sunday</p>
                     </div>
-                  ))}
+                    <span className="text-[#C9A227]">12:30 PM</span>
+                  </div>
+                  <div className="flex items-center justify-between p-3 bg-[#FAF8F5] rounded-lg">
+                    <div>
+                      <p className="font-medium text-[#2D1B4E]">Full Moon Ritual</p>
+                      <p className="text-sm text-[#4A4A4A]">Monthly (First Nocturnal Lunar Hour PST)</p>
+                    </div>
+                    <span className="text-[#C9A227]">Monthly</span>
+                  </div>
+                  <div className="flex items-center justify-between p-3 bg-[#FAF8F5] rounded-lg">
+                    <div>
+                      <p className="font-medium text-[#2D1B4E]">Pagan Holidays</p>
+                      <p className="text-sm text-[#4A4A4A]">8 times yearly</p>
+                    </div>
+                    <span className="text-[#C9A227]">Varies</span>
+                  </div>
+                  <div className="flex items-center justify-between p-3 bg-[#FAF8F5] rounded-lg">
+                    <div>
+                      <p className="font-medium text-[#2D1B4E]">Initiation Cycles</p>
+                      <p className="text-sm text-[#4A4A4A]">Annually (Starts Every Spring Equinox)</p>
+                    </div>
+                    <span className="text-[#C9A227]">Annually</span>
+                  </div>
                 </div>
               </CardContent>
             </Card>
@@ -163,24 +189,24 @@ export default function Service() {
       </section>
 
       {/* Resources Tabs */}
-      <section className="py-16 px-6 bg-[#2697ff]/10">
+      <section className="py-16 px-6 bg-[#FAF8F5]">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl text-[#2697ff] mb-4 tk-heading">
+            <h2 className="text-3xl md:text-4xl font-serif text-[#2D1B4E] mb-4">
               Community Resources
             </h2>
-            <div className="w-24 h-1 tk-accent-gradient mx-auto rounded-full" />
+            <div className="w-24 h-1 bg-gradient-to-r from-[#C9A227] to-[#2D1B4E] mx-auto" />
           </div>
 
           <Tabs defaultValue="events" className="w-full">
-            <TabsList className="grid w-full grid-cols-3 max-w-lg mx-auto mb-8 bg-[#f1eee7]">
-              <TabsTrigger value="events" className="data-[state=active]:bg-[#2697ff] data-[state=active]:text-white">
+            <TabsList className="grid w-full grid-cols-3 max-w-lg mx-auto mb-8 bg-white">
+              <TabsTrigger value="events" className="data-[state=active]:bg-[#2D1B4E] data-[state=active]:text-white">
                 Upcoming Events
               </TabsTrigger>
-              <TabsTrigger value="rituals" className="data-[state=active]:bg-[#2697ff] data-[state=active]:text-white">
+              <TabsTrigger value="rituals" className="data-[state=active]:bg-[#2D1B4E] data-[state=active]:text-white">
                 Published Rituals
               </TabsTrigger>
-              <TabsTrigger value="newsletters" className="data-[state=active]:bg-[#2697ff] data-[state=active]:text-white">
+              <TabsTrigger value="newsletters" className="data-[state=active]:bg-[#2D1B4E] data-[state=active]:text-white">
                 Newsletters
               </TabsTrigger>
             </TabsList>
@@ -190,7 +216,7 @@ export default function Service() {
                 {upcomingEvents.length === 0 ? (
                   <div className="col-span-2 text-center py-12">
                     <Calendar className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-                    <p className="text-gray-500 tk-body">No upcoming events scheduled</p>
+                    <p className="text-[#4A4A4A]">No upcoming events scheduled</p>
                   </div>
                 ) : (
                   upcomingEvents.map((event, index) => {
@@ -202,16 +228,16 @@ export default function Service() {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: index * 0.1 }}
                       >
-                        <Card className="border-none shadow-md hover:shadow-lg transition-all hover:-translate-y-1 bg-[#f1eee7]">
+                        <Card className="border-none shadow-md hover:shadow-lg transition-shadow">
                           <CardContent className="p-6">
                             <div className="flex items-start gap-4">
-                              <div className="w-12 h-12 bg-[#2697ff] rounded-xl flex items-center justify-center flex-shrink-0">
-                                <EventIcon className="w-6 h-6 text-[#fffd7e]" />
+                              <div className="w-12 h-12 bg-[#2D1B4E] rounded-xl flex items-center justify-center flex-shrink-0">
+                                <EventIcon className="w-6 h-6 text-[#C9A227]" />
                               </div>
                               <div className="flex-1">
-                                <Badge className="bg-[#fffd7e]/20 text-[#2697ff] border-[#fffd7e]/40 mb-2">{event.event_type}</Badge>
-                                <h3 className="text-xl text-[#2697ff] mb-2 tk-heading">{event.title}</h3>
-                                <div className="flex items-center gap-4 text-gray-500 text-sm">
+                                <Badge className="bg-[#C9A227]/10 text-[#C9A227] mb-2">{event.event_type}</Badge>
+                                <h3 className="text-xl font-serif text-[#2D1B4E] mb-2">{event.title}</h3>
+                                <div className="flex items-center gap-4 text-[#4A4A4A] text-sm">
                                   <span className="flex items-center gap-1">
                                     <Calendar className="w-4 h-4" />
                                     {format(new Date(event.event_date), 'MMM d, yyyy')}
@@ -235,16 +261,16 @@ export default function Service() {
             <TabsContent value="rituals">
               <div className="text-center py-12">
                 <Scroll className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-                <p className="text-gray-500 tk-body">No published rituals available yet</p>
-                <p className="text-sm text-gray-400 mt-2">Check back soon for new ritual publications</p>
+                <p className="text-[#4A4A4A]">No published rituals available yet</p>
+                <p className="text-sm text-[#4A4A4A]/60 mt-2">Check back soon for new ritual publications</p>
               </div>
             </TabsContent>
 
             <TabsContent value="newsletters">
               <div className="text-center py-12">
                 <Mail className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-                <p className="text-gray-500 tk-body">No newsletters available yet</p>
-                <p className="text-sm text-gray-400 mt-2">Newsletters are published every New Moon</p>
+                <p className="text-[#4A4A4A]">No newsletters available yet</p>
+                <p className="text-sm text-[#4A4A4A]/60 mt-2">Newsletters are published every New Moon</p>
               </div>
             </TabsContent>
           </Tabs>
@@ -252,46 +278,43 @@ export default function Service() {
       </section>
 
       {/* Membership CTA */}
-      <section className="py-20 px-6 bg-[#f1eee7]">
+      <section className="py-20 px-6 bg-white">
         <div className="max-w-4xl mx-auto">
-          <Card className="border-2 border-[#fffd7e]/40 overflow-hidden">
+          <Card className="border-2 border-[#C9A227]/30 overflow-hidden">
             <CardContent className="p-0">
               <div className="grid md:grid-cols-2">
-                <div className="p-8 md:p-12 tk-gradient relative">
-                  <div className="absolute inset-0 bg-black/10" />
-                  <div className="relative z-10">
-                    <Heart className="w-12 h-12 text-[#fffd7e] mb-6" />
-                    <h3 className="text-2xl md:text-3xl text-white mb-4 tk-heading">
-                      Become a Member of Temple Khet
-                    </h3>
-                    <p className="text-white/80 mb-6 tk-body">
-                      Join our sacred temple as a recognized member and receive:
-                    </p>
-                    <ul className="space-y-3 text-white/90 tk-body">
-                      <li className="flex items-center gap-2">
-                        <Star className="w-4 h-4 text-[#fffd7e] flex-shrink-0" />
-                        Official membership certificate
-                      </li>
-                      <li className="flex items-center gap-2">
-                        <Star className="w-4 h-4 text-[#fffd7e] flex-shrink-0" />
-                        Access to members-only rituals
-                      </li>
-                      <li className="flex items-center gap-2">
-                        <Star className="w-4 h-4 text-[#fffd7e] flex-shrink-0" />
-                        Private community forums
-                      </li>
-                      <li className="flex items-center gap-2">
-                        <Star className="w-4 h-4 text-[#fffd7e] flex-shrink-0" />
-                        Discounts in the Bazaar
-                      </li>
-                    </ul>
-                  </div>
+                <div className="p-8 md:p-12 bg-gradient-to-br from-[#2D1B4E] to-[#1E3A5F]">
+                  <Heart className="w-12 h-12 text-[#C9A227] mb-6" />
+                  <h3 className="text-2xl md:text-3xl font-serif text-white mb-4">
+                    Become a Recognized Member
+                  </h3>
+                  <p className="text-white/70 mb-6">
+                    Join our Esoteric Temple as a recognized member and receive:
+                  </p>
+                  <ul className="space-y-3 text-white/80">
+                    <li className="flex items-center gap-2">
+                      <Star className="w-4 h-4 text-[#C9A227]" />
+                      Official membership certificate
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <Star className="w-4 h-4 text-[#C9A227]" />
+                      Access to members-only rituals
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <Star className="w-4 h-4 text-[#C9A227]" />
+                      Private community forums
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <Star className="w-4 h-4 text-[#C9A227]" />
+                      Discounts in the Bazaar
+                    </li>
+                  </ul>
                 </div>
-                <div className="p-8 md:p-12 flex flex-col justify-center bg-[#f1eee7]">
-                  <h4 className="text-xl text-[#2697ff] mb-4 tk-subheading">
+                <div className="p-8 md:p-12 flex flex-col justify-center">
+                  <h4 className="text-xl font-serif text-[#2D1B4E] mb-4">
                     Subscribe to Our Newsletter
                   </h4>
-                  <p className="text-gray-600 mb-6 tk-body">
+                  <p className="text-[#4A4A4A] mb-6">
                     Stay informed about upcoming services, rituals, and community news.
                   </p>
                   <div className="flex gap-3">
@@ -302,14 +325,14 @@ export default function Service() {
                       onChange={(e) => setEmail(e.target.value)}
                       className="flex-1"
                     />
-                    <Button className="bg-[#2697ff] hover:bg-[#1a7de0] text-white">
+                    <Button className="bg-[#C9A227] hover:bg-[#B8922A] text-[#2D1B4E]">
                       Subscribe
                     </Button>
                   </div>
                   <div className="mt-8 pt-8 border-t">
                     <Button 
                       asChild
-                      className="w-full bg-[#fffd7e] hover:bg-[#e8e670] text-[#1a1a1a] font-semibold"
+                      className="w-full bg-[#2D1B4E] hover:bg-[#1E3A5F] text-white"
                     >
                       <Link to={createPageUrl('AcolyteApplication')}>
                         Apply for Membership
@@ -324,15 +347,14 @@ export default function Service() {
         </div>
       </section>
 
-      {/* Community Values */}
-      <section className="py-16 px-6 bg-[#e8e4dc]">
+      {/* Community Guidelines */}
+      <section className="py-16 px-6 bg-[#FAF8F5]">
         <div className="max-w-3xl mx-auto text-center">
-          <h2 className="text-2xl text-[#2697ff] mb-4 tk-heading">
+          <h2 className="text-2xl font-serif text-[#2D1B4E] mb-4">
             Our Community Values
           </h2>
-          <div className="w-16 h-1 tk-accent-gradient mx-auto rounded-full mb-6" />
-          <p className="text-gray-600 leading-relaxed tk-body">
-            Temple Khet welcomes all sincere seekers regardless of background, 
+          <p className="text-[#4A4A4A] leading-relaxed">
+            The Adept's College of Magicians welcomes all sincere seekers regardless of background, 
             tradition, or experience level. Our community is built on mutual respect, scholarly inquiry, 
             and the shared pursuit of magical knowledge. We maintain a safe, inclusive space for 
             learning and spiritual growth.

@@ -63,7 +63,6 @@ import MemberDashboard from './pages/MemberDashboard';
 import Patrons from './pages/Patrons';
 import Service from './pages/Service';
 import StudentPortal from './pages/StudentPortal';
-import NewsletterEditor from './pages/NewsletterEditor';
 import __Layout from './Layout.jsx';
 
 
@@ -84,7 +83,6 @@ export const PAGES = {
     "Patrons": Patrons,
     "Service": Service,
     "StudentPortal": StudentPortal,
-    "NewsletterEditor": NewsletterEditor,
 }
 
 export const pagesConfig = {

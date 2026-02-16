@@ -29,7 +29,7 @@ export default function Layout({ children, currentPageName }) {
     { name: 'Home', href: 'Home', icon: Home },
     { name: 'About', href: 'About', icon: Info },
     { name: 'DISCOVRSE', href: 'Discovrse', icon: Youtube },
-    { name: 'Temple Khet', href: 'Service', icon: Users },
+    { name: 'Service', href: 'Service', icon: Users },
     { name: 'Clergy', href: 'Clergy', icon: Shield },
     { name: 'LiveGrimoire', href: 'LiveGrimoire', icon: Sparkles },
     { name: 'Bazaar', href: 'Bazaar', icon: ShoppingBag },
