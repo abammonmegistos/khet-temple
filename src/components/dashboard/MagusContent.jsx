@@ -10,8 +10,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
-import { Calendar, BookOpen, Plus, Trash2, Users, GraduationCap, RefreshCw } from 'lucide-react';
+import { Calendar, BookOpen, Plus, Trash2, Users, GraduationCap, RefreshCw, FileText } from 'lucide-react';
 import { toast } from 'sonner';
+import { Link } from 'react-router-dom';
+import { createPageUrl } from '../../utils';
 import ApplicationReview from '../admin/ApplicationReview';
 import StudentManagement from '../admin/StudentManagement';
 import CanvasSync from '../admin/CanvasSync';
@@ -74,20 +76,40 @@ export default function MagusContent({ user }) {
   const indoctrination = documents.filter(d => d.type === 'indoctrination');
 
   return (
-    <div>
+    <div className="tk-page">
+      {/* Newsletter Editor Quick Link */}
+      <div className="mb-6">
+        <Card className="border-[var(--tk-yellow)]/30 bg-[var(--tk-blue)]/5">
+          <CardContent className="p-4 flex items-center justify-between flex-wrap gap-3">
+            <div className="flex items-center gap-3">
+              <FileText className="w-6 h-6 text-[var(--tk-blue)]" />
+              <div>
+                <h3 className="font-medium text-[var(--tk-blue)] tk-subheading">Newsletter Editor</h3>
+                <p className="text-sm text-gray-500 tk-body">Create and manage monthly Temple Khet newsletters</p>
+              </div>
+            </div>
+            <Button asChild className="bg-[var(--tk-blue)] hover:bg-[var(--tk-blue-dark)] text-white">
+              <Link to={createPageUrl('NewsletterEditor')}>
+                <FileText className="w-4 h-4 mr-2" /> Open Editor
+              </Link>
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+
       <Tabs defaultValue="applications" className="space-y-6">
         <TabsList className="bg-white">
-          <TabsTrigger value="applications"><Users className="w-4 h-4 mr-2" />Applications</TabsTrigger>
-          <TabsTrigger value="students"><GraduationCap className="w-4 h-4 mr-2" />Students</TabsTrigger>
-          <TabsTrigger value="canvas"><RefreshCw className="w-4 h-4 mr-2" />Canvas Sync</TabsTrigger>
-          <TabsTrigger value="documents"><BookOpen className="w-4 h-4 mr-2" />Documents</TabsTrigger>
-          <TabsTrigger value="events"><Calendar className="w-4 h-4 mr-2" />Events</TabsTrigger>
+          <TabsTrigger value="applications" className="data-[state=active]:bg-[var(--tk-blue)] data-[state=active]:text-white"><Users className="w-4 h-4 mr-2" />Applications</TabsTrigger>
+          <TabsTrigger value="students" className="data-[state=active]:bg-[var(--tk-blue)] data-[state=active]:text-white"><GraduationCap className="w-4 h-4 mr-2" />Students</TabsTrigger>
+          <TabsTrigger value="canvas" className="data-[state=active]:bg-[var(--tk-blue)] data-[state=active]:text-white"><RefreshCw className="w-4 h-4 mr-2" />Canvas Sync</TabsTrigger>
+          <TabsTrigger value="documents" className="data-[state=active]:bg-[var(--tk-blue)] data-[state=active]:text-white"><BookOpen className="w-4 h-4 mr-2" />Documents</TabsTrigger>
+          <TabsTrigger value="events" className="data-[state=active]:bg-[var(--tk-blue)] data-[state=active]:text-white"><Calendar className="w-4 h-4 mr-2" />Events</TabsTrigger>
         </TabsList>
 
         <TabsContent value="applications">
           <div className="mb-6">
-            <h2 className="text-2xl font-serif text-[#2D1B4E]">Membership Applications</h2>
-            <p className="text-[#4A4A4A] text-sm mt-1">Review and approve or deny pending membership applications</p>
+            <h2 className="text-2xl text-[var(--tk-blue)] tk-heading">Membership Applications</h2>
+            <p className="text-gray-500 text-sm mt-1 tk-body">Review and approve or deny pending membership applications</p>
           </div>
           <ApplicationReview />
         </TabsContent>
@@ -102,10 +124,10 @@ export default function MagusContent({ user }) {
 
         <TabsContent value="documents">
           <div className="mb-6 flex justify-between items-center">
-            <h2 className="text-2xl font-serif text-[#2D1B4E]">Document Library</h2>
+            <h2 className="text-2xl text-[var(--tk-blue)] tk-heading">Document Library</h2>
             <Dialog open={uploadDialogOpen} onOpenChange={setUploadDialogOpen}>
               <DialogTrigger asChild>
-                <Button className="bg-[#2D1B4E] hover:bg-[#1E3A5F]"><Plus className="w-4 h-4 mr-2" />Upload Document</Button>
+                <Button className="bg-[var(--tk-blue)] hover:bg-[var(--tk-blue-dark)]"><Plus className="w-4 h-4 mr-2" />Upload Document</Button>
               </DialogTrigger>
               <DialogContent>
                 <DialogHeader><DialogTitle>Upload New Document</DialogTitle></DialogHeader>
@@ -186,8 +208,8 @@ export default function MagusContent({ user }) {
 
         <TabsContent value="events">
           <div className="mb-6 flex justify-between items-center">
-            <h2 className="text-2xl font-serif text-[#2D1B4E]">Events Calendar</h2>
-            <Button className="bg-[#2D1B4E] hover:bg-[#1E3A5F]" onClick={() => window.location.href = '/EventManager'}>
+            <h2 className="text-2xl text-[var(--tk-blue)] tk-heading">Events Calendar</h2>
+            <Button className="bg-[var(--tk-blue)] hover:bg-[var(--tk-blue-dark)]" onClick={() => window.location.href = '/EventManager'}>
               <Calendar className="w-4 h-4 mr-2" />Manage Events
             </Button>
           </div>
