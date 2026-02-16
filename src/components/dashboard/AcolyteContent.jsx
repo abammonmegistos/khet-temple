@@ -12,6 +12,7 @@ import {
   IdCard, Heart, GraduationCap
 } from 'lucide-react';
 import SeminaryApplicationForm from '../student/SeminaryApplicationForm';
+import NewslettersList from '../newsletter/NewslettersList';
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 
 export default function AcolyteContent({ user, membership }) {
