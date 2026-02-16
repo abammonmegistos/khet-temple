@@ -61,6 +61,11 @@ export default function NewsletterEditor() {
     queryFn: () => base44.entities.Newsletter.list('-created_date'),
   });
 
+  const { data: calendarEvents = [] } = useQuery({
+    queryKey: ['calendar-events'],
+    queryFn: () => base44.entities.Event.list('event_date'),
+  });
+
   useEffect(() => {
     if (existing && existing.length > 0) {
       const nl = existing[0];
@@ -263,6 +268,11 @@ export default function NewsletterEditor() {
             </div>
           </motion.section>
 
+          {/* Two-column layout for sections on desktop */}
+          <div className="grid md:grid-cols-2 gap-8">
+          {/* Column 1 */}
+          <div className="space-y-8">
+
           {/* Reflection / Message */}
           <motion.section initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.1 }}>
             <Card className="border-none shadow-lg overflow-hidden">
@@ -344,6 +354,10 @@ export default function NewsletterEditor() {
             </Card>
           </motion.section>
 
+          </div>
+          {/* Column 2 */}
+          <div className="space-y-8">
+
           {/* Upcoming Events */}
           <motion.section initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.2 }}>
             <Card className="border-none shadow-lg">
@@ -400,23 +414,63 @@ export default function NewsletterEditor() {
             </Card>
           </motion.section>
 
-          {/* Calendar Notes */}
+          </div>
+          </div>
+
+          {/* Calendar — full width, auto-populated from events */}
           <motion.section initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.3 }}>
             <Card className="border-none shadow-lg">
               <CardHeader>
                 <CardTitle className="font-serif text-[#2D1B4E] flex items-center gap-2">
                   <Calendar className="w-5 h-5 text-[#C9A227]" />
-                  Calendar & Schedule Notes
+                  Calendar & Schedule
                 </CardTitle>
               </CardHeader>
-              <CardContent>
-                {editable ? (
-                  <Textarea placeholder="Add calendar notes, important dates, and schedule reminders..." value={newsletter.calendar_notes} onChange={(e) => update('calendar_notes', e.target.value)} className="min-h-[120px]" />
-                ) : (
-                  <div className="text-[#4A4A4A] leading-relaxed whitespace-pre-wrap bg-[#FAF8F5] p-6 rounded-lg">
-                    {newsletter.calendar_notes || <span className="italic text-[#4A4A4A]/60">No calendar notes</span>}
+              <CardContent className="space-y-4">
+                {/* Auto-populated events */}
+                {calendarEvents.filter(ev => {
+                  const evDate = ev.event_date?.split('T')[0];
+                  return evDate >= (newsletter.lunar_cycle_start || '') && evDate < (newsletter.lunar_cycle_end || '9999');
+                }).length > 0 ? (
+                  <div className="space-y-2">
+                    <p className="text-xs font-medium text-[#C9A227] uppercase tracking-wide">Events This Lunar Cycle</p>
+                    {calendarEvents.filter(ev => {
+                      const evDate = ev.event_date?.split('T')[0];
+                      return evDate >= (newsletter.lunar_cycle_start || '') && evDate < (newsletter.lunar_cycle_end || '9999');
+                    }).map((ev) => (
+                      <div key={ev.id} className="flex items-center gap-3 p-3 bg-[#FAF8F5] rounded-lg">
+                        <div className="w-10 h-10 bg-[#2D1B4E] rounded-lg flex items-center justify-center flex-shrink-0">
+                          <Calendar className="w-5 h-5 text-[#C9A227]" />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <p className="font-medium text-[#2D1B4E] text-sm">{ev.title}</p>
+                          <p className="text-xs text-[#4A4A4A]">
+                            {new Date(ev.event_date).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}
+                            {' · '}
+                            {new Date(ev.event_date).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}
+                          </p>
+                        </div>
+                        <Badge variant="outline" className="text-[10px] flex-shrink-0">{ev.event_type}</Badge>
+                      </div>
+                    ))}
                   </div>
+                ) : (
+                  <p className="text-center text-[#4A4A4A]/60 py-2 italic text-sm">No events scheduled for this lunar cycle</p>
                 )}
+
+                {/* Additional notes */}
+                <div>
+                  <p className="text-xs font-medium text-[#4A4A4A] mb-2">Additional Notes</p>
+                  {editable ? (
+                    <Textarea placeholder="Add additional calendar notes..." value={newsletter.calendar_notes} onChange={(e) => update('calendar_notes', e.target.value)} className="min-h-[80px]" />
+                  ) : (
+                    newsletter.calendar_notes && (
+                      <div className="text-[#4A4A4A] leading-relaxed whitespace-pre-wrap bg-[#FAF8F5] p-4 rounded-lg text-sm">
+                        {newsletter.calendar_notes}
+                      </div>
+                    )
+                  )}
+                </div>
               </CardContent>
             </Card>
           </motion.section>
