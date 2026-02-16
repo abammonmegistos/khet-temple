@@ -7,10 +7,11 @@ import { Badge } from "@/components/ui/badge";
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '../utils';
-import { ArrowLeft, Calendar, Bell, Sparkles, BookOpen } from 'lucide-react';
+import { ArrowLeft, Calendar, Bell, Sparkles, BookOpen, Moon } from 'lucide-react';
 import NewsletterEventCard from '../components/newsletter/NewsletterEventCard';
 import NewsletterHighlightCard from '../components/newsletter/NewsletterHighlightCard';
 import NewsletterAnnouncementCard from '../components/newsletter/NewsletterAnnouncementCard';
+import { formatLunarDate } from '../components/newsletter/lunarData';
 
 export default function NewsletterView() {
   const urlParams = new URLSearchParams(window.location.search);
@@ -53,7 +54,7 @@ export default function NewsletterView() {
         </Button>
 
         {/* Header */}
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#2D1B4E] to-[#1E3A5F] min-h-[240px] flex items-center justify-center mb-8">
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#2D1B4E] to-[#1E3A5F] min-h-[240px] flex items-center justify-center mb-4">
           {nl.cover_image_url && <img src={nl.cover_image_url} alt="" className="absolute inset-0 w-full h-full object-cover opacity-30" />}
           <div className="relative z-10 text-center p-8">
             <img src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6982a7e7e105946213d1eef2/4d6abf4ab_college_seal.png" alt="Seal" className="w-14 h-14 mx-auto mb-3 opacity-80" />
@@ -62,6 +63,39 @@ export default function NewsletterView() {
             <div className="w-20 h-0.5 bg-gradient-to-r from-transparent via-[#C9A227] to-transparent mx-auto mt-4" />
           </div>
         </motion.div>
+
+        {/* Lunar Cycle Info Bar */}
+        {(nl.lunar_cycle_start || nl.full_moon_date) && (
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.05 }}
+            className="mb-8 grid sm:grid-cols-2 gap-4"
+          >
+            <div className="bg-gradient-to-r from-[#2D1B4E]/5 to-transparent rounded-xl p-4 flex items-center gap-3 border border-[#2D1B4E]/10">
+              <div className="w-10 h-10 rounded-full bg-[#2D1B4E]/10 flex items-center justify-center">
+                <Moon className="w-5 h-5 text-[#2D1B4E]" />
+              </div>
+              <div>
+                <p className="text-xs text-[#4A4A4A] uppercase tracking-wide">Lunar Cycle</p>
+                <p className="text-sm font-medium text-[#2D1B4E]">
+                  {formatLunarDate(nl.lunar_cycle_start)} — {formatLunarDate(nl.lunar_cycle_end)}, {nl.year}
+                </p>
+              </div>
+            </div>
+            <div className="bg-gradient-to-r from-[#C9A227]/5 to-transparent rounded-xl p-4 flex items-center gap-3 border border-[#C9A227]/10">
+              <div className="w-10 h-10 rounded-full bg-[#C9A227]/10 flex items-center justify-center text-lg">
+                🌕
+              </div>
+              <div>
+                <p className="text-xs text-[#4A4A4A] uppercase tracking-wide">Full Moon — {nl.month}</p>
+                <p className="text-sm font-medium text-[#2D1B4E]">
+                  {formatLunarDate(nl.full_moon_date)}, {nl.year}
+                </p>
+              </div>
+            </div>
+          </motion.div>
+        )}
 
         <div className="space-y-8">
           {/* Reflection */}
