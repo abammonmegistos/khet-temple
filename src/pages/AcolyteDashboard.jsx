@@ -56,12 +56,12 @@ export default function AcolyteDashboard() {
 
   if (!membership) {
     return (
-      <div className="min-h-screen tk-page bg-[#2697ff]/5 flex items-center justify-center px-6">
-        <Card className="max-w-md border-[#fffd7e]/30">
+      <div className="min-h-screen tk-page bg-[#f1eee7] flex items-center justify-center px-6">
+        <Card className="max-w-md border-[#fffd7e]/30 bg-[#f1eee7]">
           <CardContent className="p-8 text-center">
             <Sparkles className="w-12 h-12 text-[#fffd7e] mx-auto mb-4" />
             <h2 className="text-2xl text-[#2697ff] mb-2 tk-heading">No Membership Found</h2>
-            <p className="text-gray-600 mb-6 tk-body">You don't have an active membership yet.</p>
+            <p className="text-[#3a3a3a] mb-6 tk-body">You don't have an active membership yet.</p>
             <Button asChild className="bg-[#2697ff] hover:bg-[#1a7de0] text-white">
               <Link to={createPageUrl('AcolyteApplication')}>Apply for Membership</Link>
             </Button>
@@ -73,8 +73,8 @@ export default function AcolyteDashboard() {
 
   if (membership.status === 'pending_verification' || membership.status === 'pending') {
     return (
-      <div className="min-h-screen tk-page bg-[#2697ff]/5 flex items-center justify-center px-6">
-        <Card className="max-w-md border-[#fffd7e]/30">
+      <div className="min-h-screen tk-page bg-[#f1eee7] flex items-center justify-center px-6">
+        <Card className="max-w-md border-[#fffd7e]/30 bg-[#f1eee7]">
           <CardContent className="p-8 text-center">
             <div className="w-16 h-16 bg-[#fffd7e]/20 rounded-full flex items-center justify-center mx-auto mb-4">
               <Sparkles className="w-8 h-8 text-[#2697ff]" />
@@ -98,7 +98,7 @@ export default function AcolyteDashboard() {
   const isAdmin = user.role === 'admin';
 
   return (
-    <div className="min-h-screen tk-page bg-gray-50">
+    <div className="min-h-screen tk-page bg-[#f1eee7]">
       {/* Temple Khet Dashboard Header */}
       <div className="tk-gradient text-white py-12 px-6 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-48 h-48 bg-[#fffd7e]/10 rounded-full -translate-y-1/2 translate-x-1/4" />
@@ -139,7 +139,7 @@ export default function AcolyteDashboard() {
       <div className="max-w-7xl mx-auto px-6 py-8">
         {isAdmin ? (
           <Tabs defaultValue="acolyte" className="space-y-8">
-            <TabsList className="bg-white h-auto p-1 gap-1">
+            <TabsList className="bg-[#f1eee7] h-auto p-1 gap-1">
               <TabsTrigger 
                 value="magus" 
                 className="data-[state=active]:bg-[#2697ff] data-[state=active]:text-white px-6 py-3 text-base"

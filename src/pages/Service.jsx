@@ -100,7 +100,7 @@ export default function Service() {
       </section>
 
       {/* Live Service Info */}
-      <section className="py-16 px-6 bg-white">
+      <section className="py-16 px-6 bg-[#f1eee7]">
         <div className="max-w-6xl mx-auto">
           <div className="grid md:grid-cols-2 gap-8">
             <Card className="border-2 border-[#fffd7e]/40 bg-[#2697ff] text-white overflow-hidden">
@@ -134,10 +134,10 @@ export default function Service() {
               </CardContent>
             </Card>
 
-            <Card className="border-none shadow-lg">
+            <Card className="border-none shadow-lg bg-[#f1eee7]">
               <CardContent className="p-8">
                 <h3 className="text-2xl text-[#2697ff] mb-4 tk-heading">Service Schedule</h3>
-                <p className="text-gray-600 mb-6 tk-body">
+                <p className="text-[#3a3a3a] mb-6 tk-body">
                   Regular services and special rituals throughout the month
                 </p>
                 <div className="space-y-4">
@@ -163,7 +163,7 @@ export default function Service() {
       </section>
 
       {/* Resources Tabs */}
-      <section className="py-16 px-6 bg-[#bdf0bd]/15">
+      <section className="py-16 px-6 bg-[#2697ff]/10">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl text-[#2697ff] mb-4 tk-heading">
@@ -173,7 +173,7 @@ export default function Service() {
           </div>
 
           <Tabs defaultValue="events" className="w-full">
-            <TabsList className="grid w-full grid-cols-3 max-w-lg mx-auto mb-8 bg-white">
+            <TabsList className="grid w-full grid-cols-3 max-w-lg mx-auto mb-8 bg-[#f1eee7]">
               <TabsTrigger value="events" className="data-[state=active]:bg-[#2697ff] data-[state=active]:text-white">
                 Upcoming Events
               </TabsTrigger>
@@ -202,7 +202,7 @@ export default function Service() {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: index * 0.1 }}
                       >
-                        <Card className="border-none shadow-md hover:shadow-lg transition-all hover:-translate-y-1">
+                        <Card className="border-none shadow-md hover:shadow-lg transition-all hover:-translate-y-1 bg-[#f1eee7]">
                           <CardContent className="p-6">
                             <div className="flex items-start gap-4">
                               <div className="w-12 h-12 bg-[#2697ff] rounded-xl flex items-center justify-center flex-shrink-0">
@@ -252,7 +252,7 @@ export default function Service() {
       </section>
 
       {/* Membership CTA */}
-      <section className="py-20 px-6 bg-white">
+      <section className="py-20 px-6 bg-[#f1eee7]">
         <div className="max-w-4xl mx-auto">
           <Card className="border-2 border-[#fffd7e]/40 overflow-hidden">
             <CardContent className="p-0">
@@ -287,7 +287,7 @@ export default function Service() {
                     </ul>
                   </div>
                 </div>
-                <div className="p-8 md:p-12 flex flex-col justify-center">
+                <div className="p-8 md:p-12 flex flex-col justify-center bg-[#f1eee7]">
                   <h4 className="text-xl text-[#2697ff] mb-4 tk-subheading">
                     Subscribe to Our Newsletter
                   </h4>
@@ -325,7 +325,7 @@ export default function Service() {
       </section>
 
       {/* Community Values */}
-      <section className="py-16 px-6 bg-[#2697ff]/5">
+      <section className="py-16 px-6 bg-[#e8e4dc]">
         <div className="max-w-3xl mx-auto text-center">
           <h2 className="text-2xl text-[#2697ff] mb-4 tk-heading">
             Our Community Values

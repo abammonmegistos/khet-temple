@@ -98,7 +98,7 @@ export default function MagusContent({ user }) {
       </div>
 
       <Tabs defaultValue="applications" className="space-y-6">
-        <TabsList className="bg-white">
+        <TabsList className="bg-[#f1eee7]">
           <TabsTrigger value="applications" className="data-[state=active]:bg-[#2697ff] data-[state=active]:text-white"><Users className="w-4 h-4 mr-2" />Applications</TabsTrigger>
           <TabsTrigger value="students" className="data-[state=active]:bg-[#2697ff] data-[state=active]:text-white"><GraduationCap className="w-4 h-4 mr-2" />Students</TabsTrigger>
           <TabsTrigger value="canvas" className="data-[state=active]:bg-[#2697ff] data-[state=active]:text-white"><RefreshCw className="w-4 h-4 mr-2" />Canvas Sync</TabsTrigger>

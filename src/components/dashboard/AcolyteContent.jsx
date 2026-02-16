@@ -113,7 +113,7 @@ export default function AcolyteContent({ user, membership }) {
 
       {/* Info Cards */}
       <div className="grid md:grid-cols-3 gap-6 mb-8">
-        <Card className="border-[#2697ff]/10">
+        <Card className="border-[#2697ff]/10 bg-[#f1eee7]">
           <CardHeader>
             <CardTitle className="text-lg flex items-center gap-2 tk-subheading">
               <IdCard className="w-5 h-5 text-[#fffd7e]" />
@@ -138,7 +138,7 @@ export default function AcolyteContent({ user, membership }) {
           </CardContent>
         </Card>
 
-        <Card className="border-[#2697ff]/10">
+        <Card className="border-[#2697ff]/10 bg-[#f1eee7]">
           <CardHeader>
             <CardTitle className="text-lg flex items-center gap-2 tk-subheading">
               <Gift className="w-5 h-5 text-[#fffd7e]" />
@@ -161,7 +161,7 @@ export default function AcolyteContent({ user, membership }) {
           </CardContent>
         </Card>
 
-        <Card className="border-[#fffd7e]/40">
+        <Card className="border-[#fffd7e]/40 bg-[#f1eee7]">
           <CardHeader>
             <CardTitle className="text-lg flex items-center gap-2 tk-subheading">
               <Heart className="w-5 h-5 text-[#fffd7e]" />
@@ -197,7 +197,7 @@ export default function AcolyteContent({ user, membership }) {
 
       {/* Content Tabs */}
       <Tabs defaultValue="indoctrination" className="space-y-6">
-        <TabsList className="bg-white">
+        <TabsList className="bg-[#f1eee7]">
           <TabsTrigger value="indoctrination" className="data-[state=active]:bg-[#2697ff] data-[state=active]:text-white"><BookOpen className="w-4 h-4 mr-2" />Indoctrination</TabsTrigger>
           <TabsTrigger value="newsletters" className="data-[state=active]:bg-[#2697ff] data-[state=active]:text-white"><Mail className="w-4 h-4 mr-2" />Newsletters</TabsTrigger>
           <TabsTrigger value="rituals" className="data-[state=active]:bg-[#2697ff] data-[state=active]:text-white"><Sparkles className="w-4 h-4 mr-2" />Rituals</TabsTrigger>
