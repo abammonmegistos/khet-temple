@@ -65,3 +65,57 @@ body {
 h1, h2, h3, h4, h5, h6 {
   font-family: 'Playfair Display', 'Georgia', serif;
 }
+
+/* ========================================
+   TEMPLE KHET BRANDING
+   ======================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Averia+Serif+Libre:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap');
+
+:root {
+  --tk-blue: #2697ff;
+  --tk-blue-dark: #1a7de0;
+  --tk-yellow: #fffd7e;
+  --tk-green: #bdf0bd;
+  --tk-font-primary: 'IM Fell English', 'Times New Roman', serif;
+  --tk-font-secondary: 'Averia Serif Libre', 'Times New Roman', serif;
+  --tk-font-body: 'Times New Roman', 'Georgia', serif;
+}
+
+.tk-page {
+  font-family: var(--tk-font-body);
+}
+
+.tk-page h1, .tk-page h2, .tk-page h3 {
+  font-family: var(--tk-font-primary);
+}
+
+.tk-page h4, .tk-page h5, .tk-page h6 {
+  font-family: var(--tk-font-secondary);
+}
+
+.tk-heading {
+  font-family: var(--tk-font-primary);
+}
+
+.tk-subheading {
+  font-family: var(--tk-font-secondary);
+}
+
+.tk-body {
+  font-family: var(--tk-font-body);
+}
+
+.tk-gradient {
+  background: linear-gradient(135deg, var(--tk-blue) 0%, #1a7de0 50%, #0d5bbf 100%);
+}
+
+.tk-accent-gradient {
+  background: linear-gradient(90deg, var(--tk-yellow), var(--tk-green));
+}
+
+@media print {
+  .tk-no-print {
+    display: none !important;
+  }
+}
