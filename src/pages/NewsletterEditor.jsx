@@ -18,8 +18,7 @@ import {
 import NewsletterEventCard from '../components/newsletter/NewsletterEventCard';
 import NewsletterHighlightCard from '../components/newsletter/NewsletterHighlightCard';
 import NewsletterAnnouncementCard from '../components/newsletter/NewsletterAnnouncementCard';
-
-const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+import { MOON_NAMES, getLunarCycle, formatLunarDate, getCurrentLunarCycle } from '../components/newsletter/lunarData';
 
 export default function NewsletterEditor() {
   const queryClient = useQueryClient();
@@ -30,10 +29,15 @@ export default function NewsletterEditor() {
   const [publishing, setPublishing] = useState(false);
   const [preview, setPreview] = useState(false);
 
+  const currentCycle = getCurrentLunarCycle();
+
   const [newsletter, setNewsletter] = useState({
     title: '',
-    month: MONTHS[new Date().getMonth()],
-    year: new Date().getFullYear(),
+    month: currentCycle?.moon || 'Snow Moon',
+    year: currentCycle?.year || new Date().getFullYear(),
+    lunar_cycle_start: currentCycle?.newMoonStart || '',
+    lunar_cycle_end: currentCycle?.newMoonEnd || '',
+    full_moon_date: currentCycle?.fullMoon || '',
     status: 'draft',
     reflection_title: '',
     reflection_author: 'Dr. Stone',
@@ -100,6 +104,29 @@ export default function NewsletterEditor() {
 
   const removeItem = (field, index) => {
     update(field, newsletter[field].filter((_, i) => i !== index));
+  };
+
+  // When moon name or year changes, update lunar cycle dates
+  const handleMoonChange = (moonName) => {
+    const cycle = getLunarCycle(moonName, newsletter.year);
+    setNewsletter(prev => ({
+      ...prev,
+      month: moonName,
+      lunar_cycle_start: cycle?.newMoonStart || '',
+      lunar_cycle_end: cycle?.newMoonEnd || '',
+      full_moon_date: cycle?.fullMoon || '',
+    }));
+  };
+
+  const handleYearChange = (newYear) => {
+    const cycle = getLunarCycle(newsletter.month, newYear);
+    setNewsletter(prev => ({
+      ...prev,
+      year: newYear,
+      lunar_cycle_start: cycle?.newMoonStart || '',
+      lunar_cycle_end: cycle?.newMoonEnd || '',
+      full_moon_date: cycle?.fullMoon || '',
+    }));
   };
 
   const handleSave = async () => {
@@ -219,6 +246,19 @@ export default function NewsletterEditor() {
                   <h1 className="text-3xl md:text-4xl font-serif text-white">{newsletter.title || `${newsletter.month} ${newsletter.year} Newsletter`}</h1>
                 )}
                 <div className="w-24 h-0.5 bg-gradient-to-r from-transparent via-[#C9A227] to-transparent mx-auto mt-4" />
+                {/* Lunar Cycle Info */}
+                {newsletter.lunar_cycle_start && newsletter.lunar_cycle_end && (
+                  <div className="mt-4 space-y-1">
+                    <p className="text-white/70 text-sm">
+                      Lunar Cycle: {formatLunarDate(newsletter.lunar_cycle_start)} — {formatLunarDate(newsletter.lunar_cycle_end)}, {newsletter.year}
+                    </p>
+                    {newsletter.full_moon_date && (
+                      <p className="text-white/50 text-xs">
+                        Full Moon ({newsletter.month}): {formatLunarDate(newsletter.full_moon_date)}, {newsletter.year}
+                      </p>
+                    )}
+                  </div>
+                )}
               </div>
             </div>
           </motion.section>
@@ -423,16 +463,30 @@ export default function NewsletterEditor() {
           {/* Month/Year selector */}
           <Card className="mt-4 border-none shadow-lg print:hidden">
             <CardHeader>
-              <CardTitle className="text-sm font-semibold text-[#2D1B4E]">Issue Settings</CardTitle>
+              <CardTitle className="text-sm font-semibold text-[#2D1B4E]">Lunar Cycle Settings</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
-              <Select value={newsletter.month} onValueChange={(v) => update('month', v)}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
-                <SelectContent>
-                  {MONTHS.map((m) => <SelectItem key={m} value={m}>{m}</SelectItem>)}
-                </SelectContent>
-              </Select>
-              <Input type="number" value={newsletter.year} onChange={(e) => update('year', parseInt(e.target.value) || 2026)} />
+              <div>
+                <label className="text-xs text-[#4A4A4A] mb-1 block">Moon Name</label>
+                <Select value={newsletter.month} onValueChange={handleMoonChange}>
+                  <SelectTrigger><SelectValue /></SelectTrigger>
+                  <SelectContent>
+                    {MOON_NAMES.map((m) => <SelectItem key={m} value={m}>{m}</SelectItem>)}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div>
+                <label className="text-xs text-[#4A4A4A] mb-1 block">Year</label>
+                <Input type="number" value={newsletter.year} onChange={(e) => handleYearChange(parseInt(e.target.value) || 2026)} />
+              </div>
+              {newsletter.lunar_cycle_start && (
+                <div className="bg-[#2D1B4E]/5 rounded-lg p-3 space-y-1">
+                  <p className="text-xs font-medium text-[#2D1B4E]">Lunar Cycle Dates</p>
+                  <p className="text-xs text-[#4A4A4A]">🌑 New Moon: {formatLunarDate(newsletter.lunar_cycle_start)}</p>
+                  <p className="text-xs text-[#4A4A4A]">🌕 Full Moon: {formatLunarDate(newsletter.full_moon_date)}</p>
+                  <p className="text-xs text-[#4A4A4A]">🌑 Next New Moon: {formatLunarDate(newsletter.lunar_cycle_end)}</p>
+                </div>
+              )}
             </CardContent>
           </Card>
         </div>
