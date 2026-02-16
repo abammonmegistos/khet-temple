@@ -1,7 +1,8 @@
-css
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Averia+Serif+Libre:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap');
 
 @layer base {
   :root {
@@ -70,48 +71,40 @@ h1, h2, h3, h4, h5, h6 {
    TEMPLE KHET BRANDING
    ======================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Averia+Serif+Libre:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap');
-
-:root {
-  --tk-blue: #2697ff;
-  --tk-blue-dark: #1a7de0;
-  --tk-yellow: #fffd7e;
-  --tk-green: #bdf0bd;
-  --tk-font-primary: 'IM Fell English', 'Times New Roman', serif;
-  --tk-font-secondary: 'Averia Serif Libre', 'Times New Roman', serif;
-  --tk-font-body: 'Times New Roman', 'Georgia', serif;
-}
-
 .tk-page {
-  font-family: var(--tk-font-body);
+  font-family: 'IM Fell English', 'Times New Roman', serif;
 }
 
 .tk-page h1, .tk-page h2, .tk-page h3 {
-  font-family: var(--tk-font-primary);
+  font-family: 'IM Fell English', 'Times New Roman', serif;
 }
 
 .tk-page h4, .tk-page h5, .tk-page h6 {
-  font-family: var(--tk-font-secondary);
+  font-family: 'Averia Serif Libre', 'Times New Roman', serif;
+}
+
+.tk-page p, .tk-page span, .tk-page li, .tk-page label {
+  font-family: 'Times New Roman', 'Georgia', serif;
 }
 
 .tk-heading {
-  font-family: var(--tk-font-primary);
+  font-family: 'IM Fell English', 'Times New Roman', serif !important;
 }
 
 .tk-subheading {
-  font-family: var(--tk-font-secondary);
+  font-family: 'Averia Serif Libre', 'Times New Roman', serif !important;
 }
 
 .tk-body {
-  font-family: var(--tk-font-body);
+  font-family: 'Times New Roman', 'Georgia', serif !important;
 }
 
 .tk-gradient {
-  background: linear-gradient(135deg, var(--tk-blue) 0%, #1a7de0 50%, #0d5bbf 100%);
+  background: linear-gradient(135deg, #2697ff 0%, #1a7de0 50%, #0d5bbf 100%);
 }
 
 .tk-accent-gradient {
-  background: linear-gradient(90deg, var(--tk-yellow), var(--tk-green));
+  background: linear-gradient(90deg, #fffd7e, #bdf0bd);
 }
 
 @media print {
