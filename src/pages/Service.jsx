@@ -293,12 +293,12 @@ export default function Service() {
                             {nl.cover_image_url && <img src={nl.cover_image_url} alt="" className="absolute inset-0 w-full h-full object-cover opacity-30" />}
                             <div className="relative z-10 text-center">
                               <p className="text-[#C9A227] text-xs tracking-widest uppercase">{nl.month} {nl.year}</p>
-                              <h3 className="text-lg font-serif text-white mt-1">{nl.title}</h3>
+                              <h3 className="text-lg font-serif text-white mt-1">{nl.title || `${nl.month} ${nl.year} Newsletter`}</h3>
                             </div>
                           </div>
                           <CardContent className="p-4">
                             <div className="flex items-center justify-between">
-                              <p className="text-sm text-[#4A4A4A]">{nl.month} {nl.year} Issue</p>
+                              <p className="text-sm text-[#4A4A4A]">{nl.month} Lunar Cycle</p>
                               <Badge className="bg-[#C9A227]/10 text-[#C9A227]">Read</Badge>
                             </div>
                           </CardContent>
