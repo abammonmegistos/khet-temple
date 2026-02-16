@@ -234,13 +234,7 @@ export default function AcolyteContent({ user, membership }) {
         </TabsContent>
 
         <TabsContent value="newsletters">
-          <div className="space-y-4">
-            {newsletters.length === 0 ? (
-              <Card><CardContent className="p-8 text-center"><Mail className="w-12 h-12 text-[#4A4A4A] mx-auto mb-4" /><p className="text-[#4A4A4A]">No newsletters available yet</p></CardContent></Card>
-            ) : newsletters.map((n) => (
-              <Card key={n.id}><CardContent className="p-6"><div className="flex items-center justify-between"><div><h3 className="font-serif text-[#2D1B4E] mb-1">{n.title}</h3><p className="text-sm text-[#4A4A4A]">{n.publish_date}</p></div><Button variant="outline" onClick={() => window.open(n.file_url, '_blank')}><Download className="w-4 h-4 mr-2" />Download</Button></div></CardContent></Card>
-            ))}
-          </div>
+          <NewslettersList />
         </TabsContent>
 
         <TabsContent value="rituals">

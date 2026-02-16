@@ -38,6 +38,11 @@ export default function Service() {
     queryFn: () => base44.entities.Event.list('-event_date')
   });
 
+  const { data: publishedNewsletters = [] } = useQuery({
+    queryKey: ['published-newsletters'],
+    queryFn: () => base44.entities.Newsletter.filter({ status: 'published' }, '-published_date')
+  });
+
   const upcomingEvents = allEvents
     .filter(event => isFuture(new Date(event.event_date)))
     .slice(0, 4);
@@ -267,11 +272,42 @@ export default function Service() {
             </TabsContent>
 
             <TabsContent value="newsletters">
-              <div className="text-center py-12">
-                <Mail className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-                <p className="text-[#4A4A4A]">No newsletters available yet</p>
-                <p className="text-sm text-[#4A4A4A]/60 mt-2">Newsletters are published every New Moon</p>
-              </div>
+              {publishedNewsletters.length === 0 ? (
+                <div className="text-center py-12">
+                  <Mail className="w-16 h-16 text-gray-300 mx-auto mb-4" />
+                  <p className="text-[#4A4A4A]">No newsletters available yet</p>
+                  <p className="text-sm text-[#4A4A4A]/60 mt-2">Newsletters are published every New Moon</p>
+                </div>
+              ) : (
+                <div className="grid md:grid-cols-2 gap-6">
+                  {publishedNewsletters.map((nl, index) => (
+                    <motion.div
+                      key={nl.id}
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: index * 0.1 }}
+                    >
+                      <Link to={createPageUrl(`NewsletterView?id=${nl.id}`)}>
+                        <Card className="border-none shadow-md hover:shadow-lg transition-all duration-300 overflow-hidden group cursor-pointer">
+                          <div className="h-32 bg-gradient-to-br from-[#2D1B4E] to-[#1E3A5F] relative flex items-center justify-center">
+                            {nl.cover_image_url && <img src={nl.cover_image_url} alt="" className="absolute inset-0 w-full h-full object-cover opacity-30" />}
+                            <div className="relative z-10 text-center">
+                              <p className="text-[#C9A227] text-xs tracking-widest uppercase">{nl.month} {nl.year}</p>
+                              <h3 className="text-lg font-serif text-white mt-1">{nl.title}</h3>
+                            </div>
+                          </div>
+                          <CardContent className="p-4">
+                            <div className="flex items-center justify-between">
+                              <p className="text-sm text-[#4A4A4A]">{nl.month} {nl.year} Issue</p>
+                              <Badge className="bg-[#C9A227]/10 text-[#C9A227]">Read</Badge>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      </Link>
+                    </motion.div>
+                  ))}
+                </div>
+              )}
             </TabsContent>
           </Tabs>
         </div>
