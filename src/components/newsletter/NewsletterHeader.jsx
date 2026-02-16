@@ -14,11 +14,11 @@ export default function NewsletterHeader({ data, onChange, editing }) {
   return (
     <div className="text-center py-12 px-6 tk-gradient relative overflow-hidden">
       <div className="absolute inset-0 bg-black/5" />
-      <div className="absolute top-4 left-4 w-24 h-24 rounded-full border border-[var(--tk-yellow)]/20" />
-      <div className="absolute bottom-4 right-4 w-32 h-32 rounded-full border border-[var(--tk-green)]/20" />
+      <div className="absolute top-4 left-4 w-24 h-24 rounded-full border border-[#fffd7e]/20" />
+      <div className="absolute bottom-4 right-4 w-32 h-32 rounded-full border border-[#bdf0bd]/20" />
       
       <div className="relative z-10">
-        <p className="text-[var(--tk-yellow)] tk-subheading text-sm tracking-[0.3em] mb-2">TEMPLE KHET</p>
+        <p className="text-[#fffd7e] tk-subheading text-sm tracking-[0.3em] mb-2">TEMPLE KHET</p>
         <h1 className="text-4xl md:text-5xl text-white tk-heading mb-2">Monthly Newsletter</h1>
         <div className="h-1 w-20 mx-auto tk-accent-gradient rounded-full my-4" />
         

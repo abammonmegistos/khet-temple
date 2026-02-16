@@ -12,8 +12,8 @@ export default function NewsletterCalendar({ data, onChange, editing }) {
     >
       <div className="max-w-3xl mx-auto">
         <div className="text-center mb-8">
-          <p className="text-[var(--tk-blue)] tk-subheading text-sm tracking-widest mb-1">CALENDAR</p>
-          <h2 className="text-3xl text-[var(--tk-blue)] tk-heading">This Month's Schedule</h2>
+          <p className="text-[#2697ff] tk-subheading text-sm tracking-widest mb-1">CALENDAR</p>
+          <h2 className="text-3xl text-[#2697ff] tk-heading">This Month's Schedule</h2>
           <div className="h-1 w-16 mx-auto tk-accent-gradient rounded-full mt-3" />
         </div>
 
@@ -27,7 +27,7 @@ export default function NewsletterCalendar({ data, onChange, editing }) {
             />
           </div>
         ) : (
-          <div className="bg-[var(--tk-blue)]/5 rounded-xl p-6">
+          <div className="bg-[#2697ff]/5 rounded-xl p-6">
             <p className="text-gray-700 tk-body whitespace-pre-wrap leading-relaxed">
               {data.calendar_notes || 'No calendar notes for this month.'}
             </p>

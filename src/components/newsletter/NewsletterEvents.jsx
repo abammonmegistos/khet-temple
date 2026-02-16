@@ -23,12 +23,12 @@ export default function NewsletterEvents({ events = [] }) {
       initial={{ opacity: 0, y: 20 }} 
       animate={{ opacity: 1, y: 0 }} 
       transition={{ delay: 0.2 }}
-      className="py-10 px-6 bg-[var(--tk-blue)]/5"
+      className="py-10 px-6 bg-[#2697ff]/5"
     >
       <div className="max-w-3xl mx-auto">
         <div className="text-center mb-8">
-          <p className="text-[var(--tk-blue)] tk-subheading text-sm tracking-widest mb-1">UPCOMING</p>
-          <h2 className="text-3xl text-[var(--tk-blue)] tk-heading">Events & Gatherings</h2>
+          <p className="text-[#2697ff] tk-subheading text-sm tracking-widest mb-1">UPCOMING</p>
+          <h2 className="text-3xl text-[#2697ff] tk-heading">Events & Gatherings</h2>
           <div className="h-1 w-16 mx-auto tk-accent-gradient rounded-full mt-3" />
         </div>
 
@@ -45,12 +45,12 @@ export default function NewsletterEvents({ events = [] }) {
                       <img src={event.image_url} alt="" className="w-full h-32 object-cover rounded-lg mb-3" />
                     )}
                     <div className="flex items-start gap-3">
-                      <div className="w-10 h-10 bg-[var(--tk-blue)] rounded-lg flex items-center justify-center flex-shrink-0">
-                        <Icon className="w-5 h-5 text-[var(--tk-yellow)]" />
+                      <div className="w-10 h-10 bg-[#2697ff] rounded-lg flex items-center justify-center flex-shrink-0">
+                        <Icon className="w-5 h-5 text-[#fffd7e]" />
                       </div>
                       <div>
-                        <Badge className="bg-[var(--tk-yellow)]/20 text-[var(--tk-blue)] text-xs mb-1">{event.event_type}</Badge>
-                        <h3 className="text-lg text-[var(--tk-blue)] tk-heading">{event.title}</h3>
+                        <Badge className="bg-[#fffd7e]/20 text-[#2697ff] text-xs mb-1">{event.event_type}</Badge>
+                        <h3 className="text-lg text-[#2697ff] tk-heading">{event.title}</h3>
                         <div className="flex flex-wrap items-center gap-3 text-gray-500 text-sm mt-1">
                           <span className="flex items-center gap-1">
                             <Calendar className="w-3.5 h-3.5" />

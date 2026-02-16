@@ -31,15 +31,15 @@ export default function NewsletterAnnouncements({ data, onChange, editing }) {
     >
       <div className="max-w-3xl mx-auto">
         <div className="text-center mb-8">
-          <p className="text-[var(--tk-blue)] tk-subheading text-sm tracking-widest mb-1">NEWS</p>
-          <h2 className="text-3xl text-[var(--tk-blue)] tk-heading">Announcements</h2>
+          <p className="text-[#2697ff] tk-subheading text-sm tracking-widest mb-1">NEWS</p>
+          <h2 className="text-3xl text-[#2697ff] tk-heading">Announcements</h2>
           <div className="h-1 w-16 mx-auto tk-accent-gradient rounded-full mt-3" />
         </div>
 
         {editing ? (
           <div className="space-y-4 tk-no-print">
             {announcements.map((a, i) => (
-              <div key={i} className="p-4 border border-[var(--tk-blue)]/20 rounded-lg space-y-2">
+              <div key={i} className="p-4 border border-[#2697ff]/20 rounded-lg space-y-2">
                 <div className="flex items-center gap-2">
                   <Input
                     placeholder="Announcement title"
@@ -59,7 +59,7 @@ export default function NewsletterAnnouncements({ data, onChange, editing }) {
                 />
               </div>
             ))}
-            <Button variant="outline" onClick={addAnnouncement} className="w-full border-dashed border-[var(--tk-blue)]/30">
+            <Button variant="outline" onClick={addAnnouncement} className="w-full border-dashed border-[#2697ff]/30">
               <Plus className="w-4 h-4 mr-2" /> Add Announcement
             </Button>
           </div>
@@ -68,8 +68,8 @@ export default function NewsletterAnnouncements({ data, onChange, editing }) {
             {announcements.length === 0 ? (
               <p className="text-center text-gray-500 tk-body">No announcements this month.</p>
             ) : announcements.map((a, i) => (
-              <div key={i} className="border-l-4 border-[var(--tk-yellow)] pl-5 py-2">
-                <h3 className="text-lg text-[var(--tk-blue)] tk-subheading font-semibold">{a.title}</h3>
+              <div key={i} className="border-l-4 border-[#fffd7e] pl-5 py-2">
+                <h3 className="text-lg text-[#2697ff] tk-subheading font-semibold">{a.title}</h3>
                 <p className="text-gray-700 tk-body mt-1 whitespace-pre-wrap">{a.body}</p>
               </div>
             ))}

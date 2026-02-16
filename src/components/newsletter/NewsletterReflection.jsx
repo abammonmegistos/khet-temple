@@ -23,8 +23,8 @@ export default function NewsletterReflection({ data, onChange, editing }) {
     >
       <div className="max-w-3xl mx-auto">
         <div className="text-center mb-8">
-          <p className="text-[var(--tk-blue)] tk-subheading text-sm tracking-widest mb-1">REFLECTIONS</p>
-          <h2 className="text-3xl text-[var(--tk-blue)] tk-heading">Message from Dr. Stone</h2>
+          <p className="text-[#2697ff] tk-subheading text-sm tracking-widest mb-1">REFLECTIONS</p>
+          <h2 className="text-3xl text-[#2697ff] tk-heading">Message from Dr. Stone</h2>
           <div className="h-1 w-16 mx-auto tk-accent-gradient rounded-full mt-3" />
         </div>
 
@@ -58,7 +58,7 @@ export default function NewsletterReflection({ data, onChange, editing }) {
         ) : (
           <div>
             {data.reflection_title && (
-              <h3 className="text-xl text-[var(--tk-blue)] tk-subheading mb-4 text-center italic">
+              <h3 className="text-xl text-[#2697ff] tk-subheading mb-4 text-center italic">
                 "{data.reflection_title}"
               </h3>
             )}

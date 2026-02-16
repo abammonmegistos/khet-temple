@@ -110,7 +110,7 @@ export default function NewsletterEditor() {
               variant={editing ? "default" : "outline"}
               size="sm"
               onClick={() => setEditing(true)}
-              className={editing ? "bg-[var(--tk-blue)] text-white" : ""}
+              className={editing ? "bg-[#2697ff] text-white" : ""}
             >
               <Edit className="w-4 h-4 mr-1" /> Edit
             </Button>
@@ -118,7 +118,7 @@ export default function NewsletterEditor() {
               variant={!editing ? "default" : "outline"}
               size="sm"
               onClick={() => setEditing(false)}
-              className={!editing ? "bg-[var(--tk-blue)] text-white" : ""}
+              className={!editing ? "bg-[#2697ff] text-white" : ""}
             >
               <Eye className="w-4 h-4 mr-1" /> Preview
             </Button>
@@ -126,7 +126,7 @@ export default function NewsletterEditor() {
               size="sm"
               onClick={() => saveMutation.mutate(formData)}
               disabled={saveMutation.isPending}
-              className="bg-[var(--tk-yellow)] hover:bg-[#e8e670] text-[#1a1a1a]"
+              className="bg-[#fffd7e] hover:bg-[#e8e670] text-[#1a1a1a]"
             >
               <Save className="w-4 h-4 mr-1" /> {saveMutation.isPending ? 'Saving...' : 'Save'}
             </Button>
@@ -168,7 +168,7 @@ export default function NewsletterEditor() {
 
       {/* Footer */}
       <div className="py-8 px-6 tk-gradient text-center">
-        <p className="text-[var(--tk-yellow)] tk-subheading text-sm tracking-widest mb-1">TEMPLE KHET</p>
+        <p className="text-[#fffd7e] tk-subheading text-sm tracking-widest mb-1">TEMPLE KHET</p>
         <p className="text-white/70 tk-body text-sm">The Adept's College of Magicians</p>
         <div className="h-0.5 w-12 mx-auto tk-accent-gradient rounded-full mt-3" />
       </div>

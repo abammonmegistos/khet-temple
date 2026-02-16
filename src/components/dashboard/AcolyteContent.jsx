@@ -55,7 +55,7 @@ export default function AcolyteContent({ user, membership }) {
                   <p className="text-white/70 text-sm">{membership.program} • ID: {membership.student_id}</p>
                 </div>
               </div>
-              <Button asChild className="bg-white text-[var(--tk-blue)] hover:bg-white/90">
+              <Button asChild className="bg-white text-[#2697ff] hover:bg-white/90">
                 <Link to={createPageUrl('StudentPortal')}>
                   <GraduationCap className="w-4 h-4 mr-2" />
                   Open Student Portal
@@ -68,11 +68,11 @@ export default function AcolyteContent({ user, membership }) {
 
       {membership.is_student && membership.student_status === 'applicant' && (
         <div className="mb-6">
-          <Card className="border-[var(--tk-yellow)]/40 bg-[var(--tk-yellow)]/10">
+          <Card className="border-[#fffd7e]/40 bg-[#fffd7e]/10">
             <CardContent className="p-6 flex items-center gap-3">
-              <GraduationCap className="w-6 h-6 text-[var(--tk-blue)]" />
+              <GraduationCap className="w-6 h-6 text-[#2697ff]" />
               <div>
-                <h3 className="font-medium text-[var(--tk-blue)]">Seminary Application Pending</h3>
+                <h3 className="font-medium text-[#2697ff]">Seminary Application Pending</h3>
                 <p className="text-sm text-gray-600">Your application for {membership.program} is under review.</p>
               </div>
             </CardContent>
@@ -82,18 +82,18 @@ export default function AcolyteContent({ user, membership }) {
 
       {!membership.is_student && (
         <div className="mb-6">
-          <Card className="border-[var(--tk-blue)]/20">
+          <Card className="border-[#2697ff]/20">
             <CardContent className="p-6 flex items-center justify-between flex-wrap gap-4">
               <div className="flex items-center gap-3">
-                <GraduationCap className="w-6 h-6 text-[var(--tk-blue)]" />
+                <GraduationCap className="w-6 h-6 text-[#2697ff]" />
                 <div>
-                  <h3 className="font-medium text-[var(--tk-blue)]">College Seminary</h3>
+                  <h3 className="font-medium text-[#2697ff]">College Seminary</h3>
                   <p className="text-sm text-gray-600">Pursue theological and esoteric studies</p>
                 </div>
               </div>
               <Dialog open={applyDialogOpen} onOpenChange={setApplyDialogOpen}>
                 <DialogTrigger asChild>
-                  <Button className="bg-[var(--tk-blue)] hover:bg-[var(--tk-blue-dark)]">
+                  <Button className="bg-[#2697ff] hover:bg-[#1a7de0]">
                     <GraduationCap className="w-4 h-4 mr-2" />
                     Apply for Seminary
                   </Button>
@@ -113,15 +113,15 @@ export default function AcolyteContent({ user, membership }) {
 
       {/* Info Cards */}
       <div className="grid md:grid-cols-3 gap-6 mb-8">
-        <Card className="border-[var(--tk-blue)]/10">
+        <Card className="border-[#2697ff]/10">
           <CardHeader>
             <CardTitle className="text-lg flex items-center gap-2 tk-subheading">
-              <IdCard className="w-5 h-5 text-[var(--tk-yellow)]" />
+              <IdCard className="w-5 h-5 text-[#fffd7e]" />
               Membership ID
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <code className="block bg-[var(--tk-blue)]/5 px-3 py-2 rounded text-sm font-mono mb-3">
+            <code className="block bg-[#2697ff]/5 px-3 py-2 rounded text-sm font-mono mb-3">
               {membership.membership_id || 'Pending approval'}
             </code>
             <p className="text-xs text-gray-500 mb-3 tk-body">
@@ -129,8 +129,8 @@ export default function AcolyteContent({ user, membership }) {
             </p>
             <Badge variant="outline" className={
               user.indoctrination_status === 'completed' 
-                ? 'border-[var(--tk-green)] text-green-700' 
-                : 'border-[var(--tk-yellow)] text-yellow-700'
+                ? 'border-[#bdf0bd] text-green-700' 
+                : 'border-[#fffd7e] text-yellow-700'
             }>
               {user.indoctrination_status === 'completed' ? 'Completed' : 
                user.indoctrination_status === 'in_progress' ? 'In Progress' : 'Not Started'}
@@ -138,17 +138,17 @@ export default function AcolyteContent({ user, membership }) {
           </CardContent>
         </Card>
 
-        <Card className="border-[var(--tk-blue)]/10">
+        <Card className="border-[#2697ff]/10">
           <CardHeader>
             <CardTitle className="text-lg flex items-center gap-2 tk-subheading">
-              <Gift className="w-5 h-5 text-[var(--tk-yellow)]" />
+              <Gift className="w-5 h-5 text-[#fffd7e]" />
               Bazaar Discount
             </CardTitle>
           </CardHeader>
           <CardContent>
             <p className="text-sm text-gray-500 mb-3 tk-body">Your 5% discount code:</p>
             <div className="flex items-center gap-2">
-              <code className="flex-1 bg-[var(--tk-blue)]/5 px-3 py-2 rounded text-sm font-mono">
+              <code className="flex-1 bg-[#2697ff]/5 px-3 py-2 rounded text-sm font-mono">
                 {membership.discount_code}
               </code>
               <Button size="icon" variant="outline" onClick={() => copyToClipboard(membership.discount_code)}>
@@ -161,17 +161,17 @@ export default function AcolyteContent({ user, membership }) {
           </CardContent>
         </Card>
 
-        <Card className="border-[var(--tk-yellow)]/40">
+        <Card className="border-[#fffd7e]/40">
           <CardHeader>
             <CardTitle className="text-lg flex items-center gap-2 tk-subheading">
-              <Heart className="w-5 h-5 text-[var(--tk-yellow)]" />
+              <Heart className="w-5 h-5 text-[#fffd7e]" />
               Monthly Patronage
             </CardTitle>
           </CardHeader>
           <CardContent>
             {membership.patron_tier && membership.patron_tier !== 'none' ? (
               <div>
-                <Badge className="bg-[var(--tk-yellow)]/20 text-[var(--tk-blue)] border-[var(--tk-yellow)]/40 mb-3">
+                <Badge className="bg-[#fffd7e]/20 text-[#2697ff] border-[#fffd7e]/40 mb-3">
                   {membership.patron_tier.charAt(0).toUpperCase() + membership.patron_tier.slice(1)} Patron
                 </Badge>
                 <p className="text-sm text-gray-500 mb-3 tk-body">
@@ -186,7 +186,7 @@ export default function AcolyteContent({ user, membership }) {
                 <p className="text-sm text-gray-500 mb-4 tk-body">
                   Support our mission with a monthly donation and earn special perks
                 </p>
-                <Button className="w-full bg-[var(--tk-yellow)] hover:bg-[#e8e670] text-[#1a1a1a] font-semibold" asChild>
+                <Button className="w-full bg-[#fffd7e] hover:bg-[#e8e670] text-[#1a1a1a] font-semibold" asChild>
                   <Link to={createPageUrl('Patrons')}>Become a Monthly Patron</Link>
                 </Button>
               </div>
@@ -198,11 +198,11 @@ export default function AcolyteContent({ user, membership }) {
       {/* Content Tabs */}
       <Tabs defaultValue="indoctrination" className="space-y-6">
         <TabsList className="bg-white">
-          <TabsTrigger value="indoctrination" className="data-[state=active]:bg-[var(--tk-blue)] data-[state=active]:text-white"><BookOpen className="w-4 h-4 mr-2" />Indoctrination</TabsTrigger>
-          <TabsTrigger value="newsletters" className="data-[state=active]:bg-[var(--tk-blue)] data-[state=active]:text-white"><Mail className="w-4 h-4 mr-2" />Newsletters</TabsTrigger>
-          <TabsTrigger value="rituals" className="data-[state=active]:bg-[var(--tk-blue)] data-[state=active]:text-white"><Sparkles className="w-4 h-4 mr-2" />Rituals</TabsTrigger>
-          <TabsTrigger value="library" className="data-[state=active]:bg-[var(--tk-blue)] data-[state=active]:text-white"><BookOpen className="w-4 h-4 mr-2" />Library</TabsTrigger>
-          <TabsTrigger value="events" className="data-[state=active]:bg-[var(--tk-blue)] data-[state=active]:text-white"><Calendar className="w-4 h-4 mr-2" />Events</TabsTrigger>
+          <TabsTrigger value="indoctrination" className="data-[state=active]:bg-[#2697ff] data-[state=active]:text-white"><BookOpen className="w-4 h-4 mr-2" />Indoctrination</TabsTrigger>
+          <TabsTrigger value="newsletters" className="data-[state=active]:bg-[#2697ff] data-[state=active]:text-white"><Mail className="w-4 h-4 mr-2" />Newsletters</TabsTrigger>
+          <TabsTrigger value="rituals" className="data-[state=active]:bg-[#2697ff] data-[state=active]:text-white"><Sparkles className="w-4 h-4 mr-2" />Rituals</TabsTrigger>
+          <TabsTrigger value="library" className="data-[state=active]:bg-[#2697ff] data-[state=active]:text-white"><BookOpen className="w-4 h-4 mr-2" />Library</TabsTrigger>
+          <TabsTrigger value="events" className="data-[state=active]:bg-[#2697ff] data-[state=active]:text-white"><Calendar className="w-4 h-4 mr-2" />Events</TabsTrigger>
         </TabsList>
 
         <TabsContent value="indoctrination">
@@ -217,9 +217,9 @@ export default function AcolyteContent({ user, membership }) {
               ) : (
                 <div className="space-y-3">
                   {indoctrination.map((doc) => (
-                    <div key={doc.id} className="flex items-center justify-between p-4 border border-[var(--tk-blue)]/10 rounded-lg hover:bg-[var(--tk-blue)]/5 transition-colors">
+                    <div key={doc.id} className="flex items-center justify-between p-4 border border-[#2697ff]/10 rounded-lg hover:bg-[#2697ff]/5 transition-colors">
                       <div>
-                        <h3 className="font-medium text-[var(--tk-blue)] tk-subheading">{doc.title}</h3>
+                        <h3 className="font-medium text-[#2697ff] tk-subheading">{doc.title}</h3>
                         <p className="text-sm text-gray-500 tk-body">{doc.description}</p>
                       </div>
                       <Button variant="outline" onClick={() => window.open(doc.file_url, '_blank')}>
@@ -238,7 +238,7 @@ export default function AcolyteContent({ user, membership }) {
             {newsletters.length === 0 ? (
               <Card><CardContent className="p-8 text-center"><Mail className="w-12 h-12 text-gray-300 mx-auto mb-4" /><p className="text-gray-500 tk-body">No newsletters available yet</p></CardContent></Card>
             ) : newsletters.map((n) => (
-              <Card key={n.id} className="hover:shadow-md transition-shadow"><CardContent className="p-6"><div className="flex items-center justify-between"><div><h3 className="text-[var(--tk-blue)] mb-1 tk-heading">{n.title}</h3><p className="text-sm text-gray-500 tk-body">{n.publish_date}</p></div><Button variant="outline" onClick={() => window.open(n.file_url, '_blank')}><Download className="w-4 h-4 mr-2" />Download</Button></div></CardContent></Card>
+              <Card key={n.id} className="hover:shadow-md transition-shadow"><CardContent className="p-6"><div className="flex items-center justify-between"><div><h3 className="text-[#2697ff] mb-1 tk-heading">{n.title}</h3><p className="text-sm text-gray-500 tk-body">{n.publish_date}</p></div><Button variant="outline" onClick={() => window.open(n.file_url, '_blank')}><Download className="w-4 h-4 mr-2" />Download</Button></div></CardContent></Card>
             ))}
           </div>
         </TabsContent>
@@ -248,7 +248,7 @@ export default function AcolyteContent({ user, membership }) {
             {rituals.length === 0 ? (
               <Card className="md:col-span-2"><CardContent className="p-8 text-center"><Sparkles className="w-12 h-12 text-gray-300 mx-auto mb-4" /><p className="text-gray-500 tk-body">No rituals available yet</p></CardContent></Card>
             ) : rituals.map((r) => (
-              <Card key={r.id} className="hover:shadow-md transition-shadow"><CardContent className="p-6"><div className="flex items-center justify-between"><div className="flex items-center gap-3"><div className="w-10 h-10 bg-[var(--tk-blue)]/10 rounded-lg flex items-center justify-center"><Sparkles className="w-5 h-5 text-[var(--tk-blue)]" /></div><div><h3 className="font-medium text-[var(--tk-blue)] tk-subheading">{r.title}</h3><p className="text-xs text-gray-400">PDF</p></div></div><Button size="sm" variant="outline" onClick={() => window.open(r.file_url, '_blank')}><Download className="w-4 h-4" /></Button></div></CardContent></Card>
+              <Card key={r.id} className="hover:shadow-md transition-shadow"><CardContent className="p-6"><div className="flex items-center justify-between"><div className="flex items-center gap-3"><div className="w-10 h-10 bg-[#2697ff]/10 rounded-lg flex items-center justify-center"><Sparkles className="w-5 h-5 text-[#2697ff]" /></div><div><h3 className="font-medium text-[#2697ff] tk-subheading">{r.title}</h3><p className="text-xs text-gray-400">PDF</p></div></div><Button size="sm" variant="outline" onClick={() => window.open(r.file_url, '_blank')}><Download className="w-4 h-4" /></Button></div></CardContent></Card>
             ))}
           </div>
         </TabsContent>
@@ -258,7 +258,7 @@ export default function AcolyteContent({ user, membership }) {
             {library.length === 0 ? (
               <Card className="md:col-span-2"><CardContent className="p-8 text-center"><BookOpen className="w-12 h-12 text-gray-300 mx-auto mb-4" /><p className="text-gray-500 tk-body">No library documents available yet</p></CardContent></Card>
             ) : library.map((doc) => (
-              <Card key={doc.id} className="hover:shadow-md transition-shadow"><CardContent className="p-6"><div className="flex items-center justify-between"><div className="flex items-center gap-3"><div className="w-10 h-10 bg-[var(--tk-blue)]/10 rounded-lg flex items-center justify-center"><BookOpen className="w-5 h-5 text-[var(--tk-blue)]" /></div><div><h3 className="font-medium text-[var(--tk-blue)] tk-subheading">{doc.title}</h3><p className="text-xs text-gray-400">PDF</p></div></div><Button size="sm" variant="outline" onClick={() => window.open(doc.file_url, '_blank')}><Download className="w-4 h-4" /></Button></div></CardContent></Card>
+              <Card key={doc.id} className="hover:shadow-md transition-shadow"><CardContent className="p-6"><div className="flex items-center justify-between"><div className="flex items-center gap-3"><div className="w-10 h-10 bg-[#2697ff]/10 rounded-lg flex items-center justify-center"><BookOpen className="w-5 h-5 text-[#2697ff]" /></div><div><h3 className="font-medium text-[#2697ff] tk-subheading">{doc.title}</h3><p className="text-xs text-gray-400">PDF</p></div></div><Button size="sm" variant="outline" onClick={() => window.open(doc.file_url, '_blank')}><Download className="w-4 h-4" /></Button></div></CardContent></Card>
             ))}
           </div>
         </TabsContent>
@@ -268,7 +268,7 @@ export default function AcolyteContent({ user, membership }) {
             {events.length === 0 ? (
               <Card><CardContent className="p-8 text-center"><Calendar className="w-12 h-12 text-gray-300 mx-auto mb-4" /><p className="text-gray-500 tk-body">No upcoming events</p></CardContent></Card>
             ) : events.map((event) => (
-              <Card key={event.id} className="hover:shadow-md transition-shadow"><CardContent className="p-6"><div className="flex items-center justify-between"><div><h3 className="text-[var(--tk-blue)] mb-1 tk-heading">{event.title}</h3><p className="text-sm text-gray-500 mb-2 tk-body">{event.description}</p><div className="flex items-center gap-4 text-sm"><span className="flex items-center gap-1"><Calendar className="w-4 h-4" />{new Date(event.event_date).toLocaleDateString()}</span><Badge variant="outline">{event.event_format}</Badge></div></div><Button asChild><Link to={createPageUrl('Events')}>View Details</Link></Button></div></CardContent></Card>
+              <Card key={event.id} className="hover:shadow-md transition-shadow"><CardContent className="p-6"><div className="flex items-center justify-between"><div><h3 className="text-[#2697ff] mb-1 tk-heading">{event.title}</h3><p className="text-sm text-gray-500 mb-2 tk-body">{event.description}</p><div className="flex items-center gap-4 text-sm"><span className="flex items-center gap-1"><Calendar className="w-4 h-4" />{new Date(event.event_date).toLocaleDateString()}</span><Badge variant="outline">{event.event_format}</Badge></div></div><Button asChild><Link to={createPageUrl('Events')}>View Details</Link></Button></div></CardContent></Card>
             ))}
           </div>
         </TabsContent>
