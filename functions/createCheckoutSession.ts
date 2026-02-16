@@ -6,18 +6,20 @@ const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY'));
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
-    const user = await base44.auth.me();
-
-    if (!user) {
-      return Response.json({ error: 'Unauthorized' }, { status: 401 });
-    }
-
     const { priceId, tier } = await req.json();
 
-    // Create Stripe checkout session
     const origin = req.headers.get('origin') || 'https://your-app-url.com';
-    
-    const session = await stripe.checkout.sessions.create({
+
+    // Try to get user info if logged in, but don't require it
+    let userEmail = null;
+    try {
+      const user = await base44.auth.me();
+      userEmail = user?.email || null;
+    } catch (e) {
+      // User not logged in — that's fine for donations
+    }
+
+    const sessionParams = {
       payment_method_types: ['card'],
       line_items: [
         {
@@ -26,14 +28,20 @@ Deno.serve(async (req) => {
         },
       ],
       mode: 'subscription',
-      success_url: `${origin}/MemberDashboard?session_id={CHECKOUT_SESSION_ID}`,
+      success_url: `${origin}/Patrons?success=true`,
       cancel_url: `${origin}/Patrons`,
-      client_reference_id: user.email,
       metadata: {
-        user_email: user.email,
         tier: tier,
       },
-    });
+    };
+
+    if (userEmail) {
+      sessionParams.client_reference_id = userEmail;
+      sessionParams.metadata.user_email = userEmail;
+      sessionParams.customer_email = userEmail;
+    }
+
+    const session = await stripe.checkout.sessions.create(sessionParams);
 
     return Response.json({ url: session.url });
   } catch (error) {
