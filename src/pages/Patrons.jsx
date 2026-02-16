@@ -41,11 +41,14 @@ export default function Patrons() {
         priceId: tier.priceId,
         tier: tier.tier 
       });
-      if (response.data.url) {
+      if (response.data?.url) {
         window.location.href = response.data.url;
+      } else {
+        toast.error('Could not create checkout session');
+        setLoading(null);
       }
     } catch (error) {
-      toast.error('Failed to start checkout');
+      toast.error('Failed to start checkout. Please try again.');
       setLoading(null);
     }
   };
