@@ -26,6 +26,7 @@ import { toast } from 'sonner';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '../utils';
 import ApplicationReview from '../components/admin/ApplicationReview';
+import NewsletterAdminList from '../components/newsletter/NewsletterAdminList';
 
 export default function MagusDashboard() {
   const [user, setUser] = useState(null);
