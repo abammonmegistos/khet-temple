@@ -37,7 +37,7 @@ export default function NewslettersList() {
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="font-serif text-[#2D1B4E] mb-1">{nl.title || `${nl.month} ${nl.year} Newsletter`}</h3>
-                <p className="text-sm text-[#4A4A4A]">{nl.month} {nl.year}</p>
+                <p className="text-sm text-[#4A4A4A]">{nl.month} Lunar Cycle • {nl.year}</p>
               </div>
               <Button variant="outline" asChild>
                 <Link to={createPageUrl(`NewsletterView?id=${nl.id}`)}>
