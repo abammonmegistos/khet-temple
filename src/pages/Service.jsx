@@ -8,6 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { motion } from 'framer-motion';
 import { 
   Calendar, 
@@ -32,6 +33,7 @@ import { format, isFuture } from 'date-fns';
 
 export default function Service() {
   const [email, setEmail] = useState('');
+  const [selectedEvent, setSelectedEvent] = useState(null);
 
   const { data: allEvents = [] } = useQuery({
     queryKey: ['events-service'],
@@ -233,7 +235,10 @@ export default function Service() {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: index * 0.1 }}
                       >
-                        <Card className="border-none shadow-md hover:shadow-lg transition-shadow">
+                        <Card 
+                          className="border-none shadow-md hover:shadow-lg transition-shadow cursor-pointer"
+                          onClick={() => setSelectedEvent(event)}
+                        >
                           <CardContent className="p-6">
                             <div className="flex items-start gap-4">
                               <div className="w-12 h-12 bg-[#2D1B4E] rounded-xl flex items-center justify-center flex-shrink-0">
@@ -310,6 +315,64 @@ export default function Service() {
               )}
             </TabsContent>
           </Tabs>
+
+          {/* Event Detail Dialog */}
+          <Dialog open={!!selectedEvent} onOpenChange={(open) => !open && setSelectedEvent(null)}>
+            <DialogContent className="sm:max-w-lg">
+              {selectedEvent && (() => {
+                const EventIcon = eventTypeIcons[selectedEvent.event_type] || Sparkles;
+                return (
+                  <>
+                    <DialogHeader>
+                      <div className="flex items-center gap-3 mb-2">
+                        <div className="w-10 h-10 bg-[#2D1B4E] rounded-xl flex items-center justify-center">
+                          <EventIcon className="w-5 h-5 text-[#C9A227]" />
+                        </div>
+                        <Badge className="bg-[#C9A227]/10 text-[#C9A227]">{selectedEvent.event_type}</Badge>
+                        <Badge variant="outline">{selectedEvent.event_format}</Badge>
+                      </div>
+                      <DialogTitle className="text-2xl font-serif text-[#2D1B4E]">{selectedEvent.title}</DialogTitle>
+                    </DialogHeader>
+                    <div className="space-y-4 mt-2">
+                      {selectedEvent.image_url && (
+                        <img src={selectedEvent.image_url} alt="" className="w-full h-48 object-cover rounded-lg" />
+                      )}
+                      <div className="grid grid-cols-2 gap-3">
+                        <div className="flex items-center gap-2 text-sm text-[#4A4A4A]">
+                          <Calendar className="w-4 h-4 text-[#C9A227]" />
+                          {format(new Date(selectedEvent.event_date), 'EEEE, MMMM d, yyyy')}
+                        </div>
+                        <div className="flex items-center gap-2 text-sm text-[#4A4A4A]">
+                          <Clock className="w-4 h-4 text-[#C9A227]" />
+                          {format(new Date(selectedEvent.event_date), 'h:mm a')}
+                        </div>
+                      </div>
+                      {selectedEvent.location && (
+                        <div className="flex items-center gap-2 text-sm text-[#4A4A4A]">
+                          <Landmark className="w-4 h-4 text-[#C9A227]" />
+                          {selectedEvent.location}
+                        </div>
+                      )}
+                      {selectedEvent.description && (
+                        <p className="text-[#4A4A4A] leading-relaxed whitespace-pre-wrap">{selectedEvent.description}</p>
+                      )}
+                      {selectedEvent.capacity && (
+                        <p className="text-sm text-[#4A4A4A]/70">Capacity: {selectedEvent.capacity} attendees</p>
+                      )}
+                      {selectedEvent.meeting_link && (
+                        <Button asChild className="w-full bg-[#C9A227] hover:bg-[#B8922A] text-[#2D1B4E]">
+                          <a href={selectedEvent.meeting_link} target="_blank" rel="noopener noreferrer">
+                            <Video className="w-4 h-4 mr-2" />
+                            Join Online
+                          </a>
+                        </Button>
+                      )}
+                    </div>
+                  </>
+                );
+              })()}
+            </DialogContent>
+          </Dialog>
         </div>
       </section>
 
