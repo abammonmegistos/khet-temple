@@ -45,7 +45,7 @@ export default function Service() {
 
   const upcomingEvents = allEvents
     .filter(event => isFuture(new Date(event.event_date)))
-    .slice(0, 4);
+    .sort((a, b) => new Date(a.event_date) - new Date(b.event_date));
 
   const eventTypeIcons = {
     workshop: BookOpen,
