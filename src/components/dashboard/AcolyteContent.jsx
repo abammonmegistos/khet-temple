@@ -9,7 +9,7 @@ import { Link } from 'react-router-dom';
 import { createPageUrl } from '../../utils';
 import { 
   Sparkles, Calendar, Download, Mail, BookOpen, Gift, Copy, Check, 
-  IdCard, Heart, GraduationCap
+  IdCard, Heart, GraduationCap, Skull
 } from 'lucide-react';
 import SeminaryApplicationForm from '../student/SeminaryApplicationForm';
 import NewslettersList from '../newsletter/NewslettersList';
@@ -111,6 +111,43 @@ export default function AcolyteContent({ user, membership }) {
         </div>
       )}
       END HIDDEN UNTIL LAUNCH */}
+
+      {/* Initiation CTA */}
+      {membership.nigredo_status !== 'approved' && (
+        <div className="mb-6">
+          <Card className="border-[#2D1B4E]/20">
+            <CardContent className="p-6 flex items-center justify-between flex-wrap gap-4">
+              <div className="flex items-center gap-3">
+                <Skull className="w-6 h-6 text-[#2D1B4E]" />
+                <div>
+                  <h3 className="font-medium text-[#2D1B4E]">Initiation Cycle</h3>
+                  <p className="text-sm text-[#4A4A4A]">Apply to enter the Nigredo initiation cycle</p>
+                </div>
+              </div>
+              <Button className="bg-[#2D1B4E] hover:bg-[#1E3A5F]" asChild>
+                <Link to={createPageUrl('InitiationApplication')}>
+                  <Skull className="w-4 h-4 mr-2" />
+                  Apply for Initiation
+                </Link>
+              </Button>
+            </CardContent>
+          </Card>
+        </div>
+      )}
+
+      {membership.nigredo_status === 'approved' && (
+        <div className="mb-6">
+          <Card className="bg-gradient-to-r from-[#2D1B4E] to-[#1E3A5F] text-white">
+            <CardContent className="p-6 flex items-center gap-3">
+              <Skull className="w-8 h-8" />
+              <div>
+                <h3 className="font-serif text-lg">Nigredo</h3>
+                <p className="text-white/70 text-sm">You have been initiated into the first stage of the Great Work.</p>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      )}
 
       {/* Info Cards */}
       <div className="grid md:grid-cols-3 gap-6 mb-8">

@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '../utils';
-import { Sparkles, Shield, LogOut, Heart } from 'lucide-react';
+import { Sparkles, Shield, LogOut, Heart, Skull } from 'lucide-react';
 import AcolyteContent from '../components/dashboard/AcolyteContent';
 import MagusContent from '../components/dashboard/MagusContent';
 
@@ -104,16 +104,24 @@ export default function AcolyteDashboard() {
         <div className="max-w-7xl mx-auto">
           <div className="flex items-start justify-between mb-4">
             <div>
-              <Badge className="bg-purple-100 text-purple-800 mb-3">
-                <Sparkles className="w-4 h-4 mr-2" />
-                Acolyte Member
-              </Badge>
-              {membership.patron_tier && membership.patron_tier !== 'none' && (
-                <Badge className="bg-[#C9A227] text-white ml-2">
-                  <Heart className="w-3 h-3 mr-1" />
-                  {membership.patron_tier.charAt(0).toUpperCase() + membership.patron_tier.slice(1)} Patron
+              <div className="flex items-center gap-2 flex-wrap">
+                <Badge className="bg-purple-100 text-purple-800">
+                  <Sparkles className="w-4 h-4 mr-2" />
+                  Acolyte Member
                 </Badge>
-              )}
+                {membership.nigredo_status === 'approved' && (
+                  <Badge className="bg-[#2D1B4E] text-white">
+                    <Skull className="w-3 h-3 mr-1" />
+                    Nigredo
+                  </Badge>
+                )}
+                {membership.patron_tier && membership.patron_tier !== 'none' && (
+                  <Badge className="bg-[#C9A227] text-white">
+                    <Heart className="w-3 h-3 mr-1" />
+                    {membership.patron_tier.charAt(0).toUpperCase() + membership.patron_tier.slice(1)} Patron
+                  </Badge>
+                )}
+              </div>
             </div>
             <Button
               onClick={() => base44.auth.logout()}
