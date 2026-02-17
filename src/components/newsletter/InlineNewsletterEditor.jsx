@@ -262,77 +262,7 @@ export default function InlineNewsletterEditor({ editId, onBack }) {
 
       {/* Two-column sections */}
       <div className="grid md:grid-cols-2 gap-6">
-        {/* Column 1 */}
-        <div className="space-y-6">
-          {/* Reflection */}
-          <Card className="border-none shadow-lg overflow-hidden">
-            <div className="h-1 bg-gradient-to-r from-[#C9A227] via-[#2D1B4E] to-[#C9A227]" />
-            <CardHeader>
-              <CardTitle className="font-serif text-[#2D1B4E] flex items-center gap-2 text-base">
-                <BookOpen className="w-5 h-5 text-[#C9A227]" /> Monthly Reflection
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              {editable ? (
-                <>
-                  <Input placeholder="Reflection title" value={newsletter.reflection_title} onChange={(e) => update('reflection_title', e.target.value)} />
-                  <Input placeholder="Author" value={newsletter.reflection_author} onChange={(e) => update('reflection_author', e.target.value)} />
-                  <Textarea placeholder="Write the monthly reflection..." value={newsletter.reflection_body} onChange={(e) => update('reflection_body', e.target.value)} className="min-h-[150px]" />
-                  <div>
-                    {newsletter.reflection_image_url ? (
-                      <div className="relative">
-                        <img src={newsletter.reflection_image_url} alt="" className="w-full h-32 object-cover rounded-lg" />
-                        <Button size="icon" variant="destructive" className="absolute top-1 right-1 h-6 w-6" onClick={() => update('reflection_image_url', '')}>
-                          <X className="w-3 h-3" />
-                        </Button>
-                      </div>
-                    ) : (
-                      <label className="h-24 border-2 border-dashed border-[#C9A227]/30 rounded-lg flex items-center justify-center cursor-pointer hover:border-[#C9A227] transition-colors">
-                        <ImagePlus className="w-5 h-5 text-[#C9A227]/50 mr-2" />
-                        <span className="text-xs text-[#4A4A4A]">Add image</span>
-                        <input type="file" accept="image/*" className="hidden" onChange={handleReflectionImageUpload} />
-                      </label>
-                    )}
-                  </div>
-                </>
-              ) : (
-                <div>
-                  <h3 className="text-lg font-serif text-[#2D1B4E] mb-1">{newsletter.reflection_title}</h3>
-                  <p className="text-sm text-[#C9A227] italic mb-3">— {newsletter.reflection_author}</p>
-                  {newsletter.reflection_image_url && <img src={newsletter.reflection_image_url} alt="" className="w-full h-32 object-cover rounded-lg mb-3" />}
-                  <div className="text-[#4A4A4A] leading-relaxed whitespace-pre-wrap text-sm">{newsletter.reflection_body}</div>
-                </div>
-              )}
-            </CardContent>
-          </Card>
-
-          {/* Announcements */}
-          <Card className="border-none shadow-lg">
-            <CardHeader className="flex flex-row items-center justify-between">
-              <CardTitle className="font-serif text-[#2D1B4E] flex items-center gap-2 text-base">
-                <Bell className="w-5 h-5 text-[#C9A227]" /> Announcements
-              </CardTitle>
-              {editable && (
-                <Button variant="outline" size="sm" onClick={() => addItem('announcements')}>
-                  <Plus className="w-4 h-4 mr-1" />Add
-                </Button>
-              )}
-            </CardHeader>
-            <CardContent>
-              {newsletter.announcements.length === 0 ? (
-                <p className="text-center text-[#4A4A4A]/60 py-3 italic text-sm">No announcements yet</p>
-              ) : (
-                <div className="space-y-3">
-                  {newsletter.announcements.map((a, i) => (
-                    <NewsletterAnnouncementCard key={i} announcement={a} index={i} editable={editable} onUpdate={(idx, val) => updateItem('announcements', idx, val)} onRemove={(idx) => removeItem('announcements', idx)} />
-                  ))}
-                </div>
-              )}
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Column 2 */}
+        {/* Column 1: Events, Highlights, Announcements */}
         <div className="space-y-6">
           {/* Newsletter Events */}
           <Card className="border-none shadow-lg">
@@ -379,6 +309,75 @@ export default function InlineNewsletterEditor({ editId, onBack }) {
                   {newsletter.highlights.map((h, i) => (
                     <NewsletterHighlightCard key={i} highlight={h} index={i} editable={editable} onUpdate={(idx, val) => updateItem('highlights', idx, val)} onRemove={(idx) => removeItem('highlights', idx)} />
                   ))}
+                </div>
+              )}
+            </CardContent>
+          </Card>
+
+          {/* Announcements */}
+          <Card className="border-none shadow-lg">
+            <CardHeader className="flex flex-row items-center justify-between">
+              <CardTitle className="font-serif text-[#2D1B4E] flex items-center gap-2 text-base">
+                <Bell className="w-5 h-5 text-[#C9A227]" /> Announcements
+              </CardTitle>
+              {editable && (
+                <Button variant="outline" size="sm" onClick={() => addItem('announcements')}>
+                  <Plus className="w-4 h-4 mr-1" />Add
+                </Button>
+              )}
+            </CardHeader>
+            <CardContent>
+              {newsletter.announcements.length === 0 ? (
+                <p className="text-center text-[#4A4A4A]/60 py-3 italic text-sm">No announcements yet</p>
+              ) : (
+                <div className="space-y-3">
+                  {newsletter.announcements.map((a, i) => (
+                    <NewsletterAnnouncementCard key={i} announcement={a} index={i} editable={editable} onUpdate={(idx, val) => updateItem('announcements', idx, val)} onRemove={(idx) => removeItem('announcements', idx)} />
+                  ))}
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Column 2: Reflection */}
+        <div className="space-y-6">
+          <Card className="border-none shadow-lg overflow-hidden">
+            <div className="h-1 bg-gradient-to-r from-[#C9A227] via-[#2D1B4E] to-[#C9A227]" />
+            <CardHeader>
+              <CardTitle className="font-serif text-[#2D1B4E] flex items-center gap-2 text-base">
+                <BookOpen className="w-5 h-5 text-[#C9A227]" /> Monthly Reflection
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              {editable ? (
+                <>
+                  <Input placeholder="Reflection title" value={newsletter.reflection_title} onChange={(e) => update('reflection_title', e.target.value)} />
+                  <Input placeholder="Author" value={newsletter.reflection_author} onChange={(e) => update('reflection_author', e.target.value)} />
+                  <Textarea placeholder="Write the monthly reflection..." value={newsletter.reflection_body} onChange={(e) => update('reflection_body', e.target.value)} className="min-h-[150px]" />
+                  <div>
+                    {newsletter.reflection_image_url ? (
+                      <div className="relative">
+                        <img src={newsletter.reflection_image_url} alt="" className="w-full h-32 object-cover rounded-lg" />
+                        <Button size="icon" variant="destructive" className="absolute top-1 right-1 h-6 w-6" onClick={() => update('reflection_image_url', '')}>
+                          <X className="w-3 h-3" />
+                        </Button>
+                      </div>
+                    ) : (
+                      <label className="h-24 border-2 border-dashed border-[#C9A227]/30 rounded-lg flex items-center justify-center cursor-pointer hover:border-[#C9A227] transition-colors">
+                        <ImagePlus className="w-5 h-5 text-[#C9A227]/50 mr-2" />
+                        <span className="text-xs text-[#4A4A4A]">Add image</span>
+                        <input type="file" accept="image/*" className="hidden" onChange={handleReflectionImageUpload} />
+                      </label>
+                    )}
+                  </div>
+                </>
+              ) : (
+                <div>
+                  <h3 className="text-lg font-serif text-[#2D1B4E] mb-1">{newsletter.reflection_title}</h3>
+                  <p className="text-sm text-[#C9A227] italic mb-3">— {newsletter.reflection_author}</p>
+                  {newsletter.reflection_image_url && <img src={newsletter.reflection_image_url} alt="" className="w-full h-32 object-cover rounded-lg mb-3" />}
+                  <div className="text-[#4A4A4A] leading-relaxed whitespace-pre-wrap text-sm">{newsletter.reflection_body}</div>
                 </div>
               )}
             </CardContent>

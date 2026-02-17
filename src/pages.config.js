@@ -60,11 +60,11 @@ import Home from './pages/Home';
 import LiveGrimoire from './pages/LiveGrimoire';
 import MagusDashboard from './pages/MagusDashboard';
 import MemberDashboard from './pages/MemberDashboard';
+import NewsletterEditor from './pages/NewsletterEditor';
+import NewsletterView from './pages/NewsletterView';
 import Patrons from './pages/Patrons';
 import Service from './pages/Service';
 import StudentPortal from './pages/StudentPortal';
-import NewsletterEditor from './pages/NewsletterEditor';
-import NewsletterView from './pages/NewsletterView';
 import __Layout from './Layout.jsx';
 
 
@@ -82,11 +82,11 @@ export const PAGES = {
     "LiveGrimoire": LiveGrimoire,
     "MagusDashboard": MagusDashboard,
     "MemberDashboard": MemberDashboard,
+    "NewsletterEditor": NewsletterEditor,
+    "NewsletterView": NewsletterView,
     "Patrons": Patrons,
     "Service": Service,
     "StudentPortal": StudentPortal,
-    "NewsletterEditor": NewsletterEditor,
-    "NewsletterView": NewsletterView,
 }
 
 export const pagesConfig = {

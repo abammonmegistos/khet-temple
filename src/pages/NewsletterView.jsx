@@ -104,52 +104,11 @@ export default function NewsletterView() {
 
         {/* Two-column layout on desktop */}
         <div className="grid md:grid-cols-2 gap-8">
-          {/* Column 1 */}
-          <div className="space-y-8">
-          {/* Reflection */}
-          {nl.reflection_body && (
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
-              <Card className="border-none shadow-lg overflow-hidden">
-                <div className="h-1 bg-gradient-to-r from-[#C9A227] via-[#2D1B4E] to-[#C9A227]" />
-                <CardHeader>
-                  <CardTitle className="font-serif text-[#2D1B4E] flex items-center gap-2">
-                    <BookOpen className="w-5 h-5 text-[#C9A227]" />Monthly Reflection
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div>
-                    <h3 className="text-xl font-serif text-[#2D1B4E] mb-1">{nl.reflection_title}</h3>
-                    <p className="text-sm text-[#C9A227] italic mb-4">— {nl.reflection_author}</p>
-                    {nl.reflection_image_url && <img src={nl.reflection_image_url} alt="" className="w-full h-40 object-cover rounded-lg mb-4" />}
-                    <div className="text-[#4A4A4A] leading-relaxed whitespace-pre-wrap">{nl.reflection_body}</div>
-                  </div>
-                </CardContent>
-              </Card>
-            </motion.div>
-          )}
-
-          {/* Announcements */}
-          {announcements.length > 0 && (
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}>
-              <Card className="border-none shadow-lg">
-                <CardHeader>
-                  <CardTitle className="font-serif text-[#2D1B4E] flex items-center gap-2">
-                    <Bell className="w-5 h-5 text-[#C9A227]" />Announcements
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  {announcements.map((a, i) => <NewsletterAnnouncementCard key={i} announcement={a} index={i} editable={false} />)}
-                </CardContent>
-              </Card>
-            </motion.div>
-          )}
-          </div>
-
-          {/* Column 2 */}
+          {/* Column 1: Events, Highlights, Announcements */}
           <div className="space-y-8">
           {/* Events */}
           {events.length > 0 && (
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
               <Card className="border-none shadow-lg">
                 <CardHeader>
                   <CardTitle className="font-serif text-[#2D1B4E] flex items-center gap-2">
@@ -167,7 +126,7 @@ export default function NewsletterView() {
 
           {/* Highlights */}
           {highlights.length > 0 && (
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}>
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}>
               <Card className="border-none shadow-lg">
                 <CardHeader>
                   <CardTitle className="font-serif text-[#2D1B4E] flex items-center gap-2">
@@ -176,6 +135,46 @@ export default function NewsletterView() {
                 </CardHeader>
                 <CardContent className="space-y-4">
                   {highlights.map((h, i) => <NewsletterHighlightCard key={i} highlight={h} index={i} editable={false} />)}
+                </CardContent>
+              </Card>
+            </motion.div>
+          )}
+
+          {/* Announcements */}
+          {announcements.length > 0 && (
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
+              <Card className="border-none shadow-lg">
+                <CardHeader>
+                  <CardTitle className="font-serif text-[#2D1B4E] flex items-center gap-2">
+                    <Bell className="w-5 h-5 text-[#C9A227]" />Announcements
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  {announcements.map((a, i) => <NewsletterAnnouncementCard key={i} announcement={a} index={i} editable={false} />)}
+                </CardContent>
+              </Card>
+            </motion.div>
+          )}
+          </div>
+
+          {/* Column 2: Reflection */}
+          <div className="space-y-8">
+          {nl.reflection_body && (
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}>
+              <Card className="border-none shadow-lg overflow-hidden">
+                <div className="h-1 bg-gradient-to-r from-[#C9A227] via-[#2D1B4E] to-[#C9A227]" />
+                <CardHeader>
+                  <CardTitle className="font-serif text-[#2D1B4E] flex items-center gap-2">
+                    <BookOpen className="w-5 h-5 text-[#C9A227]" />Monthly Reflection
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div>
+                    <h3 className="text-xl font-serif text-[#2D1B4E] mb-1">{nl.reflection_title}</h3>
+                    <p className="text-sm text-[#C9A227] italic mb-4">— {nl.reflection_author}</p>
+                    {nl.reflection_image_url && <img src={nl.reflection_image_url} alt="" className="w-full h-40 object-cover rounded-lg mb-4" />}
+                    <div className="text-[#4A4A4A] leading-relaxed whitespace-pre-wrap">{nl.reflection_body}</div>
+                  </div>
                 </CardContent>
               </Card>
             </motion.div>
