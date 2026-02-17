@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '../utils';
-import { ArrowLeft, Calendar, Bell, Sparkles, BookOpen, Moon } from 'lucide-react';
+import { ArrowLeft, Calendar, Bell, Sparkles, BookOpen, Moon, Clock } from 'lucide-react';
 import NewsletterEventCard from '../components/newsletter/NewsletterEventCard';
 import NewsletterHighlightCard from '../components/newsletter/NewsletterHighlightCard';
 import NewsletterAnnouncementCard from '../components/newsletter/NewsletterAnnouncementCard';
@@ -21,6 +21,11 @@ export default function NewsletterView() {
     queryKey: ['newsletter-view', id],
     queryFn: () => base44.entities.Newsletter.filter({ id }),
     enabled: !!id,
+  });
+
+  const { data: calendarEvents = [] } = useQuery({
+    queryKey: ['calendar-events-view'],
+    queryFn: () => base44.entities.Event.list('event_date'),
   });
 
   const nl = newsletters[0];
@@ -97,7 +102,10 @@ export default function NewsletterView() {
           </motion.div>
         )}
 
-        <div className="space-y-8">
+        {/* Two-column layout on desktop */}
+        <div className="grid md:grid-cols-2 gap-8">
+          {/* Column 1 */}
+          <div className="space-y-8">
           {/* Reflection */}
           {nl.reflection_body && (
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
@@ -109,13 +117,11 @@ export default function NewsletterView() {
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <div className="flex gap-6">
-                    <div className="flex-1">
-                      <h3 className="text-xl font-serif text-[#2D1B4E] mb-1">{nl.reflection_title}</h3>
-                      <p className="text-sm text-[#C9A227] italic mb-4">— {nl.reflection_author}</p>
-                      <div className="text-[#4A4A4A] leading-relaxed whitespace-pre-wrap">{nl.reflection_body}</div>
-                    </div>
-                    {nl.reflection_image_url && <img src={nl.reflection_image_url} alt="" className="w-40 h-40 object-cover rounded-lg flex-shrink-0 hidden md:block" />}
+                  <div>
+                    <h3 className="text-xl font-serif text-[#2D1B4E] mb-1">{nl.reflection_title}</h3>
+                    <p className="text-sm text-[#C9A227] italic mb-4">— {nl.reflection_author}</p>
+                    {nl.reflection_image_url && <img src={nl.reflection_image_url} alt="" className="w-full h-40 object-cover rounded-lg mb-4" />}
+                    <div className="text-[#4A4A4A] leading-relaxed whitespace-pre-wrap">{nl.reflection_body}</div>
                   </div>
                 </CardContent>
               </Card>
@@ -137,7 +143,10 @@ export default function NewsletterView() {
               </Card>
             </motion.div>
           )}
+          </div>
 
+          {/* Column 2 */}
+          <div className="space-y-8">
           {/* Events */}
           {events.length > 0 && (
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
@@ -148,7 +157,7 @@ export default function NewsletterView() {
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <div className="grid md:grid-cols-2 gap-4">
+                  <div className="space-y-4">
                     {events.map((ev, i) => <NewsletterEventCard key={i} event={ev} index={i} editable={false} />)}
                   </div>
                 </CardContent>
@@ -171,23 +180,60 @@ export default function NewsletterView() {
               </Card>
             </motion.div>
           )}
+          </div>
+        </div>
 
-          {/* Calendar Notes */}
-          {nl.calendar_notes && (
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
-              <Card className="border-none shadow-lg">
-                <CardHeader>
-                  <CardTitle className="font-serif text-[#2D1B4E] flex items-center gap-2">
-                    <Calendar className="w-5 h-5 text-[#C9A227]" />Calendar & Schedule
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="text-[#4A4A4A] leading-relaxed whitespace-pre-wrap bg-[#FAF8F5] p-6 rounded-lg">{nl.calendar_notes}</div>
-                </CardContent>
-              </Card>
-            </motion.div>
-          )}
+        {/* Calendar — full width, auto-populated */}
+        <div className="mt-8">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
+            <Card className="border-none shadow-lg">
+              <CardHeader>
+                <CardTitle className="font-serif text-[#2D1B4E] flex items-center gap-2">
+                  <Calendar className="w-5 h-5 text-[#C9A227]" />Calendar & Schedule
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                {calendarEvents.filter(ev => {
+                  const evDate = ev.event_date?.split('T')[0];
+                  return evDate >= (nl.lunar_cycle_start || '') && evDate < (nl.lunar_cycle_end || '9999');
+                }).length > 0 && (
+                  <div className="grid sm:grid-cols-2 gap-3">
+                    {calendarEvents.filter(ev => {
+                      const evDate = ev.event_date?.split('T')[0];
+                      return evDate >= (nl.lunar_cycle_start || '') && evDate < (nl.lunar_cycle_end || '9999');
+                    }).map((ev) => (
+                      <div key={ev.id} className="flex items-center gap-3 p-3 bg-[#FAF8F5] rounded-lg">
+                        <div className="w-10 h-10 bg-[#2D1B4E] rounded-lg flex items-center justify-center flex-shrink-0">
+                          <Calendar className="w-5 h-5 text-[#C9A227]" />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <p className="font-medium text-[#2D1B4E] text-sm">{ev.title}</p>
+                          <p className="text-xs text-[#4A4A4A]">
+                            {new Date(ev.event_date).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}
+                            {' · '}
+                            {new Date(ev.event_date).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}
+                          </p>
+                        </div>
+                        <Badge variant="outline" className="text-[10px] flex-shrink-0">{ev.event_type}</Badge>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                {nl.calendar_notes && (
+                  <div className="text-[#4A4A4A] leading-relaxed whitespace-pre-wrap bg-[#FAF8F5] p-4 rounded-lg text-sm">{nl.calendar_notes}</div>
+                )}
+                {!nl.calendar_notes && calendarEvents.filter(ev => {
+                  const evDate = ev.event_date?.split('T')[0];
+                  return evDate >= (nl.lunar_cycle_start || '') && evDate < (nl.lunar_cycle_end || '9999');
+                }).length === 0 && (
+                  <p className="text-center text-[#4A4A4A]/60 py-4 italic text-sm">No calendar entries for this lunar cycle</p>
+                )}
+              </CardContent>
+            </Card>
+          </motion.div>
+        </div>
 
+        <div className="space-y-8">
           {/* Footer */}
           <div className="text-center py-8">
             <div className="w-16 h-0.5 bg-gradient-to-r from-transparent via-[#C9A227] to-transparent mx-auto mb-4" />
