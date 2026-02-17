@@ -120,14 +120,14 @@ export default function AcolyteContent({ user, membership }) {
               <div className="flex items-center gap-3">
                 <Skull className="w-6 h-6 text-[#2D1B4E]" />
                 <div>
-                  <h3 className="font-medium text-[#2D1B4E]">Initiation Cycle</h3>
+                  <h3 className="font-medium text-[#2D1B4E]">Spring Equinox Initiation</h3>
                   <p className="text-sm text-[#4A4A4A]">Apply to enter the Nigredo initiation cycle</p>
                 </div>
               </div>
               <Button className="bg-[#2D1B4E] hover:bg-[#1E3A5F]" asChild>
                 <Link to={createPageUrl('InitiationApplication')}>
                   <Skull className="w-4 h-4 mr-2" />
-                  Apply for Initiation
+                  Apply for the Spring Equinox Initiation
                 </Link>
               </Button>
             </CardContent>
