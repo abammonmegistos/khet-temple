@@ -270,10 +270,10 @@ export default function NewsletterEditor() {
 
           {/* Two-column layout for sections on desktop */}
           <div className="grid md:grid-cols-2 gap-8">
-          {/* Column 1 */}
+          {/* Column 1: Events, Highlights, Announcements */}
           <div className="space-y-8">
 
-          {/* Reflection / Message */}
+          {/* Upcoming Events */}
           <motion.section initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.1 }}>
             <Card className="border-none shadow-lg overflow-hidden">
               <div className="h-1 bg-gradient-to-r from-[#C9A227] via-[#2D1B4E] to-[#C9A227]" />
@@ -354,11 +354,7 @@ export default function NewsletterEditor() {
             </Card>
           </motion.section>
 
-          </div>
-          {/* Column 2 */}
-          <div className="space-y-8">
-
-          {/* Upcoming Events */}
+          {/* Announcements */}
           <motion.section initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.2 }}>
             <Card className="border-none shadow-lg">
               <CardHeader className="flex flex-row items-center justify-between">
