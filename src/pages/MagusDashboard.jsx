@@ -27,6 +27,7 @@ import { Link } from 'react-router-dom';
 import { createPageUrl } from '../utils';
 import ApplicationReview from '../components/admin/ApplicationReview';
 import NewsletterAdminList from '../components/newsletter/NewsletterAdminList';
+import InlineNewsletterEditor from '../components/newsletter/InlineNewsletterEditor';
 
 export default function MagusDashboard() {
   const [user, setUser] = useState(null);
@@ -38,6 +39,8 @@ export default function MagusDashboard() {
     type: 'newsletter',
     access_level: 'acolyte'
   });
+  const [editingNewsletterId, setEditingNewsletterId] = useState(null);
+  const [showEditor, setShowEditor] = useState(false);
 
   const queryClient = useQueryClient();
 
@@ -176,19 +179,26 @@ export default function MagusDashboard() {
           </TabsContent>
 
           <TabsContent value="newsletters">
-            <div className="mb-6 flex justify-between items-center">
-              <div>
-                <h2 className="text-2xl font-serif text-[#2D1B4E]">Monthly Newsletters</h2>
-                <p className="text-[#4A4A4A] text-sm mt-1">Create and publish monthly newsletters for members</p>
-              </div>
-              <Button className="bg-[#C9A227] hover:bg-[#B8922A] text-white" asChild>
-                <Link to={createPageUrl('NewsletterEditor')}>
-                  <Plus className="w-4 h-4 mr-2" />
-                  Create Newsletter
-                </Link>
-              </Button>
-            </div>
-            <NewsletterAdminList />
+            {showEditor ? (
+              <InlineNewsletterEditor
+                editId={editingNewsletterId}
+                onBack={() => { setShowEditor(false); setEditingNewsletterId(null); }}
+              />
+            ) : (
+              <>
+                <div className="mb-6 flex justify-between items-center">
+                  <div>
+                    <h2 className="text-2xl font-serif text-[#2D1B4E]">Monthly Newsletters</h2>
+                    <p className="text-[#4A4A4A] text-sm mt-1">Create and publish monthly newsletters for members</p>
+                  </div>
+                  <Button className="bg-[#C9A227] hover:bg-[#B8922A] text-white" onClick={() => { setEditingNewsletterId(null); setShowEditor(true); }}>
+                    <Plus className="w-4 h-4 mr-2" />
+                    Create Newsletter
+                  </Button>
+                </div>
+                <NewsletterAdminList onEdit={(id) => { setEditingNewsletterId(id); setShowEditor(true); }} />
+              </>
+            )}
           </TabsContent>
 
           <TabsContent value="documents">
