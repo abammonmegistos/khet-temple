@@ -20,12 +20,14 @@ import {
   Plus,
   Edit,
   Trash2,
-  Users
+  Users,
+  Skull
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '../utils';
 import ApplicationReview from '../components/admin/ApplicationReview';
+import InitiationReview from '../components/admin/InitiationReview';
 import NewsletterAdminList from '../components/newsletter/NewsletterAdminList';
 import InlineNewsletterEditor from '../components/newsletter/InlineNewsletterEditor';
 
@@ -156,6 +158,10 @@ export default function MagusDashboard() {
               <Users className="w-4 h-4 mr-2" />
               Applications
             </TabsTrigger>
+            <TabsTrigger value="initiations">
+              <Skull className="w-4 h-4 mr-2" />
+              Initiations
+            </TabsTrigger>
             <TabsTrigger value="newsletters">
               <Mail className="w-4 h-4 mr-2" />
               Newsletters
@@ -176,6 +182,14 @@ export default function MagusDashboard() {
               <p className="text-[#4A4A4A] text-sm mt-1">Review and approve or deny pending membership applications</p>
             </div>
             <ApplicationReview />
+          </TabsContent>
+
+          <TabsContent value="initiations">
+            <div className="mb-6">
+              <h2 className="text-2xl font-serif text-[#2D1B4E]">Initiation Applications</h2>
+              <p className="text-[#4A4A4A] text-sm mt-1">Review and approve or deny Nigredo initiation applications</p>
+            </div>
+            <InitiationReview />
           </TabsContent>
 
           <TabsContent value="newsletters">
