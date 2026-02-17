@@ -9,7 +9,7 @@ import { Link } from 'react-router-dom';
 import { createPageUrl } from '../../utils';
 import { toast } from 'sonner';
 
-export default function NewsletterAdminList() {
+export default function NewsletterAdminList({ onEdit }) {
   const queryClient = useQueryClient();
 
   const { data: newsletters = [], isLoading } = useQuery({
@@ -56,10 +56,8 @@ export default function NewsletterAdminList() {
                 <p className="text-sm text-[#4A4A4A]">{nl.month} {nl.year}</p>
               </div>
               <div className="flex items-center gap-2">
-                <Button variant="outline" size="sm" asChild>
-                  <Link to={createPageUrl(`NewsletterEditor?id=${nl.id}`)}>
-                    <Edit className="w-4 h-4 mr-1" /> Edit
-                  </Link>
+                <Button variant="outline" size="sm" onClick={() => onEdit?.(nl.id)}>
+                  <Edit className="w-4 h-4 mr-1" /> Edit
                 </Button>
                 <Button variant="destructive" size="icon" className="h-8 w-8" onClick={() => deleteMutation.mutate(nl.id)}>
                   <Trash2 className="w-4 h-4" />
