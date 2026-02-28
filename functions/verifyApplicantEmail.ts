@@ -19,7 +19,12 @@ Deno.serve(async (req) => {
     }
 
     // Update membership to pending (awaiting admin review)
-    const memberships = await base44.asServiceRole.entities.Membership.filter({ user_email: email });
+    // Try exact match first, then case-insensitive fallback
+    let memberships = await base44.asServiceRole.entities.Membership.filter({ user_email: email });
+    if (memberships.length === 0) {
+      const allMemberships = await base44.asServiceRole.entities.Membership.list();
+      memberships = allMemberships.filter(m => m.user_email?.toLowerCase() === email.toLowerCase());
+    }
     if (memberships.length > 0) {
       await base44.asServiceRole.entities.Membership.update(memberships[0].id, {
         status: 'pending',

@@ -29,6 +29,9 @@ export default function AcolyteDashboard() {
   const { data: membership, isLoading: membershipLoading } = useQuery({
     queryKey: ['membership', user?.email],
     queryFn: async () => {
+      const results = await base44.entities.Membership.filter({ user_email: user.email });
+      if (results.length > 0) return results[0];
+      // Fallback: case-insensitive search
       const allMemberships = await base44.entities.Membership.list();
       const match = allMemberships.find(
         m => m.user_email?.toLowerCase() === user.email.toLowerCase()

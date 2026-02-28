@@ -43,10 +43,15 @@ export default function InitiationApplication() {
       }
       setUser(currentUser);
 
-      const allMemberships = await base44.entities.Membership.list();
-      const active = allMemberships.find(
-        m => m.user_email?.toLowerCase() === currentUser.email.toLowerCase() && m.status === 'active'
-      );
+      const results = await base44.entities.Membership.filter({ user_email: currentUser.email });
+      let active = results.find(m => m.status === 'active');
+      if (!active) {
+        // Fallback: case-insensitive search
+        const allMemberships = await base44.entities.Membership.list();
+        active = allMemberships.find(
+          m => m.user_email?.toLowerCase() === currentUser.email.toLowerCase() && m.status === 'active'
+        );
+      }
       setMembership(active || null);
       setLoading(false);
     };

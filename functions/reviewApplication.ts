@@ -33,6 +33,19 @@ Deno.serve(async (req) => {
         start_date: new Date().toISOString().split('T')[0]
       });
 
+      // Also sync key data to the User entity so dashboard lookups are reliable
+      const emailLower = membership.user_email.toLowerCase();
+      const allUsers = await base44.asServiceRole.entities.User.list();
+      const matchedUser = allUsers.find(u => u.email.toLowerCase() === emailLower);
+      if (matchedUser) {
+        const userUpdates = {};
+        if (membership.username) userUpdates.username = membership.username;
+        if (membership.location) userUpdates.location = membership.location;
+        if (membership.magical_practice) userUpdates.magical_practice = membership.magical_practice;
+        userUpdates.membership_id = membershipIdCode;
+        await base44.asServiceRole.entities.User.update(matchedUser.id, userUpdates);
+      }
+
       // Send approval email
       await base44.asServiceRole.integrations.Core.SendEmail({
         to: membership.user_email,
