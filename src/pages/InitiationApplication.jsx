@@ -43,8 +43,10 @@ export default function InitiationApplication() {
       }
       setUser(currentUser);
 
-      const memberships = await base44.entities.Membership.filter({ user_email: currentUser.email });
-      const active = memberships.find(m => m.status === 'active');
+      const allMemberships = await base44.entities.Membership.list();
+      const active = allMemberships.find(
+        m => m.user_email?.toLowerCase() === currentUser.email.toLowerCase() && m.status === 'active'
+      );
       setMembership(active || null);
       setLoading(false);
     };

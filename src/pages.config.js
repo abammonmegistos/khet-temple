@@ -57,6 +57,7 @@ import Discovrse from './pages/Discovrse';
 import EventManager from './pages/EventManager';
 import Events from './pages/Events';
 import Home from './pages/Home';
+import InitiationApplication from './pages/InitiationApplication';
 import LiveGrimoire from './pages/LiveGrimoire';
 import MagusDashboard from './pages/MagusDashboard';
 import MemberDashboard from './pages/MemberDashboard';
@@ -65,7 +66,6 @@ import NewsletterView from './pages/NewsletterView';
 import Patrons from './pages/Patrons';
 import Service from './pages/Service';
 import StudentPortal from './pages/StudentPortal';
-import InitiationApplication from './pages/InitiationApplication';
 import __Layout from './Layout.jsx';
 
 
@@ -80,6 +80,7 @@ export const PAGES = {
     "EventManager": EventManager,
     "Events": Events,
     "Home": Home,
+    "InitiationApplication": InitiationApplication,
     "LiveGrimoire": LiveGrimoire,
     "MagusDashboard": MagusDashboard,
     "MemberDashboard": MemberDashboard,
@@ -88,7 +89,6 @@ export const PAGES = {
     "Patrons": Patrons,
     "Service": Service,
     "StudentPortal": StudentPortal,
-    "InitiationApplication": InitiationApplication,
 }
 
 export const pagesConfig = {
