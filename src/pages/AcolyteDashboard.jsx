@@ -89,7 +89,7 @@ export default function AcolyteDashboard() {
     );
   }
 
-  if (membership.status === 'pending_verification' || membership.status === 'pending') {
+  if (membership.status === 'pending') {
     return (
       <div className="min-h-screen bg-[#FAF8F5] flex items-center justify-center px-6">
         <Card className="max-w-md">
@@ -99,10 +99,7 @@ export default function AcolyteDashboard() {
             </div>
             <h2 className="text-2xl font-serif text-[#2D1B4E] mb-2">Application Under Review</h2>
             <p className="text-[#4A4A4A] mb-6">
-              {membership.status === 'pending_verification' 
-                ? 'Please verify your email to complete your application. Check your inbox for a verification code.'
-                : 'Your membership application is currently under review. You\'ll receive an email once an administrator has made a decision.'
-              }
+              Your email is verified and your membership application is currently under review. You'll receive an email once an administrator has made a decision.
             </p>
             <Button asChild variant="outline" className="border-[#2D1B4E] text-[#2D1B4E]">
               <Link to={createPageUrl('Home')}>Return Home</Link>
