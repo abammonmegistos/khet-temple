@@ -29,14 +29,29 @@ export default function AcolyteDashboard() {
   const { data: membership, isLoading: membershipLoading } = useQuery({
     queryKey: ['membership', user?.email],
     queryFn: async () => {
+      let match = null;
       const results = await base44.entities.Membership.filter({ user_email: user.email });
-      if (results.length > 0) return results[0];
-      // Fallback: case-insensitive search
-      const allMemberships = await base44.entities.Membership.list();
-      const match = allMemberships.find(
-        m => m.user_email?.toLowerCase() === user.email.toLowerCase()
-      );
-      return match || null;
+      if (results.length > 0) {
+        match = results[0];
+      } else {
+        // Fallback: case-insensitive search
+        const allMemberships = await base44.entities.Membership.list();
+        match = allMemberships.find(
+          m => m.user_email?.toLowerCase() === user.email.toLowerCase()
+        ) || null;
+      }
+
+      // Auto-promote: if user is logged in (email verified via Base44 link)
+      // but Membership is still pending_verification, promote to pending
+      if (match && match.status === 'pending_verification') {
+        await base44.entities.Membership.update(match.id, {
+          status: 'pending',
+          email_verified: true
+        });
+        match = { ...match, status: 'pending', email_verified: true };
+      }
+
+      return match;
     },
     enabled: !!user,
   });
