@@ -1,0 +1,120 @@
+import React, { useState } from 'react';
+import { useOutletContext } from 'react-router-dom';
+import { base44 } from '@/api/base44Client';
+import { useQuery } from '@tanstack/react-query';
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import MobileHeader from '../components/mobile/MobileHeader';
+import { BookOpen, Sparkles, FileText, Download, Mail } from 'lucide-react';
+
+const typeConfig = {
+  indoctrination: { icon: BookOpen, label: 'Indoctrination', color: 'bg-blue-100 text-blue-800' },
+  newsletter: { icon: Mail, label: 'Newsletter', color: 'bg-purple-100 text-purple-800' },
+  ritual: { icon: Sparkles, label: 'Ritual', color: 'bg-[#C9A227]/20 text-[#C9A227]' },
+  library: { icon: FileText, label: 'Library', color: 'bg-green-100 text-green-800' },
+};
+
+export default function MobileDocuments() {
+  const { membership } = useOutletContext();
+  const [filter, setFilter] = useState('all');
+
+  const { data: documents = [], isLoading } = useQuery({
+    queryKey: ['mobile-documents'],
+    queryFn: () => base44.entities.Document.filter({ access_level: 'acolyte' }, '-publish_date'),
+    enabled: !!membership && membership.status === 'active',
+  });
+
+  const { data: newsletters = [] } = useQuery({
+    queryKey: ['mobile-newsletters'],
+    queryFn: () => base44.entities.Newsletter.filter({ status: 'published' }, '-published_date'),
+  });
+
+  const filtered = filter === 'all' ? documents : documents.filter(d => d.type === filter);
+
+  const tabs = ['all', 'indoctrination', 'ritual', 'library'];
+
+  return (
+    <>
+      <MobileHeader title="Library" subtitle="Documents & Materials" />
+      
+      <div className="p-4">
+        {/* Filter tabs */}
+        <div className="flex gap-2 overflow-x-auto pb-3 mb-3 no-scrollbar">
+          {tabs.map(t => (
+            <button
+              key={t}
+              onClick={() => setFilter(t)}
+              className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${
+                filter === t
+                  ? 'bg-[#2D1B4E] text-white'
+                  : 'bg-white text-[#4A4A4A] border border-gray-200'
+              }`}
+            >
+              {t === 'all' ? 'All' : t.charAt(0).toUpperCase() + t.slice(1)}
+            </button>
+          ))}
+        </div>
+
+        {/* Documents */}
+        {isLoading ? (
+          <div className="text-center py-12">
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#2D1B4E] mx-auto" />
+          </div>
+        ) : filtered.length === 0 ? (
+          <div className="text-center py-12">
+            <FileText className="w-12 h-12 text-gray-300 mx-auto mb-3" />
+            <p className="text-sm text-[#4A4A4A]">No documents available</p>
+          </div>
+        ) : (
+          <div className="space-y-2">
+            {filtered.map(doc => {
+              const cfg = typeConfig[doc.type] || typeConfig.library;
+              const Icon = cfg.icon;
+              return (
+                <Card key={doc.id}>
+                  <CardContent className="p-3 flex items-center gap-3">
+                    <div className="w-10 h-10 bg-[#2D1B4E]/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                      <Icon className="w-5 h-5 text-[#2D1B4E]" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-medium text-[#2D1B4E] truncate">{doc.title}</p>
+                      <Badge className={`text-[10px] mt-0.5 ${cfg.color}`}>{cfg.label}</Badge>
+                    </div>
+                    <button
+                      onClick={() => window.open(doc.file_url, '_blank')}
+                      className="p-2 text-[#C9A227] hover:bg-[#C9A227]/10 rounded-lg flex-shrink-0"
+                    >
+                      <Download className="w-5 h-5" />
+                    </button>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+        )}
+
+        {/* Newsletters section */}
+        {newsletters.length > 0 && (
+          <div className="mt-6">
+            <h3 className="font-serif text-[#2D1B4E] mb-3">Newsletters</h3>
+            <div className="space-y-2">
+              {newsletters.map(nl => (
+                <Card key={nl.id} className="overflow-hidden">
+                  <div className="h-20 bg-gradient-to-r from-[#2D1B4E] to-[#1E3A5F] flex items-center justify-center relative">
+                    {nl.cover_image_url && (
+                      <img src={nl.cover_image_url} alt="" className="absolute inset-0 w-full h-full object-cover opacity-30" />
+                    )}
+                    <div className="relative text-center">
+                      <p className="text-[#C9A227] text-[10px] tracking-widest uppercase">{nl.month} {nl.year}</p>
+                      <p className="text-white font-serif text-sm">{nl.title}</p>
+                    </div>
+                  </div>
+                </Card>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </>
+  );
+}
