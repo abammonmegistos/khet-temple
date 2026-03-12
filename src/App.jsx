@@ -8,6 +8,14 @@ import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 
+// Mobile app pages
+import MobileLayout from './components/mobile/MobileLayout';
+import MobileApp from './pages/MobileApp';
+import MobileEvents from './pages/MobileEvents';
+import MobileDocuments from './pages/MobileDocuments';
+import MobileTemple from './pages/MobileTemple';
+import MobileNotifications from './pages/MobileNotifications';
+
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
 const MainPage = mainPageKey ? Pages[mainPageKey] : <></>;
@@ -58,6 +66,15 @@ const AuthenticatedApp = () => {
           }
         />
       ))}
+      {/* Mobile App Routes */}
+      <Route element={<MobileLayout />}>
+        <Route path="/MobileApp" element={<MobileApp />} />
+        <Route path="/MobileEvents" element={<MobileEvents />} />
+        <Route path="/MobileDocuments" element={<MobileDocuments />} />
+        <Route path="/MobileTemple" element={<MobileTemple />} />
+        <Route path="/MobileNotifications" element={<MobileNotifications />} />
+      </Route>
+
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );
