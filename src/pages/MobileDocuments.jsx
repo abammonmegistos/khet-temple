@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useOutletContext } from 'react-router-dom';
+import { useOutletContext, Link } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
 import { useQuery } from '@tanstack/react-query';
 import { Card, CardContent } from "@/components/ui/card";
@@ -99,17 +99,19 @@ export default function MobileDocuments() {
             <h3 className="font-serif text-[#2D1B4E] mb-3">Newsletters</h3>
             <div className="space-y-2">
               {newsletters.map(nl => (
-                <Card key={nl.id} className="overflow-hidden">
-                  <div className="h-20 bg-gradient-to-r from-[#2D1B4E] to-[#1E3A5F] flex items-center justify-center relative">
-                    {nl.cover_image_url && (
-                      <img src={nl.cover_image_url} alt="" className="absolute inset-0 w-full h-full object-cover opacity-30" />
-                    )}
-                    <div className="relative text-center">
-                      <p className="text-[#C9A227] text-[10px] tracking-widest uppercase">{nl.month} {nl.year}</p>
-                      <p className="text-white font-serif text-sm">{nl.title}</p>
+                <Link key={nl.id} to={`/NewsletterView?id=${nl.id}`}>
+                  <Card className="overflow-hidden">
+                    <div className="h-20 bg-gradient-to-r from-[#2D1B4E] to-[#1E3A5F] flex items-center justify-center relative">
+                      {nl.cover_image_url && (
+                        <img src={nl.cover_image_url} alt="" className="absolute inset-0 w-full h-full object-cover opacity-30" />
+                      )}
+                      <div className="relative text-center">
+                        <p className="text-[#C9A227] text-[10px] tracking-widest uppercase">{nl.month} {nl.year}</p>
+                        <p className="text-white font-serif text-sm">{nl.title}</p>
+                      </div>
                     </div>
-                  </div>
-                </Card>
+                  </Card>
+                </Link>
               ))}
             </div>
           </div>
