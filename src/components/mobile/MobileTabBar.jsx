@@ -1,0 +1,47 @@
+import React from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { Home, Calendar, FileText, Landmark, Bell } from 'lucide-react';
+
+const tabs = [
+  { path: '/MobileApp', icon: Home, label: 'Home' },
+  { path: '/MobileEvents', icon: Calendar, label: 'Events' },
+  { path: '/MobileDocuments', icon: FileText, label: 'Library' },
+  { path: '/MobileTemple', icon: Landmark, label: 'Temple' },
+  { path: '/MobileNotifications', icon: Bell, label: 'Alerts' },
+];
+
+export default function MobileTabBar({ unreadCount = 0 }) {
+  const location = useLocation();
+
+  return (
+    <nav className="fixed bottom-0 left-0 right-0 z-50 bg-[#2D1B4E] border-t border-[#C9A227]/30 safe-area-bottom">
+      <div className="flex items-center justify-around h-16 px-1">
+        {tabs.map(({ path, icon: Icon, label }) => {
+          const isActive = location.pathname === path;
+          return (
+            <Link
+              key={path}
+              to={path}
+              className={`flex flex-col items-center justify-center flex-1 py-1 relative transition-colors ${
+                isActive ? 'text-[#C9A227]' : 'text-white/50'
+              }`}
+            >
+              {isActive && (
+                <div className="absolute -top-0.5 left-1/2 -translate-x-1/2 w-8 h-0.5 bg-[#C9A227] rounded-full" />
+              )}
+              <div className="relative">
+                <Icon className="w-5 h-5" />
+                {label === 'Alerts' && unreadCount > 0 && (
+                  <span className="absolute -top-1.5 -right-2.5 bg-red-500 text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center">
+                    {unreadCount > 9 ? '9+' : unreadCount}
+                  </span>
+                )}
+              </div>
+              <span className="text-[10px] mt-0.5 font-medium">{label}</span>
+            </Link>
+          );
+        })}
+      </div>
+    </nav>
+  );
+}
