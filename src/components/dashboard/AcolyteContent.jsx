@@ -15,10 +15,13 @@ import SeminaryApplicationForm from '../student/SeminaryApplicationForm';
 import NewslettersList from '../newsletter/NewslettersList';
 import InitiationTab from './InitiationTab';
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
+import EventDetailDialog from '../events/EventDetailDialog';
+import { formatEventDate } from '../utils/formatEventDate';
 
 export default function AcolyteContent({ user, membership }) {
   const [copied, setCopied] = useState(false);
   const [applyDialogOpen, setApplyDialogOpen] = useState(false);
+  const [selectedEvent, setSelectedEvent] = useState(null);
 
   const { data: documents = [] } = useQuery({
     queryKey: ['documents'],
@@ -312,9 +315,36 @@ export default function AcolyteContent({ user, membership }) {
             {events.length === 0 ? (
               <Card><CardContent className="p-8 text-center"><Calendar className="w-12 h-12 text-[#4A4A4A] mx-auto mb-4" /><p className="text-[#4A4A4A]">No upcoming events</p></CardContent></Card>
             ) : events.map((event) => (
-              <Card key={event.id}><CardContent className="p-6"><div className="flex items-center justify-between"><div><h3 className="font-serif text-[#2D1B4E] mb-1">{event.title}</h3><p className="text-sm text-[#4A4A4A] mb-2">{event.description}</p><div className="flex items-center gap-4 text-sm"><span className="flex items-center gap-1"><Calendar className="w-4 h-4" />{new Date(event.event_date).toLocaleDateString()}</span><Badge variant="outline">{event.event_format}</Badge></div></div><Button asChild><Link to={createPageUrl('Events')}>View Details</Link></Button></div></CardContent></Card>
+              <Card key={event.id} className="cursor-pointer hover:shadow-md transition-shadow" onClick={() => setSelectedEvent(event)}>
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h3 className="font-serif text-[#2D1B4E] mb-1">{event.title}</h3>
+                      <p className="text-sm text-[#4A4A4A] mb-2 line-clamp-2">{event.description}</p>
+                      <div className="flex items-center gap-4 text-sm">
+                        <span className="flex items-center gap-1">
+                          <Calendar className="w-4 h-4" />
+                          {formatEventDate(event.event_date, 'MMM d, yyyy')}
+                        </span>
+                        <Badge variant="outline">{event.event_format}</Badge>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
             ))}
           </div>
+          <EventDetailDialog
+            event={selectedEvent}
+            open={!!selectedEvent}
+            onClose={() => setSelectedEvent(null)}
+            isAdmin={false}
+            onEdit={() => {}}
+            hasRSVPd={false}
+            onRSVP={() => {}}
+            onCancelRSVP={() => {}}
+            rsvpLoading={false}
+          />
         </TabsContent>
       </Tabs>
     </div>

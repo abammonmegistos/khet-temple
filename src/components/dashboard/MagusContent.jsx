@@ -17,6 +17,9 @@ import StudentManagement from '../admin/StudentManagement';
 import CanvasSync from '../admin/CanvasSync';
 import SendNotification from '../admin/SendNotification';
 import InitiationAdmin from '../admin/InitiationAdmin';
+import EventDetailDialog from '../events/EventDetailDialog';
+import EventEditDialog from '../events/EventEditDialog';
+import { formatEventDate } from '../utils/formatEventDate';
 
 export default function MagusContent({ user }) {
   const [uploadDialogOpen, setUploadDialogOpen] = useState(false);
@@ -24,6 +27,8 @@ export default function MagusContent({ user }) {
   const [uploadForm, setUploadForm] = useState({
     title: '', description: '', type: 'newsletter', access_level: 'acolyte'
   });
+  const [selectedEvent, setSelectedEvent] = useState(null);
+  const [editingEvent, setEditingEvent] = useState(null);
 
   const queryClient = useQueryClient();
 
@@ -197,16 +202,16 @@ export default function MagusContent({ user }) {
           </div>
           <div className="space-y-3">
             {events.map((event) => (
-              <Card key={event.id}>
+              <Card key={event.id} className="cursor-pointer hover:shadow-md transition-shadow" onClick={() => setSelectedEvent(event)}>
                 <CardContent className="p-4">
                   <div className="flex items-center justify-between">
                     <div>
                       <h3 className="font-medium text-[#2D1B4E] mb-1">{event.title}</h3>
-                      <p className="text-sm text-[#4A4A4A] mb-2">{event.description}</p>
+                      <p className="text-sm text-[#4A4A4A] mb-2 line-clamp-2">{event.description}</p>
                       <div className="flex items-center gap-2">
                         <Badge variant="outline">{event.event_type}</Badge>
                         <Badge variant="outline">{event.event_format}</Badge>
-                        <span className="text-xs text-[#4A4A4A]">{new Date(event.event_date).toLocaleDateString()}</span>
+                        <span className="text-xs text-[#4A4A4A]">{formatEventDate(event.event_date, 'MMM d, yyyy')}</span>
                       </div>
                     </div>
                   </div>
@@ -214,6 +219,22 @@ export default function MagusContent({ user }) {
               </Card>
             ))}
           </div>
+          <EventDetailDialog
+            event={selectedEvent}
+            open={!!selectedEvent}
+            onClose={() => setSelectedEvent(null)}
+            isAdmin={true}
+            onEdit={(evt) => { setSelectedEvent(null); setEditingEvent(evt); }}
+            hasRSVPd={false}
+            onRSVP={() => {}}
+            onCancelRSVP={() => {}}
+            rsvpLoading={false}
+          />
+          <EventEditDialog
+            event={editingEvent}
+            open={!!editingEvent}
+            onClose={() => setEditingEvent(null)}
+          />
         </TabsContent>
 
         <TabsContent value="notifications">
