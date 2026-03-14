@@ -110,15 +110,12 @@ export default function InitiationTab({ membership }) {
                         </div>
                       </div>
                       {event.zoom_link && (
-                        <Button
-                          size="sm"
-                          className="bg-blue-600 hover:bg-blue-700 flex-shrink-0"
-                          onClick={(e) => e.stopPropagation()}
-                          asChild
-                        >
-                          <Video className="w-4 h-4 mr-1" />
-                          Join Zoom
-                        </Button>
+                        <a href={event.zoom_link} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>
+                          <Button size="sm" className="bg-blue-600 hover:bg-blue-700 flex-shrink-0">
+                            <Video className="w-4 h-4 mr-1" />
+                            Join Meeting
+                          </Button>
+                        </a>
                       )}
                     </div>
                     {event.zoom_passcode && (
