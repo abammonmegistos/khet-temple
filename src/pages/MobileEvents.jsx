@@ -11,7 +11,8 @@ import {
   Calendar, Clock, MapPin, Video, Users, CheckCircle, XCircle,
   BookOpen, Sparkles, Landmark
 } from 'lucide-react';
-import { format, isFuture } from 'date-fns';
+import { isFuture } from 'date-fns';
+import { parseEventDate, formatEventDate, formatEventTime, formatEventDateTime } from '../components/utils/formatEventDate';
 
 const eventTypeIcons = {
   workshop: BookOpen, lecture: Sparkles, ritual: Landmark,
@@ -54,7 +55,7 @@ export default function MobileEvents() {
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['mobile-rsvps'] })
   });
 
-  const upcoming = events.filter(e => isFuture(new Date(e.event_date)));
+  const upcoming = events.filter(e => isFuture(parseEventDate(e.event_date)));
   const hasRSVP = (eid) => rsvps.some(r => r.event_id === eid);
   const getRSVP = (eid) => rsvps.find(r => r.event_id === eid);
 
@@ -99,11 +100,11 @@ export default function MobileEvents() {
                     <div className="flex items-center gap-3 mt-1 text-xs text-[#4A4A4A]">
                       <span className="flex items-center gap-1">
                         <Calendar className="w-3 h-3" />
-                        {format(new Date(event.event_date), 'MMM d')}
+                        {formatEventDate(event.event_date, 'MMM d')}
                       </span>
                       <span className="flex items-center gap-1">
                         <Clock className="w-3 h-3" />
-                        {format(new Date(event.event_date), 'h:mm a')}
+                        {formatEventTime(event.event_date)}
                       </span>
                     </div>
                   </div>
@@ -140,11 +141,11 @@ export default function MobileEvents() {
                   <div className="grid grid-cols-2 gap-2 text-sm text-[#4A4A4A]">
                     <div className="flex items-center gap-2">
                       <Calendar className="w-4 h-4 text-[#C9A227]" />
-                      {format(new Date(selected.event_date), 'MMM d, yyyy')}
+                      {formatEventDate(selected.event_date, 'MMM d, yyyy')}
                     </div>
                     <div className="flex items-center gap-2">
                       <Clock className="w-4 h-4 text-[#C9A227]" />
-                      {format(new Date(selected.event_date), 'h:mm a')}
+                      {formatEventTime(selected.event_date)}
                     </div>
                   </div>
                   {selected.location && (

@@ -10,7 +10,8 @@ import {
 } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
-import { isFuture, format } from 'date-fns';
+import { isFuture } from 'date-fns';
+import { parseEventDate, formatEventDateTime } from '../components/utils/formatEventDate';
 
 function useSafeOutletContext() {
   try {
@@ -57,7 +58,7 @@ export default function MobileApp() {
     queryFn: () => base44.entities.Event.list('-event_date', 5),
   });
 
-  const upcomingEvents = events.filter(e => isFuture(new Date(e.event_date)));
+  const upcomingEvents = events.filter(e => isFuture(parseEventDate(e.event_date)));
   const unreadNotifs = notifications?.filter(n => !n.read_by?.includes(user?.email)) || [];
 
   const copyText = (text, key) => {
@@ -201,7 +202,7 @@ export default function MobileApp() {
                       <div className="flex-1 min-w-0">
                         <p className="text-sm font-medium text-[#2D1B4E] truncate">{event.title}</p>
                         <p className="text-xs text-[#4A4A4A]">
-                          {format(new Date(event.event_date), 'MMM d · h:mm a')}
+                          {formatEventDateTime(event.event_date, 'MMM d · h:mm a')}
                         </p>
                       </div>
                       <Badge variant="outline" className="text-[10px] flex-shrink-0">{event.event_format}</Badge>

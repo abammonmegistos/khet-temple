@@ -19,7 +19,8 @@ import {
   BookOpen,
   Church
 } from 'lucide-react';
-import { format, isPast, isFuture } from 'date-fns';
+import { isPast, isFuture } from 'date-fns';
+import { parseEventDate, formatEventDate, formatEventTime } from '../components/utils/formatEventDate';
 
 export default function Events() {
   const [selectedType, setSelectedType] = useState('all');
@@ -90,7 +91,7 @@ export default function Events() {
   const filteredEvents = events.filter(event => {
     const typeMatch = selectedType === 'all' || event.event_type === selectedType;
     const formatMatch = selectedFormat === 'all' || event.event_format === selectedFormat;
-    const isFutureEvent = isFuture(new Date(event.event_date));
+    const isFutureEvent = isFuture(parseEventDate(event.event_date));
     return typeMatch && formatMatch && isFutureEvent;
   });
 
@@ -226,11 +227,11 @@ export default function Events() {
                         <div className="space-y-2 text-sm">
                           <div className="flex items-center gap-2 text-[#4A4A4A]">
                             <Calendar className="w-4 h-4" />
-                            {format(new Date(event.event_date), 'MMMM d, yyyy')}
+                            {formatEventDate(event.event_date, 'MMMM d, yyyy')}
                           </div>
                           <div className="flex items-center gap-2 text-[#4A4A4A]">
                             <Clock className="w-4 h-4" />
-                            {format(new Date(event.event_date), 'h:mm a')}
+                            {formatEventTime(event.event_date)}
                           </div>
                           {event.event_format === 'online' && event.meeting_link && (
                             <div className="flex items-center gap-2 text-[#4A4A4A]">

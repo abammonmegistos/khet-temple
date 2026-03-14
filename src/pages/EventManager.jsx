@@ -10,7 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Calendar, Plus, Pencil, Trash2, Save, X } from 'lucide-react';
-import { format } from 'date-fns';
+import { formatEventDateTime } from '../components/utils/formatEventDate';
 
 export default function EventManager() {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -271,7 +271,7 @@ export default function EventManager() {
                       <div className="flex flex-wrap gap-4 text-sm text-[#4A4A4A]">
                         <span className="flex items-center gap-1">
                           <Calendar className="w-4 h-4" />
-                          {format(new Date(event.event_date), 'MMM d, yyyy h:mm a')}
+                          {formatEventDateTime(event.event_date, 'MMM d, yyyy h:mm a')}
                         </span>
                         {event.location && (
                           <span>📍 {event.location}</span>

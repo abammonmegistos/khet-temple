@@ -10,7 +10,8 @@ import {
   Skull, Calendar, Download, Video, Lock, Clock, 
   FileText, Flame, BookOpen, Eye
 } from 'lucide-react';
-import { format, isPast, isFuture } from 'date-fns';
+import { isPast, isFuture } from 'date-fns';
+import { parseEventDate, formatEventDateTime } from '../components/utils/formatEventDate';
 
 const eventTypeIcons = {
   ritual: Flame,
@@ -42,8 +43,8 @@ export default function MobileInitiation() {
     enabled: !!membership && membership.nigredo_status === 'approved',
   });
 
-  const upcomingEvents = events.filter(e => isFuture(new Date(e.event_date)));
-  const pastEvents = events.filter(e => isPast(new Date(e.event_date)));
+  const upcomingEvents = events.filter(e => isFuture(parseEventDate(e.event_date)));
+  const pastEvents = events.filter(e => isPast(parseEventDate(e.event_date)));
 
   if (!membership || membership.nigredo_status !== 'approved') {
     return (
@@ -112,7 +113,7 @@ export default function MobileInitiation() {
                           <div className="flex items-center gap-2 mt-2 flex-wrap">
                             <Badge variant="outline" className="text-[10px]">
                               <Clock className="w-3 h-3 mr-1" />
-                              {format(new Date(event.event_date), 'EEE, MMM d · h:mm a')}
+                              {formatEventDateTime(event.event_date, 'EEE, MMM d · h:mm a')}
                             </Badge>
                             <Badge className="bg-[#2D1B4E]/10 text-[#2D1B4E] text-[10px]">
                               {event.event_type}
@@ -158,7 +159,7 @@ export default function MobileInitiation() {
                     <div>
                       <p className="text-sm font-medium text-[#2D1B4E]">{event.title}</p>
                       <p className="text-[10px] text-[#4A4A4A]">
-                        {format(new Date(event.event_date), 'MMM d, yyyy · h:mm a')}
+                        {formatEventDateTime(event.event_date, 'MMM d, yyyy · h:mm a')}
                       </p>
                     </div>
                     <Badge variant="outline" className="text-[10px] text-gray-500">Done</Badge>
