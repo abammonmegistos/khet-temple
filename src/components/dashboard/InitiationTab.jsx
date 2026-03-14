@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { base44 } from '@/api/base44Client';
 import { useQuery } from '@tanstack/react-query';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { isPast, isFuture } from 'date-fns';
 import { parseEventDate, formatEventDateTime } from '../utils/formatEventDate';
+import InitiationEventDetailDialog from '../events/InitiationEventDetailDialog';
 
 const eventTypeIcons = {
   ritual: Flame,
@@ -27,6 +28,7 @@ const docTypeLabels = {
 };
 
 export default function InitiationTab({ membership }) {
+  const [selectedEvent, setSelectedEvent] = useState(null);
   const cycle = 'nigredo';
 
   const { data: events = [] } = useQuery({
@@ -84,7 +86,7 @@ export default function InitiationTab({ membership }) {
             {upcomingEvents.map((event) => {
               const Icon = eventTypeIcons[event.event_type] || Calendar;
               return (
-                <Card key={event.id} className="border-l-4 border-l-[#2D1B4E]">
+                <Card key={event.id} className="border-l-4 border-l-[#2D1B4E] cursor-pointer hover:shadow-md transition-shadow" onClick={() => setSelectedEvent(event)}>
                   <CardContent className="p-5">
                     <div className="flex items-start justify-between gap-4">
                       <div className="flex items-start gap-4">
@@ -111,7 +113,7 @@ export default function InitiationTab({ membership }) {
                         <Button
                           size="sm"
                           className="bg-blue-600 hover:bg-blue-700 flex-shrink-0"
-                          onClick={() => window.open(event.zoom_link, '_blank')}
+                          onClick={(e) => { e.stopPropagation(); window.open(event.zoom_link, '_blank'); }}
                         >
                           <Video className="w-4 h-4 mr-1" />
                           Join Zoom
@@ -141,7 +143,7 @@ export default function InitiationTab({ membership }) {
           </h3>
           <div className="space-y-2 opacity-70">
             {pastEvents.map((event) => (
-              <Card key={event.id} className="bg-gray-50">
+              <Card key={event.id} className="bg-gray-50 cursor-pointer hover:shadow-md transition-shadow" onClick={() => setSelectedEvent(event)}>
                 <CardContent className="p-4 flex items-center justify-between">
                   <div>
                     <h4 className="font-medium text-[#2D1B4E] text-sm">{event.title}</h4>
@@ -204,6 +206,12 @@ export default function InitiationTab({ membership }) {
           </div>
         )}
       </div>
+
+      <InitiationEventDetailDialog
+        event={selectedEvent}
+        open={!!selectedEvent}
+        onClose={() => setSelectedEvent(null)}
+      />
     </div>
   );
 }

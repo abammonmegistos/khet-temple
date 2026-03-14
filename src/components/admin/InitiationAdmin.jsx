@@ -13,6 +13,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Calendar, FileText, Plus, Trash2, Video, Skull } from 'lucide-react';
 import { toast } from 'sonner';
 import { format } from 'date-fns';
+import InitiationEventDetailDialog from '../events/InitiationEventDetailDialog';
 
 function EventForm({ onSuccess }) {
   const [form, setForm] = useState({
@@ -143,6 +144,7 @@ function DocumentForm({ onSuccess }) {
 export default function InitiationAdmin() {
   const [eventDialogOpen, setEventDialogOpen] = useState(false);
   const [docDialogOpen, setDocDialogOpen] = useState(false);
+  const [selectedEvent, setSelectedEvent] = useState(null);
   const queryClient = useQueryClient();
 
   const { data: events = [] } = useQuery({
@@ -203,7 +205,7 @@ export default function InitiationAdmin() {
             {events.length === 0 ? (
               <Card><CardContent className="p-8 text-center"><p className="text-[#4A4A4A]">No initiation events yet</p></CardContent></Card>
             ) : events.map((event) => (
-              <Card key={event.id}>
+              <Card key={event.id} className="cursor-pointer hover:shadow-md transition-shadow" onClick={() => setSelectedEvent(event)}>
                 <CardContent className="p-4">
                   <div className="flex items-center justify-between">
                     <div className="flex-1">
@@ -217,7 +219,7 @@ export default function InitiationAdmin() {
                         {event.zoom_link && <Badge className="bg-blue-100 text-blue-700"><Video className="w-3 h-3 mr-1" />Zoom</Badge>}
                       </div>
                     </div>
-                    <Button variant="destructive" size="icon" onClick={() => deleteEventMutation.mutate(event.id)}>
+                    <Button variant="destructive" size="icon" onClick={(e) => { e.stopPropagation(); deleteEventMutation.mutate(event.id); }}>
                       <Trash2 className="w-4 h-4" />
                     </Button>
                   </div>
@@ -267,6 +269,12 @@ export default function InitiationAdmin() {
           </div>
         </TabsContent>
       </Tabs>
+
+      <InitiationEventDetailDialog
+        event={selectedEvent}
+        open={!!selectedEvent}
+        onClose={() => setSelectedEvent(null)}
+      />
     </div>
   );
 }
