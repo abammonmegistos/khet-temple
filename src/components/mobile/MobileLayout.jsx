@@ -56,7 +56,7 @@ export default function MobileLayout() {
   return (
     <div className="min-h-screen bg-[#FAF8F5] pb-20">
       <Outlet context={{ user, membership, notifications, unreadCount }} />
-      <MobileTabBar unreadCount={unreadCount} />
+      <MobileTabBar unreadCount={unreadCount} membership={membership} />
     </div>
   );
 }

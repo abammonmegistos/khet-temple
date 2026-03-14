@@ -1,8 +1,8 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Home, Calendar, FileText, Landmark, Bell } from 'lucide-react';
+import { Home, Calendar, FileText, Landmark, Bell, Skull } from 'lucide-react';
 
-const tabs = [
+const baseTabs = [
   { path: '/MobileApp', icon: Home, label: 'Home' },
   { path: '/MobileEvents', icon: Calendar, label: 'Events' },
   { path: '/MobileDocuments', icon: FileText, label: 'Library' },
@@ -10,7 +10,16 @@ const tabs = [
   { path: '/MobileNotifications', icon: Bell, label: 'Alerts' },
 ];
 
-export default function MobileTabBar({ unreadCount = 0 }) {
+const initiationTab = { path: '/MobileInitiation', icon: Skull, label: 'Initiation' };
+
+export default function MobileTabBar({ unreadCount = 0, membership }) {
+  const tabs = useMemo(() => {
+    if (membership?.nigredo_status === 'approved') {
+      // Insert initiation tab before Alerts
+      return [...baseTabs.slice(0, 4), initiationTab, baseTabs[4]];
+    }
+    return baseTabs;
+  }, [membership?.nigredo_status]);
   const location = useLocation();
 
   return (
