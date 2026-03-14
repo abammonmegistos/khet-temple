@@ -61,11 +61,17 @@ import InitiationApplication from './pages/InitiationApplication';
 import LiveGrimoire from './pages/LiveGrimoire';
 import MagusDashboard from './pages/MagusDashboard';
 import MemberDashboard from './pages/MemberDashboard';
+import MobileApp from './pages/MobileApp';
+import MobileDocuments from './pages/MobileDocuments';
+import MobileEvents from './pages/MobileEvents';
+import MobileNotifications from './pages/MobileNotifications';
+import MobileTemple from './pages/MobileTemple';
 import NewsletterEditor from './pages/NewsletterEditor';
 import NewsletterView from './pages/NewsletterView';
 import Patrons from './pages/Patrons';
 import Service from './pages/Service';
 import StudentPortal from './pages/StudentPortal';
+import MobileInitiation from './pages/MobileInitiation';
 import __Layout from './Layout.jsx';
 
 
@@ -84,11 +90,17 @@ export const PAGES = {
     "LiveGrimoire": LiveGrimoire,
     "MagusDashboard": MagusDashboard,
     "MemberDashboard": MemberDashboard,
+    "MobileApp": MobileApp,
+    "MobileDocuments": MobileDocuments,
+    "MobileEvents": MobileEvents,
+    "MobileNotifications": MobileNotifications,
+    "MobileTemple": MobileTemple,
     "NewsletterEditor": NewsletterEditor,
     "NewsletterView": NewsletterView,
     "Patrons": Patrons,
     "Service": Service,
     "StudentPortal": StudentPortal,
+    "MobileInitiation": MobileInitiation,
 }
 
 export const pagesConfig = {
