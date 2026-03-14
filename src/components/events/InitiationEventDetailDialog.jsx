@@ -57,9 +57,9 @@ export default function InitiationEventDetailDialog({ event, open, onClose, isAd
             <div className="space-y-2">
               <Button
                 className="w-full bg-blue-600 hover:bg-blue-700"
-                onClick={() => window.open(event.zoom_link, '_blank')}
+                onClick={() => (window.top || window).open(event.zoom_link, '_blank')}
               >
-                <Video className="w-4 h-4 mr-2" />Join Zoom Meeting
+                <Video className="w-4 h-4 mr-2" />Join Meeting
               </Button>
               {event.zoom_passcode && (
                 <div className="text-xs text-[#4A4A4A] flex items-center gap-1 justify-center">
