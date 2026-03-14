@@ -113,7 +113,8 @@ export default function InitiationTab({ membership }) {
                         <Button
                           size="sm"
                           className="bg-blue-600 hover:bg-blue-700 flex-shrink-0"
-                          onClick={(e) => { e.stopPropagation(); (window.top || window).open(event.zoom_link, '_blank'); }}
+                          onClick={(e) => e.stopPropagation()}
+                          asChild
                         >
                           <Video className="w-4 h-4 mr-1" />
                           Join Zoom

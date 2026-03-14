@@ -82,12 +82,11 @@ export default function EventDetailDialog({
           )}
 
           {event.meeting_link && (
-            <Button
-              className="w-full bg-[#2D1B4E]"
-              onClick={() => (window.top || window).open(event.meeting_link, '_blank')}
-            >
-              <Video className="w-4 h-4 mr-2" />Join Online
-            </Button>
+            <a href={event.meeting_link} target="_blank" rel="noopener noreferrer" className="block">
+              <Button className="w-full bg-[#2D1B4E]">
+                <Video className="w-4 h-4 mr-2" />Join Online
+              </Button>
+            </a>
           )}
 
           <div className="flex gap-2">
