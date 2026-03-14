@@ -64,6 +64,7 @@ import MemberDashboard from './pages/MemberDashboard';
 import MobileApp from './pages/MobileApp';
 import MobileDocuments from './pages/MobileDocuments';
 import MobileEvents from './pages/MobileEvents';
+import MobileInitiation from './pages/MobileInitiation';
 import MobileNotifications from './pages/MobileNotifications';
 import MobileTemple from './pages/MobileTemple';
 import NewsletterEditor from './pages/NewsletterEditor';
@@ -71,7 +72,6 @@ import NewsletterView from './pages/NewsletterView';
 import Patrons from './pages/Patrons';
 import Service from './pages/Service';
 import StudentPortal from './pages/StudentPortal';
-import MobileInitiation from './pages/MobileInitiation';
 import __Layout from './Layout.jsx';
 
 
@@ -93,6 +93,7 @@ export const PAGES = {
     "MobileApp": MobileApp,
     "MobileDocuments": MobileDocuments,
     "MobileEvents": MobileEvents,
+    "MobileInitiation": MobileInitiation,
     "MobileNotifications": MobileNotifications,
     "MobileTemple": MobileTemple,
     "NewsletterEditor": NewsletterEditor,
@@ -100,7 +101,6 @@ export const PAGES = {
     "Patrons": Patrons,
     "Service": Service,
     "StudentPortal": StudentPortal,
-    "MobileInitiation": MobileInitiation,
 }
 
 export const pagesConfig = {

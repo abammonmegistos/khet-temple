@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useOutletContext, Link } from 'react-router-dom';
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -12,8 +12,44 @@ import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { isFuture, format } from 'date-fns';
 
+function useSafeOutletContext() {
+  try {
+    return useOutletContext();
+  } catch {
+    return null;
+  }
+}
+
 export default function MobileApp() {
-  const { user, membership, notifications } = useOutletContext();
+  const outletContext = useSafeOutletContext();
+  const [selfUser, setSelfUser] = useState(null);
+
+  useEffect(() => {
+    if (!outletContext) {
+      base44.auth.me().then(u => setSelfUser(u)).catch(() => {});
+    }
+  }, [outletContext]);
+
+  const user = outletContext?.user || selfUser;
+
+  const { data: selfMembership } = useQuery({
+    queryKey: ['mobile-membership-self', user?.email],
+    queryFn: async () => {
+      const results = await base44.entities.Membership.filter({ user_email: user.email });
+      return results.length > 0 ? results[0] : null;
+    },
+    enabled: !!user && !outletContext,
+  });
+
+  const { data: selfNotifications = [] } = useQuery({
+    queryKey: ['mobile-notifs-self'],
+    queryFn: () => base44.entities.Notification.list('-created_date', 50),
+    enabled: !!user && !outletContext,
+  });
+
+  const membership = outletContext?.membership || selfMembership;
+  const notifications = outletContext?.notifications || selfNotifications;
+
   const [copied, setCopied] = useState(null);
 
   const { data: events = [] } = useQuery({
