@@ -10,12 +10,13 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
-import { Calendar, BookOpen, Plus, Trash2, Users, GraduationCap, RefreshCw, Bell } from 'lucide-react';
+import { Calendar, BookOpen, Plus, Trash2, Users, GraduationCap, RefreshCw, Bell, Skull } from 'lucide-react';
 import { toast } from 'sonner';
 import ApplicationReview from '../admin/ApplicationReview';
 import StudentManagement from '../admin/StudentManagement';
 import CanvasSync from '../admin/CanvasSync';
 import SendNotification from '../admin/SendNotification';
+import InitiationAdmin from '../admin/InitiationAdmin';
 
 export default function MagusContent({ user }) {
   const [uploadDialogOpen, setUploadDialogOpen] = useState(false);
@@ -84,6 +85,7 @@ export default function MagusContent({ user }) {
           <TabsTrigger value="documents"><BookOpen className="w-4 h-4 mr-2" />Documents</TabsTrigger>
           <TabsTrigger value="events"><Calendar className="w-4 h-4 mr-2" />Events</TabsTrigger>
           <TabsTrigger value="notifications"><Bell className="w-4 h-4 mr-2" />Notifications</TabsTrigger>
+          <TabsTrigger value="initiation"><Skull className="w-4 h-4 mr-2" />Initiation</TabsTrigger>
         </TabsList>
 
         <TabsContent value="applications">
@@ -222,6 +224,10 @@ export default function MagusContent({ user }) {
           <div className="max-w-lg">
             <SendNotification />
           </div>
+        </TabsContent>
+
+        <TabsContent value="initiation">
+          <InitiationAdmin />
         </TabsContent>
       </Tabs>
     </div>

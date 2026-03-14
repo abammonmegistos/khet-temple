@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import SeminaryApplicationForm from '../student/SeminaryApplicationForm';
 import NewslettersList from '../newsletter/NewslettersList';
+import InitiationTab from './InitiationTab';
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 
 export default function AcolyteContent({ user, membership }) {
@@ -234,14 +235,25 @@ export default function AcolyteContent({ user, membership }) {
       </div>
 
       {/* Content Tabs */}
-      <Tabs defaultValue="indoctrination" className="space-y-6">
-        <TabsList className="bg-white">
+      <Tabs defaultValue={membership.nigredo_status === 'approved' ? 'initiation' : 'indoctrination'} className="space-y-6">
+        <TabsList className="bg-white flex-wrap h-auto gap-1">
+          {membership.nigredo_status === 'approved' && (
+            <TabsTrigger value="initiation" className="data-[state=active]:bg-[#2D1B4E] data-[state=active]:text-white">
+              <Skull className="w-4 h-4 mr-2" />Initiation
+            </TabsTrigger>
+          )}
           <TabsTrigger value="indoctrination"><BookOpen className="w-4 h-4 mr-2" />Indoctrination</TabsTrigger>
           <TabsTrigger value="newsletters"><Mail className="w-4 h-4 mr-2" />Newsletters</TabsTrigger>
           <TabsTrigger value="rituals"><Sparkles className="w-4 h-4 mr-2" />Rituals</TabsTrigger>
           <TabsTrigger value="library"><BookOpen className="w-4 h-4 mr-2" />Library</TabsTrigger>
           <TabsTrigger value="events"><Calendar className="w-4 h-4 mr-2" />Events</TabsTrigger>
         </TabsList>
+
+        {membership.nigredo_status === 'approved' && (
+          <TabsContent value="initiation">
+            <InitiationTab membership={membership} />
+          </TabsContent>
+        )}
 
         <TabsContent value="indoctrination">
           <Card>
