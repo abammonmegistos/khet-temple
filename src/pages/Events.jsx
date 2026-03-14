@@ -21,11 +21,15 @@ import {
 } from 'lucide-react';
 import { isPast, isFuture } from 'date-fns';
 import { parseEventDate, formatEventDate, formatEventTime } from '../components/utils/formatEventDate';
+import EventDetailDialog from '../components/events/EventDetailDialog';
+import EventEditDialog from '../components/events/EventEditDialog';
 
 export default function Events() {
   const [selectedType, setSelectedType] = useState('all');
   const [selectedFormat, setSelectedFormat] = useState('all');
   const [currentUser, setCurrentUser] = useState(null);
+  const [selectedEvent, setSelectedEvent] = useState(null);
+  const [editingEvent, setEditingEvent] = useState(null);
   const queryClient = useQueryClient();
 
   useEffect(() => {
@@ -195,7 +199,7 @@ export default function Events() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: index * 0.1 }}
                   >
-                    <Card className="h-full hover:shadow-lg transition-shadow">
+                    <Card className="h-full hover:shadow-lg transition-shadow cursor-pointer" onClick={() => setSelectedEvent(event)}>
                       {event.image_url && (
                         <div 
                           className="h-48 bg-cover bg-center rounded-t-xl"
@@ -257,7 +261,7 @@ export default function Events() {
                           <Button
                             variant="outline"
                             className="w-full border-red-300 text-red-600 hover:bg-red-50"
-                            onClick={() => handleCancelRSVP(event.id)}
+                            onClick={(e) => { e.stopPropagation(); handleCancelRSVP(event.id); }}
                             disabled={cancelRSVPMutation.isPending}
                           >
                             <XCircle className="w-4 h-4 mr-2" />
@@ -266,7 +270,7 @@ export default function Events() {
                         ) : (
                           <Button
                             className="w-full bg-[#C9A227] hover:bg-[#B8922A] text-[#2D1B4E]"
-                            onClick={() => handleRSVP(event.id)}
+                            onClick={(e) => { e.stopPropagation(); handleRSVP(event.id); }}
                             disabled={createRSVPMutation.isPending}
                           >
                             <CheckCircle className="w-4 h-4 mr-2" />
@@ -282,6 +286,24 @@ export default function Events() {
           )}
         </div>
       </section>
+
+      <EventDetailDialog
+        event={selectedEvent}
+        open={!!selectedEvent}
+        onClose={() => setSelectedEvent(null)}
+        isAdmin={currentUser?.role === 'admin'}
+        onEdit={(evt) => { setSelectedEvent(null); setEditingEvent(evt); }}
+        hasRSVPd={selectedEvent ? hasRSVPd(selectedEvent.id) : false}
+        onRSVP={(id) => { handleRSVP(id); setSelectedEvent(null); }}
+        onCancelRSVP={(id) => { handleCancelRSVP(id); setSelectedEvent(null); }}
+        rsvpLoading={createRSVPMutation.isPending || cancelRSVPMutation.isPending}
+      />
+
+      <EventEditDialog
+        event={editingEvent}
+        open={!!editingEvent}
+        onClose={() => setEditingEvent(null)}
+      />
     </div>
   );
 }
