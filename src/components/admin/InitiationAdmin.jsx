@@ -14,6 +14,7 @@ import { Calendar, FileText, Plus, Trash2, Video, Skull } from 'lucide-react';
 import { toast } from 'sonner';
 import { format } from 'date-fns';
 import InitiationEventDetailDialog from '../events/InitiationEventDetailDialog';
+import InitiationEventEditDialog from '../events/InitiationEventEditDialog';
 
 function EventForm({ onSuccess }) {
   const [form, setForm] = useState({
@@ -145,6 +146,7 @@ export default function InitiationAdmin() {
   const [eventDialogOpen, setEventDialogOpen] = useState(false);
   const [docDialogOpen, setDocDialogOpen] = useState(false);
   const [selectedEvent, setSelectedEvent] = useState(null);
+  const [editingEvent, setEditingEvent] = useState(null);
   const queryClient = useQueryClient();
 
   const { data: events = [] } = useQuery({
@@ -274,6 +276,13 @@ export default function InitiationAdmin() {
         event={selectedEvent}
         open={!!selectedEvent}
         onClose={() => setSelectedEvent(null)}
+        isAdmin={true}
+        onEdit={(evt) => { setSelectedEvent(null); setEditingEvent(evt); }}
+      />
+      <InitiationEventEditDialog
+        event={editingEvent}
+        open={!!editingEvent}
+        onClose={() => setEditingEvent(null)}
       />
     </div>
   );

@@ -2,7 +2,7 @@ import React from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Calendar, Clock, Video, Lock, Flame, BookOpen, Eye, Skull } from 'lucide-react';
+import { Calendar, Clock, Video, Lock, Flame, BookOpen, Eye, Skull, Pencil } from 'lucide-react';
 import { formatEventDateTime } from '../utils/formatEventDate';
 
 const eventTypeIcons = {
@@ -20,7 +20,7 @@ const cycleColors = {
   rubedo: 'bg-red-100 text-red-800'
 };
 
-export default function InitiationEventDetailDialog({ event, open, onClose }) {
+export default function InitiationEventDetailDialog({ event, open, onClose, isAdmin, onEdit }) {
   if (!event) return null;
   const Icon = eventTypeIcons[event.event_type] || Calendar;
 
@@ -68,6 +68,12 @@ export default function InitiationEventDetailDialog({ event, open, onClose }) {
                 </div>
               )}
             </div>
+          )}
+
+          {isAdmin && onEdit && (
+            <Button variant="outline" className="w-full" onClick={() => onEdit(event)}>
+              <Pencil className="w-4 h-4 mr-2" />Edit Event
+            </Button>
           )}
         </div>
       </DialogContent>
