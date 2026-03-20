@@ -10,13 +10,14 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
-import { Calendar, BookOpen, Plus, Trash2, Users, GraduationCap, RefreshCw, Bell, Skull } from 'lucide-react';
+import { Calendar, BookOpen, Plus, Trash2, Users, GraduationCap, RefreshCw, Bell, Skull, UserCircle } from 'lucide-react';
 import { toast } from 'sonner';
 import ApplicationReview from '../admin/ApplicationReview';
 import StudentManagement from '../admin/StudentManagement';
 import CanvasSync from '../admin/CanvasSync';
 import SendNotification from '../admin/SendNotification';
 import InitiationAdmin from '../admin/InitiationAdmin';
+import MemberProfiles from '../admin/MemberProfiles';
 import EventDetailDialog from '../events/EventDetailDialog';
 import EventEditDialog from '../events/EventEditDialog';
 import { formatEventDate } from '../utils/formatEventDate';
@@ -84,6 +85,7 @@ export default function MagusContent({ user }) {
     <div>
       <Tabs defaultValue="applications" className="space-y-6">
         <TabsList className="bg-white">
+          <TabsTrigger value="profiles"><UserCircle className="w-4 h-4 mr-2" />Profiles</TabsTrigger>
           <TabsTrigger value="applications"><Users className="w-4 h-4 mr-2" />Applications</TabsTrigger>
           <TabsTrigger value="students"><GraduationCap className="w-4 h-4 mr-2" />Students</TabsTrigger>
           <TabsTrigger value="canvas"><RefreshCw className="w-4 h-4 mr-2" />Canvas Sync</TabsTrigger>
@@ -92,6 +94,10 @@ export default function MagusContent({ user }) {
           <TabsTrigger value="notifications"><Bell className="w-4 h-4 mr-2" />Notifications</TabsTrigger>
           <TabsTrigger value="initiation"><Skull className="w-4 h-4 mr-2" />Initiation</TabsTrigger>
         </TabsList>
+
+        <TabsContent value="profiles">
+          <MemberProfiles />
+        </TabsContent>
 
         <TabsContent value="applications">
           <div className="mb-6">
