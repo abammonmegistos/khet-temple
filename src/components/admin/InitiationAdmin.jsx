@@ -10,11 +10,12 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Calendar, FileText, Plus, Trash2, Video, Skull } from 'lucide-react';
+import { Calendar, FileText, Plus, Trash2, Video, Skull, Pencil } from 'lucide-react';
 import { toast } from 'sonner';
 import { format } from 'date-fns';
 import InitiationEventDetailDialog from '../events/InitiationEventDetailDialog';
 import InitiationEventEditDialog from '../events/InitiationEventEditDialog';
+import InitiationDocEditDialog from './InitiationDocEditDialog';
 
 function EventForm({ onSuccess }) {
   const [form, setForm] = useState({
@@ -147,6 +148,7 @@ export default function InitiationAdmin() {
   const [docDialogOpen, setDocDialogOpen] = useState(false);
   const [selectedEvent, setSelectedEvent] = useState(null);
   const [editingEvent, setEditingEvent] = useState(null);
+  const [editingDoc, setEditingDoc] = useState(null);
   const queryClient = useQueryClient();
 
   const { data: events = [] } = useQuery({
@@ -260,6 +262,9 @@ export default function InitiationAdmin() {
                     </div>
                     <div className="flex items-center gap-2">
                       <Button variant="outline" size="sm" onClick={() => window.open(doc.file_url, '_blank')}>View</Button>
+                      <Button variant="outline" size="icon" onClick={() => setEditingDoc(doc)}>
+                        <Pencil className="w-4 h-4" />
+                      </Button>
                       <Button variant="destructive" size="icon" onClick={() => deleteDocMutation.mutate(doc.id)}>
                         <Trash2 className="w-4 h-4" />
                       </Button>
@@ -283,6 +288,11 @@ export default function InitiationAdmin() {
         event={editingEvent}
         open={!!editingEvent}
         onClose={() => setEditingEvent(null)}
+      />
+      <InitiationDocEditDialog
+        doc={editingDoc}
+        open={!!editingDoc}
+        onClose={() => setEditingDoc(null)}
       />
     </div>
   );
