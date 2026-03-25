@@ -225,7 +225,7 @@ export default function AcolyteContent({ user, membership }) {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-sm text-[#4A4A4A] mb-3">Your 5% discount code:</p>
+            <p className="text-sm text-[#4A4A4A] mb-3">Your {membership.patron_tier === 'magus' ? '20%' : '5%'} discount code:</p>
             <div className="flex items-center gap-2">
               <code className="flex-1 bg-[#2D1B4E]/5 px-3 py-2 rounded text-sm font-mono">
                 {membership.discount_code}
