@@ -9,7 +9,7 @@ import { Link } from 'react-router-dom';
 import { createPageUrl } from '../../utils';
 import { 
   Sparkles, Calendar, Download, Mail, BookOpen, Gift, Copy, Check, 
-  IdCard, Heart, GraduationCap, Skull
+  IdCard, Heart, GraduationCap, Skull, Crown
 } from 'lucide-react';
 import SeminaryApplicationForm from '../student/SeminaryApplicationForm';
 import NewslettersList from '../newsletter/NewslettersList';
@@ -20,6 +20,7 @@ import { formatEventDate } from '../utils/formatEventDate';
 
 export default function AcolyteContent({ user, membership }) {
   const [copied, setCopied] = useState(false);
+  const [promoCopied, setPromoCopied] = useState(false);
   const [applyDialogOpen, setApplyDialogOpen] = useState(false);
   const [selectedEvent, setSelectedEvent] = useState(null);
 
@@ -46,8 +47,44 @@ export default function AcolyteContent({ user, membership }) {
   const library = documents.filter(d => d.type === 'library');
   const indoctrination = documents.filter(d => d.type === 'indoctrination');
 
+  const copyPromoCode = () => {
+    navigator.clipboard.writeText('OSIRIANPRO');
+    setPromoCopied(true);
+    setTimeout(() => setPromoCopied(false), 2000);
+  };
+
   return (
     <div>
+      {/* LiveGrimoire Promo for Magus Patrons */}
+      {membership.patron_tier === 'magus' && (
+        <div className="mb-6">
+          <Card className="bg-gradient-to-r from-[#C9A227] to-[#8B6914] text-white overflow-hidden">
+            <CardContent className="p-6 relative">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2" />
+              <div className="relative flex items-center justify-between flex-wrap gap-4">
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 bg-white/15 rounded-xl flex items-center justify-center">
+                    <Crown className="w-7 h-7" />
+                  </div>
+                  <div>
+                    <h3 className="font-serif text-lg">LiveGrimoire Premium — Free for Magus Patrons</h3>
+                    <p className="text-white/80 text-sm mt-0.5">As a Magus-tier patron, you receive a free premium subscription to LiveGrimoire.</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <code className="bg-white/20 backdrop-blur px-4 py-2 rounded-lg text-sm font-mono tracking-wider">
+                    OSIRIANPRO
+                  </code>
+                  <Button size="icon" variant="ghost" className="text-white hover:bg-white/20" onClick={copyPromoCode}>
+                    {promoCopied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                  </Button>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      )}
+
       {/* Seminary / Student Portal — HIDDEN UNTIL LAUNCH
       {membership.is_student && membership.student_status === 'active' && (
         <div className="mb-6">
