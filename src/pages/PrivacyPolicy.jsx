@@ -87,7 +87,7 @@ export default function PrivacyPolicy() {
             <h2>Contact</h2>
             <p>
               For privacy questions or data deletion requests, contact us at{' '}
-              <a href="mailto:info@adeptscollege.org">info@adeptscollege.org</a>.
+              <a href="mailto:contact@collegeofmagicians.org">contact@collegeofmagicians.org</a>.
             </p>
           </CardContent>
         </Card>
