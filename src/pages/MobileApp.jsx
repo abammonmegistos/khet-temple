@@ -49,7 +49,7 @@ export default function MobileApp() {
     }
 
     if (!membership) {
-      navigate('/AcolyteApplication', { replace: true });
+      navigate('/MobileAcolyteApplication', { replace: true });
       return null;
     }
     if (membership.status === 'active') {
@@ -91,7 +91,7 @@ export default function MobileApp() {
             <div className="flex-1 h-px bg-gray-200" />
           </div>
           <button
-            onClick={() => base44.auth.redirectToLogin('/AcolyteApplication')}
+            onClick={() => base44.auth.redirectToLogin('/MobileAcolyteApplication')}
             className="text-[var(--primary-blue)] hover:text-[var(--primary-blue)]/80 text-sm transition-colors"
           >
             Create Account &amp; Apply for Membership
