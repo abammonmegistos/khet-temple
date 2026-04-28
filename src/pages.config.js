@@ -50,6 +50,8 @@
 import About from './pages/About';
 import AcolyteApplication from './pages/AcolyteApplication';
 import AcolyteDashboard from './pages/AcolyteDashboard';
+import ApplicationPending from './pages/ApplicationPending';
+import PrivacyPolicy from './pages/PrivacyPolicy';
 import Bazaar from './pages/Bazaar';
 import Clergy from './pages/Clergy';
 import Contact from './pages/Contact';
@@ -73,6 +75,8 @@ export const PAGES = {
     "About": About,
     "AcolyteApplication": AcolyteApplication,
     "AcolyteDashboard": AcolyteDashboard,
+    "ApplicationPending": ApplicationPending,
+    "PrivacyPolicy": PrivacyPolicy,
     "Bazaar": Bazaar,
     "Clergy": Clergy,
     "Contact": Contact,

@@ -3,7 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
 import { useQuery } from '@tanstack/react-query';
 import { Button } from "@/components/ui/button";
-import { Sparkles, Clock, LogIn } from 'lucide-react';
+import { LogIn } from 'lucide-react';
 
 export default function MobileApp() {
   const [authChecked, setAuthChecked] = useState(false);
@@ -48,37 +48,16 @@ export default function MobileApp() {
       );
     }
 
-    if (membership && membership.status === 'active') {
+    if (!membership) {
+      navigate('/AcolyteApplication', { replace: true });
+      return null;
+    }
+    if (membership.status === 'active') {
       navigate('/MobileDashboard', { replace: true });
       return null;
     }
-
-    return (
-      <div className="min-h-screen bg-[var(--mobile-bg)] flex flex-col items-center justify-center px-8">
-        <img 
-          src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6982a7e7e105946213d1eef2/4d6abf4ab_college_seal.png"
-          alt="Temple Khet"
-          className="w-20 h-20 mb-6"
-        />
-        <Clock className="w-12 h-12 text-[#d4a044] mb-4" />
-        <h2 className="text-[var(--text-dark)] font-serif text-2xl text-center mb-3">
-          Application Under Review
-        </h2>
-        <p className="text-[var(--text-light)] text-sm text-center max-w-xs leading-relaxed mb-2">
-          Your membership application is being reviewed by Temple staff. You will receive an email once your application has been accepted.
-        </p>
-        <p className="text-[var(--text-light)]/50 text-xs text-center mb-8">
-          Logged in as {user.email}
-        </p>
-        <Button 
-          variant="outline"
-          className="border-gray-300 text-[var(--text-light)] hover:text-[var(--text-dark)]"
-          onClick={() => base44.auth.logout('/MobileApp')}
-        >
-          Sign Out
-        </Button>
-      </div>
-    );
+    navigate('/ApplicationPending', { replace: true });
+    return null;
   }
 
   return (
@@ -99,7 +78,7 @@ export default function MobileApp() {
       <div className="w-full max-w-xs space-y-4">
         <Button 
           className="w-full bg-[#d4a044] hover:bg-[#c2903a] text-white font-semibold py-6 text-base"
-          onClick={() => base44.auth.redirectToLogin('/MobileDashboard')}
+          onClick={() => base44.auth.redirectToLogin('/MobileApp')}
         >
           <LogIn className="w-5 h-5 mr-2" />
           Sign In
@@ -111,13 +90,18 @@ export default function MobileApp() {
             <span className="text-[var(--text-light)]/50 text-xs">or</span>
             <div className="flex-1 h-px bg-gray-200" />
           </div>
-          <Link 
-            to="/AcolyteApplication"
+          <button
+            onClick={() => base44.auth.redirectToLogin('/AcolyteApplication')}
             className="text-[var(--primary-blue)] hover:text-[var(--primary-blue)]/80 text-sm transition-colors"
           >
             Create Account &amp; Apply for Membership
-          </Link>
+          </button>
         </div>
+
+        <p className="text-center text-[10px] text-[var(--text-light)]/60 mt-4">
+          By continuing you agree to our{' '}
+          <Link to="/PrivacyPolicy" className="underline hover:text-[var(--text-light)]">Privacy Policy</Link>
+        </p>
       </div>
 
       <div className="absolute bottom-8 text-center">

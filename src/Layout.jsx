@@ -247,8 +247,7 @@ export default function Layout({ children, currentPageName }) {
               © 2025 The Adept's College of Magicians - Religious Non-Profit Organization
             </p>
             <div className="flex gap-6">
-              <a href="#" className="text-white/40 hover:text-white text-sm transition-colors">Privacy Policy</a>
-              <a href="#" className="text-white/40 hover:text-white text-sm transition-colors">Terms of Service</a>
+              <Link to={createPageUrl('PrivacyPolicy')} className="text-white/40 hover:text-white text-sm transition-colors">Privacy Policy</Link>
             </div>
           </div>
         </div>

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
 import { useQuery } from '@tanstack/react-query';
 import { Card, CardContent } from "@/components/ui/card";
@@ -173,6 +173,12 @@ export default function MobileAccount() {
           <Trash2 className="w-4 h-4 mr-2" />
           Delete Account
         </Button>
+
+        <p className="text-center text-xs text-[var(--text-light)] mt-4">
+          <Link to="/PrivacyPolicy" className="underline hover:text-[var(--text-dark)]">
+            Privacy Policy
+          </Link>
+        </p>
       </div>
 
       <Dialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>

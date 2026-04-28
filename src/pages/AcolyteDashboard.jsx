@@ -1,18 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import { base44 } from '@/api/base44Client';
 import { useQuery } from '@tanstack/react-query';
-import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Link } from 'react-router-dom';
-import { createPageUrl } from '../utils';
+import { useNavigate } from 'react-router-dom';
 import { Sparkles, Shield, LogOut, Heart, Skull } from 'lucide-react';
 import AcolyteContent from '../components/dashboard/AcolyteContent';
 import MagusContent from '../components/dashboard/MagusContent';
 
 export default function AcolyteDashboard() {
   const [user, setUser] = useState(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchUser = async () => {
@@ -73,41 +72,13 @@ export default function AcolyteDashboard() {
   }
 
   if (!membership) {
-    return (
-      <div className="min-h-screen bg-[#FAF8F5] flex items-center justify-center px-6">
-        <Card className="max-w-md">
-          <CardContent className="p-8 text-center">
-            <Sparkles className="w-12 h-12 text-[#C9A227] mx-auto mb-4" />
-            <h2 className="text-2xl font-serif text-[#2D1B4E] mb-2">No Membership Found</h2>
-            <p className="text-[#4A4A4A] mb-6">You don't have an active membership yet.</p>
-            <Button asChild className="bg-[#2D1B4E] hover:bg-[#1E3A5F] text-white">
-              <Link to={createPageUrl('AcolyteApplication')}>Apply for Membership</Link>
-            </Button>
-          </CardContent>
-        </Card>
-      </div>
-    );
+    navigate('/AcolyteApplication', { replace: true });
+    return null;
   }
 
-  if (membership.status === 'pending') {
-    return (
-      <div className="min-h-screen bg-[#FAF8F5] flex items-center justify-center px-6">
-        <Card className="max-w-md">
-          <CardContent className="p-8 text-center">
-            <div className="w-16 h-16 bg-[#C9A227]/10 rounded-full flex items-center justify-center mx-auto mb-4">
-              <Sparkles className="w-8 h-8 text-[#C9A227]" />
-            </div>
-            <h2 className="text-2xl font-serif text-[#2D1B4E] mb-2">Application Under Review</h2>
-            <p className="text-[#4A4A4A] mb-6">
-              Your email is verified and your membership application is currently under review. You'll receive an email once an administrator has made a decision.
-            </p>
-            <Button asChild variant="outline" className="border-[#2D1B4E] text-[#2D1B4E]">
-              <Link to={createPageUrl('Home')}>Return Home</Link>
-            </Button>
-          </CardContent>
-        </Card>
-      </div>
-    );
+  if (membership.status !== 'active') {
+    navigate('/ApplicationPending', { replace: true });
+    return null;
   }
 
   const isAdmin = user.role === 'admin';
