@@ -4,7 +4,7 @@ import { base44 } from '@/api/base44Client';
 import { useQuery } from '@tanstack/react-query';
 import MobileFooter from '../components/mobile/MobileFooter';
 import { 
-  Landmark, BookOpen, Skull, Mail, User, Heart, Sparkles, LogOut
+  Landmark, BookOpen, Skull, Mail, User, Heart, Sparkles, LogOut, Users
 } from 'lucide-react';
 
 const navItems = [
@@ -12,6 +12,7 @@ const navItems = [
   { label: 'Library', subtitle: 'Rituals & Documents', href: '/MobileLibrary', icon: BookOpen, alwaysShow: true },
   { label: 'Initiation', subtitle: 'Nigredo Cycle', href: '/MobileInitiation', icon: Skull, requiresNigredo: true },
   { label: 'Newsletter', subtitle: 'Monthly Publications', href: '/MobileNewsletter', icon: Mail, alwaysShow: true },
+  { label: 'Community', subtitle: 'Discord & YouTube', href: '/MobileCommunity', icon: Users, alwaysShow: true },
   { label: 'Account', subtitle: 'Profile & Settings', href: '/MobileAccount', icon: User, alwaysShow: true },
   { label: 'Donate', subtitle: 'Support the Temple', href: '/MobileDonate', icon: Heart, alwaysShow: true },
 ];
