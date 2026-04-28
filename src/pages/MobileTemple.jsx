@@ -1,5 +1,4 @@
 import React from 'react';
-import { useOutletContext } from 'react-router-dom';
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -16,8 +15,6 @@ const schedule = [
 ];
 
 export default function MobileTemple() {
-  const { membership } = useOutletContext();
-
   return (
     <>
       <MobileHeader title="Temple Khet" subtitle="Services & Schedule" />
