@@ -1,10 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Home } from 'lucide-react';
+import { Home, Sun, Moon } from 'lucide-react';
+import { useDarkMode } from '@/lib/DarkModeProvider';
 
 export default function MobileFooter() {
+  const { isDark, toggle } = useDarkMode();
+
   return (
-    <footer className="bg-[var(--mobile-header)] border-t border-[#1a3f8f] px-6 py-5">
+    <footer className="bg-[var(--mobile-header)] border-t border-[var(--primary-blue)] px-6 py-5">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <img 
@@ -16,13 +19,22 @@ export default function MobileFooter() {
             Temple Khet
           </p>
         </div>
-        <Link 
-          to="/MobileDashboard"
-          className="flex items-center gap-2 text-[#d4a044] hover:text-[#d4a044]/80 transition-colors text-xs"
-        >
-          <Home className="w-4 h-4" />
-          <span>Home</span>
-        </Link>
+        <div className="flex items-center gap-4">
+          <button
+            onClick={toggle}
+            className="text-white/60 hover:text-white transition-colors"
+            aria-label="Toggle dark mode"
+          >
+            {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </button>
+          <Link 
+            to="/MobileDashboard"
+            className="flex items-center gap-2 text-[#d4a044] hover:text-[#d4a044]/80 transition-colors text-xs"
+          >
+            <Home className="w-4 h-4" />
+            <span>Home</span>
+          </Link>
+        </div>
       </div>
     </footer>
   );
