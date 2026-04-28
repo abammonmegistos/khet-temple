@@ -11,6 +11,16 @@
     --text-light: #6b6b6b;
     --mobile-bg: #FAF8F5;
     --mobile-header: #1a3f8f;
+    /* Temple brand palette (mobile) */
+    --temple-purple: #2D1B4E;
+    --temple-purple-soft: #1E3A5F;
+    --temple-gold: #C9A227;
+    --temple-gold-hover: #B8922A;
+    --mobile-card: #ffffff;
+    --mobile-card-muted: #F4EFE6;
+    --mobile-text-primary: #2D1B4E;
+    --mobile-text-muted: #4A4A4A;
+    --mobile-border: rgba(0,0,0,0.08);
   }
 
   .dark {
@@ -21,6 +31,16 @@
     --text-light: #a39b8f;
     --mobile-bg: hsl(222 20% 7%);
     --mobile-header: hsl(222 25% 12%);
+    /* Temple brand palette (mobile - dark) */
+    --temple-purple: hsl(222 25% 12%);
+    --temple-purple-soft: hsl(222 22% 16%);
+    --temple-gold: #E8B854;
+    --temple-gold-hover: #F0C464;
+    --mobile-card: hsl(222 18% 11%);
+    --mobile-card-muted: hsl(222 15% 15%);
+    --mobile-text-primary: #e8e0d4;
+    --mobile-text-muted: #a39b8f;
+    --mobile-border: rgba(255,255,255,0.08);
   }
 }
 

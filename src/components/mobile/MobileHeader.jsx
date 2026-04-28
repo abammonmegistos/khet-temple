@@ -11,7 +11,7 @@ export default function MobileHeader({ title, subtitle }) {
   const showBack = !ROOT_ROUTES.includes(location.pathname);
 
   return (
-    <div className="bg-gradient-to-r from-[#2D1B4E] to-[#1E3A5F] px-4 pt-3 pb-4 safe-area-top">
+    <div className="bg-gradient-to-r from-[var(--temple-purple)] to-[var(--temple-purple-soft)] px-4 pt-3 pb-4 safe-area-top">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           {showBack ? (

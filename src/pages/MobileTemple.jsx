@@ -1,6 +1,5 @@
 import React from 'react';
 import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import MobileHeader from '../components/mobile/MobileHeader';
 import { 
@@ -21,7 +20,7 @@ export default function MobileTemple() {
 
       <div className="p-4 space-y-4">
         {/* Live Mass Card */}
-        <Card className="bg-gradient-to-br from-[#2D1B4E] to-[#1E3A5F] text-white overflow-hidden">
+        <Card className="bg-gradient-to-br from-[var(--temple-purple)] to-[var(--temple-purple-soft)] text-white overflow-hidden">
           <CardContent className="p-5">
             <div className="flex items-center gap-2 mb-4">
               <div className="w-2.5 h-2.5 bg-green-500 rounded-full animate-pulse" />
@@ -33,13 +32,13 @@ export default function MobileTemple() {
             </p>
             <div className="flex items-center gap-4 text-sm text-white/70 mb-4">
               <span className="flex items-center gap-1">
-                <Calendar className="w-4 h-4 text-[#C9A227]" />Every Sunday
+                <Calendar className="w-4 h-4 text-[var(--temple-gold)]" />Every Sunday
               </span>
               <span className="flex items-center gap-1">
-                <Clock className="w-4 h-4 text-[#C9A227]" />12:30 PM PST
+                <Clock className="w-4 h-4 text-[var(--temple-gold)]" />12:30 PM PST
               </span>
             </div>
-            <Button className="w-full bg-[#C9A227] hover:bg-[#B8922A] text-[#2D1B4E]">
+            <Button className="w-full bg-[var(--temple-gold)] hover:bg-[var(--temple-gold-hover)] text-[var(--temple-purple)]">
               <Video className="w-4 h-4 mr-2" />Join Live When Available
             </Button>
           </CardContent>
@@ -47,19 +46,19 @@ export default function MobileTemple() {
 
         {/* Schedule */}
         <div>
-          <h3 className="font-serif text-[#2D1B4E] mb-3">Temple Schedule</h3>
+          <h3 className="font-serif text-[var(--mobile-text-primary)] mb-3">Temple Schedule</h3>
           <div className="space-y-2">
             {schedule.map(({ name, when, time, icon: Icon }) => (
               <Card key={name}>
                 <CardContent className="p-3 flex items-center gap-3">
-                  <div className="w-10 h-10 bg-[#2D1B4E]/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <Icon className="w-5 h-5 text-[#2D1B4E]" />
+                  <div className="w-10 h-10 bg-[var(--temple-purple)]/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <Icon className="w-5 h-5 text-[var(--temple-purple)] dark:text-[var(--mobile-text-primary)]" />
                   </div>
                   <div className="flex-1">
-                    <p className="text-sm font-medium text-[#2D1B4E]">{name}</p>
-                    <p className="text-xs text-[#4A4A4A]">{when}</p>
+                    <p className="text-sm font-medium text-[var(--mobile-text-primary)]">{name}</p>
+                    <p className="text-xs text-[var(--mobile-text-muted)]">{when}</p>
                   </div>
-                  <span className="text-xs text-[#C9A227] font-medium">{time}</span>
+                  <span className="text-xs text-[var(--temple-gold)] font-medium">{time}</span>
                 </CardContent>
               </Card>
             ))}
@@ -69,8 +68,8 @@ export default function MobileTemple() {
         {/* About */}
         <Card>
           <CardContent className="p-5">
-            <h3 className="font-serif text-[#2D1B4E] mb-2">About Temple Khet</h3>
-            <p className="text-sm text-[#4A4A4A] leading-relaxed">
+            <h3 className="font-serif text-[var(--mobile-text-primary)] mb-2">About Temple Khet</h3>
+            <p className="text-sm text-[var(--mobile-text-muted)] leading-relaxed">
               Temple Khet serves as the living heart of The Adept's College of Magicians. 
               All ministerial duties, religious services, ritual work, and initiatory cycles 
               are conducted under its authority.
@@ -88,9 +87,9 @@ export default function MobileTemple() {
           ].map(({ icon: Icon, name, desc }) => (
             <Card key={name}>
               <CardContent className="p-3 text-center">
-                <Icon className="w-5 h-5 text-[#2D1B4E] mx-auto mb-1" />
-                <p className="text-xs font-medium text-[#2D1B4E]">{name}</p>
-                <p className="text-[10px] text-[#4A4A4A]">{desc}</p>
+                <Icon className="w-5 h-5 text-[var(--temple-purple)] dark:text-[var(--mobile-text-primary)] mx-auto mb-1" />
+                <p className="text-xs font-medium text-[var(--mobile-text-primary)]">{name}</p>
+                <p className="text-[10px] text-[var(--mobile-text-muted)]">{desc}</p>
               </CardContent>
             </Card>
           ))}

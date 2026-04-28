@@ -8,10 +8,10 @@ import MobileHeader from '../components/mobile/MobileHeader';
 import { BookOpen, Sparkles, FileText, Download, Mail } from 'lucide-react';
 
 const typeConfig = {
-  indoctrination: { icon: BookOpen, label: 'Indoctrination', color: 'bg-blue-100 text-blue-800' },
-  newsletter: { icon: Mail, label: 'Newsletter', color: 'bg-purple-100 text-purple-800' },
-  ritual: { icon: Sparkles, label: 'Ritual', color: 'bg-[#C9A227]/20 text-[#C9A227]' },
-  library: { icon: FileText, label: 'Library', color: 'bg-green-100 text-green-800' },
+  indoctrination: { icon: BookOpen, label: 'Indoctrination', color: 'bg-blue-100 text-blue-800 dark:bg-blue-500/20 dark:text-blue-200' },
+  newsletter: { icon: Mail, label: 'Newsletter', color: 'bg-purple-100 text-purple-800 dark:bg-purple-500/20 dark:text-purple-200' },
+  ritual: { icon: Sparkles, label: 'Ritual', color: 'bg-[var(--temple-gold)]/20 text-[var(--temple-gold)]' },
+  library: { icon: FileText, label: 'Library', color: 'bg-green-100 text-green-800 dark:bg-green-500/20 dark:text-green-200' },
 };
 
 function useSafeOutletContext() {
@@ -74,8 +74,8 @@ export default function MobileDocuments() {
               onClick={() => setFilter(t)}
               className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${
                 filter === t
-                  ? 'bg-[#2D1B4E] text-white'
-                  : 'bg-white text-[#4A4A4A] border border-gray-200'
+                  ? 'bg-[var(--temple-purple)] text-white'
+                  : 'bg-[var(--mobile-card)] text-[var(--mobile-text-muted)] border border-[var(--mobile-border)]'
               }`}
             >
               {t === 'all' ? 'All' : t.charAt(0).toUpperCase() + t.slice(1)}
@@ -86,12 +86,12 @@ export default function MobileDocuments() {
         {/* Documents */}
         {isLoading ? (
           <div className="text-center py-12">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#2D1B4E] mx-auto" />
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[var(--temple-purple)] mx-auto" />
           </div>
         ) : filtered.length === 0 ? (
           <div className="text-center py-12">
-            <FileText className="w-12 h-12 text-gray-300 mx-auto mb-3" />
-            <p className="text-sm text-[#4A4A4A]">No documents available</p>
+            <FileText className="w-12 h-12 text-muted-foreground/40 mx-auto mb-3" />
+            <p className="text-sm text-[var(--mobile-text-muted)]">No documents available</p>
           </div>
         ) : (
           <div className="space-y-2">
@@ -101,16 +101,16 @@ export default function MobileDocuments() {
               return (
                 <Card key={doc.id}>
                   <CardContent className="p-3 flex items-center gap-3">
-                    <div className="w-10 h-10 bg-[#2D1B4E]/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                      <Icon className="w-5 h-5 text-[#2D1B4E]" />
+                    <div className="w-10 h-10 bg-[var(--temple-purple)]/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                      <Icon className="w-5 h-5 text-[var(--temple-purple)] dark:text-[var(--mobile-text-primary)]" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium text-[#2D1B4E] truncate">{doc.title}</p>
+                      <p className="text-sm font-medium text-[var(--mobile-text-primary)] truncate">{doc.title}</p>
                       <Badge className={`text-[10px] mt-0.5 ${cfg.color}`}>{cfg.label}</Badge>
                     </div>
                     <button
                       onClick={() => window.open(doc.file_url, '_blank')}
-                      className="p-2 text-[#C9A227] hover:bg-[#C9A227]/10 rounded-lg flex-shrink-0"
+                      className="p-2 text-[var(--temple-gold)] hover:bg-[var(--temple-gold)]/10 rounded-lg flex-shrink-0"
                     >
                       <Download className="w-5 h-5" />
                     </button>
@@ -124,17 +124,17 @@ export default function MobileDocuments() {
         {/* Newsletters section */}
         {newsletters.length > 0 && (
           <div className="mt-6">
-            <h3 className="font-serif text-[#2D1B4E] mb-3">Newsletters</h3>
+            <h3 className="font-serif text-[var(--mobile-text-primary)] mb-3">Newsletters</h3>
             <div className="space-y-2">
               {newsletters.map(nl => (
                 <Link key={nl.id} to={`/NewsletterView?id=${nl.id}`}>
                   <Card className="overflow-hidden">
-                    <div className="h-20 bg-gradient-to-r from-[#2D1B4E] to-[#1E3A5F] flex items-center justify-center relative">
+                    <div className="h-20 bg-gradient-to-r from-[var(--temple-purple)] to-[var(--temple-purple-soft)] flex items-center justify-center relative">
                       {nl.cover_image_url && (
                         <img src={nl.cover_image_url} alt="" className="absolute inset-0 w-full h-full object-cover opacity-30" />
                       )}
                       <div className="relative text-center">
-                        <p className="text-[#C9A227] text-[10px] tracking-widest uppercase">{nl.month} {nl.year}</p>
+                        <p className="text-[var(--temple-gold)] text-[10px] tracking-widest uppercase">{nl.month} {nl.year}</p>
                         <p className="text-white font-serif text-sm">{nl.title}</p>
                       </div>
                     </div>

@@ -47,14 +47,14 @@ export default function MobileLayout() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#FAF8F5] flex items-center justify-center">
-        <Sparkles className="w-12 h-12 text-[#C9A227] animate-pulse" />
+      <div className="min-h-screen bg-[var(--mobile-bg)] flex items-center justify-center">
+        <Sparkles className="w-12 h-12 text-[var(--temple-gold)] animate-pulse" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] pb-20">
+    <div className="min-h-screen bg-[var(--mobile-bg)] pb-20">
       <Outlet context={{ user, membership, notifications, unreadCount }} />
       <MobileTabBar unreadCount={unreadCount} membership={membership} />
     </div>

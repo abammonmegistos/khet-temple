@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Home, Calendar, FileText, Landmark, Bell, Skull } from 'lucide-react';
 
@@ -12,18 +12,51 @@ const baseTabs = [
 
 const initiationTab = { path: '/MobileInitiation', icon: Skull, label: 'Initiation' };
 
+const SCROLL_KEY = 'mobile-tab-scroll';
+
+const readScrollMap = () => {
+  try { return JSON.parse(sessionStorage.getItem(SCROLL_KEY) || '{}'); }
+  catch { return {}; }
+};
+
+const writeScrollMap = (map) => {
+  try { sessionStorage.setItem(SCROLL_KEY, JSON.stringify(map)); } catch { /* ignore */ }
+};
+
 export default function MobileTabBar({ unreadCount = 0, membership }) {
   const tabs = useMemo(() => {
     if (membership?.nigredo_status === 'approved') {
-      // Insert initiation tab before Alerts
       return [...baseTabs.slice(0, 4), initiationTab, baseTabs[4]];
     }
     return baseTabs;
   }, [membership?.nigredo_status]);
   const location = useLocation();
 
+  // Preserve scroll position per pathname so switching tabs and back restores view.
+  useEffect(() => {
+    // Restore on path change
+    const map = readScrollMap();
+    const y = map[location.pathname];
+    // Use rAF so the page has rendered before we scroll
+    requestAnimationFrame(() => {
+      window.scrollTo(0, typeof y === 'number' ? y : 0);
+    });
+
+    // Save on leave
+    const save = () => {
+      const current = readScrollMap();
+      current[location.pathname] = window.scrollY;
+      writeScrollMap(current);
+    };
+    window.addEventListener('pagehide', save);
+    return () => {
+      save();
+      window.removeEventListener('pagehide', save);
+    };
+  }, [location.pathname]);
+
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 bg-[#2D1B4E] border-t border-[#C9A227]/30 safe-area-bottom">
+    <nav className="fixed bottom-0 left-0 right-0 z-50 bg-[var(--temple-purple)] border-t border-[var(--temple-gold)]/30 safe-area-bottom">
       <div className="flex items-center justify-around h-16 px-1">
         {tabs.map(({ path, icon: Icon, label }) => {
           const isActive = location.pathname === path;
@@ -32,11 +65,11 @@ export default function MobileTabBar({ unreadCount = 0, membership }) {
               key={path}
               to={path}
               className={`flex flex-col items-center justify-center flex-1 py-1 relative transition-colors ${
-                isActive ? 'text-[#C9A227]' : 'text-white/50'
+                isActive ? 'text-[var(--temple-gold)]' : 'text-white/50'
               }`}
             >
               {isActive && (
-                <div className="absolute -top-0.5 left-1/2 -translate-x-1/2 w-8 h-0.5 bg-[#C9A227] rounded-full" />
+                <div className="absolute -top-0.5 left-1/2 -translate-x-1/2 w-8 h-0.5 bg-[var(--temple-gold)] rounded-full" />
               )}
               <div className="relative">
                 <Icon className="w-5 h-5" />

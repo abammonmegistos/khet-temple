@@ -15,6 +15,8 @@ export default function ApplicationReview() {
     queryFn: () => base44.entities.Membership.filter({ status: 'pending' }, '-created_date'),
   });
 
+  const PENDING_KEY = ['pending-applications'];
+
   const reviewMutation = useMutation({
     mutationFn: async ({ membershipId, action }) => {
       const response = await base44.functions.invoke('reviewApplication', {
@@ -24,13 +26,20 @@ export default function ApplicationReview() {
       if (response.data.error) throw new Error(response.data.error);
       return response.data;
     },
-    onSuccess: (data, variables) => {
-      queryClient.invalidateQueries({ queryKey: ['pending-applications'] });
+    onMutate: async ({ membershipId }) => {
+      await queryClient.cancelQueries({ queryKey: PENDING_KEY });
+      const previous = queryClient.getQueryData(PENDING_KEY) || [];
+      queryClient.setQueryData(PENDING_KEY, previous.filter(a => a.id !== membershipId));
+      return { previous };
+    },
+    onSuccess: (_data, variables) => {
       toast.success(variables.action === 'approve' ? 'Application approved!' : 'Application denied.');
     },
-    onError: (error) => {
+    onError: (error, _vars, ctx) => {
+      if (ctx?.previous) queryClient.setQueryData(PENDING_KEY, ctx.previous);
       toast.error(error.message);
-    }
+    },
+    onSettled: () => queryClient.invalidateQueries({ queryKey: PENDING_KEY })
   });
 
   if (isLoading) {
