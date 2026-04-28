@@ -22,6 +22,8 @@ import MobileAccount from './pages/MobileAccount';
 import MobileDonate from './pages/MobileDonate';
 import MobileNewsletterView from './pages/MobileNewsletterView';
 import MobileCommunity from './pages/MobileCommunity';
+import MobilePrivacyPolicy from './pages/MobilePrivacyPolicy';
+import MobileSupport from './pages/MobileSupport';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -84,6 +86,8 @@ const AuthenticatedApp = () => {
       <Route path="/MobileDonate" element={<MobilePageTransition><MobileDonate /></MobilePageTransition>} />
       <Route path="/MobileNewsletterView" element={<MobilePageTransition><MobileNewsletterView /></MobilePageTransition>} />
       <Route path="/MobileCommunity" element={<MobilePageTransition><MobileCommunity /></MobilePageTransition>} />
+      <Route path="/MobilePrivacyPolicy" element={<MobilePageTransition><MobilePrivacyPolicy /></MobilePageTransition>} />
+      <Route path="/MobileSupport" element={<MobilePageTransition><MobileSupport /></MobilePageTransition>} />
 
       <Route path="*" element={<PageNotFound />} />
     </Routes>

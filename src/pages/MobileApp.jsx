@@ -100,7 +100,9 @@ export default function MobileApp() {
 
         <p className="text-center text-[10px] text-[var(--text-light)]/60 mt-4">
           By continuing you agree to our{' '}
-          <Link to="/PrivacyPolicy" className="underline hover:text-[var(--text-light)]">Privacy Policy</Link>
+          <Link to="/MobilePrivacyPolicy" className="underline hover:text-[var(--text-light)]">Privacy Policy</Link>
+          {' · '}
+          <Link to="/MobileSupport" className="underline hover:text-[var(--text-light)]">Support</Link>
         </p>
       </div>
 

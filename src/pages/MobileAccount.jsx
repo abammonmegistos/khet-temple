@@ -174,8 +174,12 @@ export default function MobileAccount() {
           Delete Account
         </Button>
 
-        <p className="text-center text-xs text-[var(--text-light)] mt-4">
-          <Link to="/PrivacyPolicy" className="underline hover:text-[var(--text-dark)]">
+        <p className="text-center text-xs text-[var(--text-light)] mt-4 space-x-3">
+          <Link to="/MobileSupport" className="underline hover:text-[var(--text-dark)]">
+            Support
+          </Link>
+          <span>·</span>
+          <Link to="/MobilePrivacyPolicy" className="underline hover:text-[var(--text-dark)]">
             Privacy Policy
           </Link>
         </p>
