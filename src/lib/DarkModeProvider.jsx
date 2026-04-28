@@ -14,7 +14,34 @@ export default function DarkModeProvider({ children }) {
   });
 
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', isDark);
+    // Only apply dark mode on mobile app routes. Public web pages are
+    // hand-styled for light mode and shouldn't follow the system theme.
+    const isMobileRoute = window.location.pathname.startsWith('/Mobile');
+    document.documentElement.classList.toggle('dark', isDark && isMobileRoute);
+
+    const handleRouteChange = () => {
+      const onMobile = window.location.pathname.startsWith('/Mobile');
+      document.documentElement.classList.toggle('dark', isDark && onMobile);
+    };
+
+    window.addEventListener('popstate', handleRouteChange);
+    // Patch pushState/replaceState so SPA navigation updates the class too
+    const origPush = window.history.pushState;
+    const origReplace = window.history.replaceState;
+    window.history.pushState = function (...args) {
+      origPush.apply(this, args);
+      handleRouteChange();
+    };
+    window.history.replaceState = function (...args) {
+      origReplace.apply(this, args);
+      handleRouteChange();
+    };
+
+    return () => {
+      window.removeEventListener('popstate', handleRouteChange);
+      window.history.pushState = origPush;
+      window.history.replaceState = origReplace;
+    };
   }, [isDark]);
 
   const toggle = () => {
