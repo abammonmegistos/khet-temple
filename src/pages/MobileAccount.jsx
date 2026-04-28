@@ -6,6 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import MobileFooter from '../components/mobile/MobileFooter';
+import NotificationSettings from '../components/mobile/NotificationSettings';
 import { 
   User, IdCard, Gift, Copy, Check, Heart, Skull, Sparkles, 
   MapPin, Mail, LogOut, BookOpen, Trash2
@@ -152,6 +153,8 @@ export default function MobileAccount() {
             </CardContent>
           </Card>
         )}
+
+        <NotificationSettings user={user} />
 
         <Button 
           variant="outline" 

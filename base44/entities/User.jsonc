@@ -1,0 +1,32 @@
+{
+  "name": "User",
+  "type": "object",
+  "properties": {
+    "notification_prefs": {
+      "type": "object",
+      "description": "User push notification preferences",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "new_documents": {
+          "type": "boolean",
+          "default": true
+        },
+        "new_newsletters": {
+          "type": "boolean",
+          "default": true
+        },
+        "new_events": {
+          "type": "boolean",
+          "default": true
+        },
+        "event_reminders": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    }
+  }
+}
