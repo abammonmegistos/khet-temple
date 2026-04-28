@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useOutletContext, Link } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
 import { useQuery } from '@tanstack/react-query';
@@ -14,8 +14,36 @@ const typeConfig = {
   library: { icon: FileText, label: 'Library', color: 'bg-green-100 text-green-800' },
 };
 
+function useSafeOutletContext() {
+  try {
+    return useOutletContext();
+  } catch {
+    return null;
+  }
+}
+
 export default function MobileDocuments() {
-  const { membership } = useOutletContext();
+  const outletContext = useSafeOutletContext();
+  const [selfUser, setSelfUser] = useState(null);
+
+  useEffect(() => {
+    if (!outletContext) {
+      base44.auth.me().then(u => setSelfUser(u)).catch(() => {});
+    }
+  }, [outletContext]);
+
+  const user = outletContext?.user || selfUser;
+
+  const { data: selfMembership } = useQuery({
+    queryKey: ['mobile-docs-membership', user?.email],
+    queryFn: async () => {
+      const results = await base44.entities.Membership.filter({ user_email: user.email });
+      return results.length > 0 ? results[0] : null;
+    },
+    enabled: !!user && !outletContext,
+  });
+
+  const membership = outletContext?.membership || selfMembership;
   const [filter, setFilter] = useState('all');
 
   const { data: documents = [], isLoading } = useQuery({
