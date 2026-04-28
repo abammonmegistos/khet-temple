@@ -6,6 +6,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import MobileFooter from '../components/mobile/MobileFooter';
 import { BookOpen, Sparkles, FileText, Download, Mail } from 'lucide-react';
+import { useQueryClient } from '@tanstack/react-query';
+import PullToRefresh from '../components/mobile/PullToRefresh';
 
 const typeConfig = {
   indoctrination: { icon: BookOpen, label: 'Indoctrination', color: 'bg-blue-50 text-blue-700' },
@@ -19,6 +21,7 @@ export default function MobileLibrary() {
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState('all');
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
 
   useEffect(() => {
     const init = async () => {
@@ -42,16 +45,16 @@ export default function MobileLibrary() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-white flex items-center justify-center">
-        <div className="w-8 h-8 border-4 border-gray-200 border-t-[#1a3f8f] rounded-full animate-spin" />
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="w-8 h-8 border-4 border-gray-200 border-t-[var(--primary-blue)] rounded-full animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] flex flex-col">
+    <div className="min-h-screen bg-[var(--mobile-bg)] flex flex-col">
       {/* Header */}
-      <div className="bg-[#1a3f8f] px-6 pt-6 pb-4 safe-area-top">
+      <div className="bg-[var(--mobile-header)] px-6 pt-6 pb-4 safe-area-top">
         <div className="flex items-center gap-3 mb-4">
           <BookOpen className="w-6 h-6 text-[#d4a044]" />
           <div>
@@ -79,6 +82,7 @@ export default function MobileLibrary() {
       </div>
 
       {/* Content */}
+      <PullToRefresh onRefresh={() => queryClient.invalidateQueries({ queryKey: ['mobile-library-docs'] })}>
       <div className="flex-1 px-5 py-5">
         {docsLoading ? (
           <div className="text-center py-16">
@@ -87,7 +91,7 @@ export default function MobileLibrary() {
         ) : filtered.length === 0 ? (
           <div className="text-center py-16">
             <FileText className="w-12 h-12 text-gray-200 mx-auto mb-3" />
-            <p className="text-[#6b6b6b] text-sm">No documents available</p>
+            <p className="text-[var(--text-light)] text-sm">No documents available</p>
           </div>
         ) : (
           <div className="space-y-2">
@@ -97,16 +101,16 @@ export default function MobileLibrary() {
               return (
                 <Card key={doc.id}>
                   <CardContent className="p-3 flex items-center gap-3">
-                    <div className="w-10 h-10 bg-[#1a3f8f]/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                      <Icon className="w-5 h-5 text-[#1a3f8f]" />
+                    <div className="w-10 h-10 bg-[var(--mobile-header)]/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                      <Icon className="w-5 h-5 text-[var(--primary-blue)]" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-[#2d2d2d] text-sm font-medium truncate">{doc.title}</p>
+                      <p className="text-[var(--text-dark)] text-sm font-medium truncate">{doc.title}</p>
                       <Badge className={`text-[10px] mt-0.5 ${cfg.color}`}>{cfg.label}</Badge>
                     </div>
                     <button
                       onClick={() => window.open(doc.file_url, '_blank')}
-                      className="p-2 text-[#6b6b6b] hover:text-[#1a3f8f] transition-colors flex-shrink-0"
+                      className="p-2 text-[var(--text-light)] hover:text-[var(--primary-blue)] transition-colors flex-shrink-0"
                     >
                       <Download className="w-5 h-5" />
                     </button>
@@ -117,6 +121,7 @@ export default function MobileLibrary() {
           </div>
         )}
       </div>
+      </PullToRefresh>
 
       <MobileFooter />
     </div>

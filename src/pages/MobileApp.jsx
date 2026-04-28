@@ -33,8 +33,8 @@ export default function MobileApp() {
 
   if (!authChecked) {
     return (
-      <div className="min-h-screen bg-white flex items-center justify-center">
-        <div className="w-8 h-8 border-4 border-gray-200 border-t-[#1a3f8f] rounded-full animate-spin" />
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="w-8 h-8 border-4 border-gray-200 border-t-[var(--primary-blue)] rounded-full animate-spin" />
       </div>
     );
   }
@@ -42,8 +42,8 @@ export default function MobileApp() {
   if (user) {
     if (membershipLoading) {
       return (
-        <div className="min-h-screen bg-white flex items-center justify-center">
-          <div className="w-8 h-8 border-4 border-gray-200 border-t-[#1a3f8f] rounded-full animate-spin" />
+        <div className="min-h-screen bg-background flex items-center justify-center">
+          <div className="w-8 h-8 border-4 border-gray-200 border-t-[var(--primary-blue)] rounded-full animate-spin" />
         </div>
       );
     }
@@ -54,25 +54,25 @@ export default function MobileApp() {
     }
 
     return (
-      <div className="min-h-screen bg-[#FAF8F5] flex flex-col items-center justify-center px-8">
+      <div className="min-h-screen bg-[var(--mobile-bg)] flex flex-col items-center justify-center px-8">
         <img 
           src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6982a7e7e105946213d1eef2/4d6abf4ab_college_seal.png"
           alt="Temple Khet"
           className="w-20 h-20 mb-6"
         />
         <Clock className="w-12 h-12 text-[#d4a044] mb-4" />
-        <h2 className="text-[#2d2d2d] font-serif text-2xl text-center mb-3">
+        <h2 className="text-[var(--text-dark)] font-serif text-2xl text-center mb-3">
           Application Under Review
         </h2>
-        <p className="text-[#6b6b6b] text-sm text-center max-w-xs leading-relaxed mb-2">
+        <p className="text-[var(--text-light)] text-sm text-center max-w-xs leading-relaxed mb-2">
           Your membership application is being reviewed by Temple staff. You will receive an email once your application has been accepted.
         </p>
-        <p className="text-[#6b6b6b]/50 text-xs text-center mb-8">
+        <p className="text-[var(--text-light)]/50 text-xs text-center mb-8">
           Logged in as {user.email}
         </p>
         <Button 
           variant="outline"
-          className="border-gray-300 text-[#6b6b6b] hover:text-[#2d2d2d]"
+          className="border-gray-300 text-[var(--text-light)] hover:text-[var(--text-dark)]"
           onClick={() => base44.auth.logout('/MobileApp')}
         >
           Sign Out
@@ -82,7 +82,7 @@ export default function MobileApp() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] flex flex-col items-center justify-center px-8">
+    <div className="min-h-screen bg-[var(--mobile-bg)] flex flex-col items-center justify-center px-8">
       <div className="text-center mb-12">
         <img 
           src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6982a7e7e105946213d1eef2/4d6abf4ab_college_seal.png"
@@ -92,7 +92,7 @@ export default function MobileApp() {
         <h1 className="text-[#d4a044] text-[10px] tracking-[0.4em] uppercase font-light mb-2">
           The Adept's College of Magicians
         </h1>
-        <p className="text-[#1a3f8f] font-serif text-3xl">Temple Khet</p>
+        <p className="text-[var(--primary-blue)] font-serif text-3xl">Temple Khet</p>
         <div className="w-12 h-px bg-[#d4a044]/40 mx-auto mt-4" />
       </div>
 
@@ -108,12 +108,12 @@ export default function MobileApp() {
         <div className="text-center">
           <div className="flex items-center gap-3 mb-4">
             <div className="flex-1 h-px bg-gray-200" />
-            <span className="text-[#6b6b6b]/50 text-xs">or</span>
+            <span className="text-[var(--text-light)]/50 text-xs">or</span>
             <div className="flex-1 h-px bg-gray-200" />
           </div>
           <Link 
             to="/AcolyteApplication"
-            className="text-[#1a3f8f] hover:text-[#1a3f8f]/80 text-sm transition-colors"
+            className="text-[var(--primary-blue)] hover:text-[var(--primary-blue)]/80 text-sm transition-colors"
           >
             Create Account &amp; Apply for Membership
           </Link>
@@ -121,7 +121,7 @@ export default function MobileApp() {
       </div>
 
       <div className="absolute bottom-8 text-center">
-        <p className="text-[#6b6b6b]/30 text-[10px] tracking-widest uppercase">
+        <p className="text-[var(--text-light)]/30 text-[10px] tracking-widest uppercase">
           A Modern Institution for an Ancient Tradition
         </p>
       </div>

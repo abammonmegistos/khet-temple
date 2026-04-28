@@ -8,13 +8,16 @@ import { Button } from "@/components/ui/button";
 import MobileFooter from '../components/mobile/MobileFooter';
 import { 
   User, IdCard, Gift, Copy, Check, Heart, Skull, Sparkles, 
-  MapPin, Mail, LogOut, BookOpen
+  MapPin, Mail, LogOut, BookOpen, Trash2
 } from 'lucide-react';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 
 export default function MobileAccount() {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [copied, setCopied] = useState(null);
+  const [showDeleteDialog, setShowDeleteDialog] = useState(false);
+  const [deleting, setDeleting] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -45,16 +48,16 @@ export default function MobileAccount() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-white flex items-center justify-center">
-        <div className="w-8 h-8 border-4 border-gray-200 border-t-[#1a3f8f] rounded-full animate-spin" />
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="w-8 h-8 border-4 border-gray-200 border-t-[var(--primary-blue)] rounded-full animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] flex flex-col">
+    <div className="min-h-screen bg-[var(--mobile-bg)] flex flex-col">
       {/* Header */}
-      <div className="bg-[#1a3f8f] px-6 pt-6 pb-8 safe-area-top text-center">
+      <div className="bg-[var(--mobile-header)] px-6 pt-6 pb-8 safe-area-top text-center">
         <div className="w-16 h-16 rounded-full bg-white/10 border border-white/20 flex items-center justify-center mx-auto mb-3">
           <User className="w-8 h-8 text-[#d4a044]" />
         </div>
@@ -83,10 +86,10 @@ export default function MobileAccount() {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-3 mb-3">
-              <IdCard className="w-5 h-5 text-[#1a3f8f]" />
-              <span className="text-[#6b6b6b] text-sm">Membership ID</span>
+              <IdCard className="w-5 h-5 text-[var(--primary-blue)]" />
+              <span className="text-[var(--text-light)] text-sm">Membership ID</span>
             </div>
-            <p className="text-[#2d2d2d] font-mono text-lg tracking-wider">
+            <p className="text-[var(--text-dark)] font-mono text-lg tracking-wider">
               {membership?.membership_id || 'Pending'}
             </p>
           </CardContent>
@@ -97,17 +100,17 @@ export default function MobileAccount() {
             <CardContent className="p-4">
               <div className="flex items-center gap-3 mb-3">
                 <Gift className="w-5 h-5 text-[#d4a044]" />
-                <span className="text-[#6b6b6b] text-sm">
+                <span className="text-[var(--text-light)] text-sm">
                   Bazaar Discount ({membership?.patron_tier === 'magus' ? '20%' : '5%'})
                 </span>
               </div>
               <div className="flex items-center gap-2">
-                <code className="flex-1 bg-gray-50 border border-gray-200 px-3 py-2 rounded text-[#2d2d2d] font-mono text-sm">
+                <code className="flex-1 bg-gray-50 border border-gray-200 px-3 py-2 rounded text-[var(--text-dark)] font-mono text-sm">
                   {membership.discount_code}
                 </code>
                 <button 
                   onClick={() => copyText(membership.discount_code, 'discount')}
-                  className="p-2 text-[#6b6b6b] hover:text-[#1a3f8f] transition-colors"
+                  className="p-2 text-[var(--text-light)] hover:text-[var(--primary-blue)] transition-colors"
                 >
                   {copied === 'discount' ? <Check className="w-5 h-5 text-green-600" /> : <Copy className="w-5 h-5" />}
                 </button>
@@ -121,16 +124,16 @@ export default function MobileAccount() {
             <CardContent className="p-4">
               <div className="flex items-center gap-3 mb-3">
                 <BookOpen className="w-5 h-5 text-[#d4a044]" />
-                <span className="text-[#6b6b6b] text-sm">LiveGrimoire Premium</span>
+                <span className="text-[var(--text-light)] text-sm">LiveGrimoire Premium</span>
               </div>
-              <p className="text-[#6b6b6b] text-xs mb-2">Free premium subscription promo code</p>
+              <p className="text-[var(--text-light)] text-xs mb-2">Free premium subscription promo code</p>
               <div className="flex items-center gap-2">
                 <code className="flex-1 bg-gray-50 border border-gray-200 px-3 py-2 rounded text-[#d4a044] font-mono text-sm">
                   OSIRIANPRO
                 </code>
                 <button 
                   onClick={() => copyText('OSIRIANPRO', 'grimoire')}
-                  className="p-2 text-[#6b6b6b] hover:text-[#1a3f8f] transition-colors"
+                  className="p-2 text-[var(--text-light)] hover:text-[var(--primary-blue)] transition-colors"
                 >
                   {copied === 'grimoire' ? <Check className="w-5 h-5 text-green-600" /> : <Copy className="w-5 h-5" />}
                 </button>
@@ -143,8 +146,8 @@ export default function MobileAccount() {
           <Card>
             <CardContent className="p-4">
               <div className="flex items-center gap-3">
-                <MapPin className="w-5 h-5 text-[#6b6b6b]" />
-                <span className="text-[#6b6b6b] text-sm">{membership.location}</span>
+                <MapPin className="w-5 h-5 text-[var(--text-light)]" />
+                <span className="text-[var(--text-light)] text-sm">{membership.location}</span>
               </div>
             </CardContent>
           </Card>
@@ -152,13 +155,55 @@ export default function MobileAccount() {
 
         <Button 
           variant="outline" 
-          className="w-full border-gray-300 text-[#6b6b6b] hover:text-[#2d2d2d] mt-4"
+          className="w-full border-gray-300 text-[var(--text-light)] hover:text-[var(--text-dark)] mt-4"
           onClick={() => base44.auth.logout('/MobileApp')}
         >
           <LogOut className="w-4 h-4 mr-2" />
           Sign Out
         </Button>
+
+        <Button 
+          variant="ghost" 
+          className="w-full text-destructive hover:text-destructive hover:bg-destructive/10 mt-2"
+          onClick={() => setShowDeleteDialog(true)}
+        >
+          <Trash2 className="w-4 h-4 mr-2" />
+          Delete Account
+        </Button>
       </div>
+
+      <Dialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
+        <DialogContent className="max-w-[90vw] rounded-xl">
+          <DialogHeader>
+            <DialogTitle className="text-destructive">Delete Account</DialogTitle>
+            <DialogDescription>
+              This will permanently delete your account, membership, and all associated data. This action cannot be undone.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="flex gap-3 mt-4">
+            <Button 
+              variant="outline" 
+              className="flex-1"
+              onClick={() => setShowDeleteDialog(false)}
+              disabled={deleting}
+            >
+              Cancel
+            </Button>
+            <Button 
+              variant="destructive"
+              className="flex-1"
+              disabled={deleting}
+              onClick={async () => {
+                setDeleting(true);
+                await base44.functions.invoke('deleteUser', {});
+                base44.auth.logout('/MobileApp');
+              }}
+            >
+              {deleting ? 'Deleting...' : 'Delete Forever'}
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
 
       <MobileFooter />
     </div>

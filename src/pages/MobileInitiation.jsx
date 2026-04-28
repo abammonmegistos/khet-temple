@@ -64,18 +64,18 @@ export default function MobileInitiation() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-white flex items-center justify-center">
-        <div className="w-8 h-8 border-4 border-gray-200 border-t-[#1a3f8f] rounded-full animate-spin" />
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="w-8 h-8 border-4 border-gray-200 border-t-[var(--primary-blue)] rounded-full animate-spin" />
       </div>
     );
   }
 
   if (!membership || membership.nigredo_status !== 'approved') {
     return (
-      <div className="min-h-screen bg-[#FAF8F5] flex flex-col">
+      <div className="min-h-screen bg-[var(--mobile-bg)] flex flex-col">
         <div className="flex-1 flex flex-col items-center justify-center px-8">
           <Skull className="w-12 h-12 text-gray-300 mb-4" />
-          <p className="text-[#6b6b6b] text-sm text-center">
+          <p className="text-[var(--text-light)] text-sm text-center">
             You are not currently enrolled in an initiation cycle.
           </p>
         </div>
@@ -85,9 +85,9 @@ export default function MobileInitiation() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] flex flex-col">
+    <div className="min-h-screen bg-[var(--mobile-bg)] flex flex-col">
       {/* Header */}
-      <div className="bg-[#1a3f8f] px-6 pt-6 pb-6 safe-area-top">
+      <div className="bg-[var(--mobile-header)] px-6 pt-6 pb-6 safe-area-top">
         <div className="flex items-center gap-3 mb-4">
           <Skull className="w-6 h-6 text-[#d4a044]" />
           <div>
@@ -113,7 +113,7 @@ export default function MobileInitiation() {
       <div className="flex-1 px-5 py-5 space-y-6">
         {/* Upcoming Events */}
         <div>
-          <h3 className="text-[#6b6b6b] text-xs tracking-widest uppercase mb-3 flex items-center gap-2">
+          <h3 className="text-[var(--text-light)] text-xs tracking-widest uppercase mb-3 flex items-center gap-2">
             <Calendar className="w-3.5 h-3.5 text-[#d4a044]" />
             Upcoming Schedule
           </h3>
@@ -121,7 +121,7 @@ export default function MobileInitiation() {
             <Card>
               <CardContent className="p-6 text-center">
                 <Calendar className="w-10 h-10 text-gray-200 mx-auto mb-2" />
-                <p className="text-[#6b6b6b] text-sm">No upcoming events</p>
+                <p className="text-[var(--text-light)] text-sm">No upcoming events</p>
               </CardContent>
             </Card>
           ) : (
@@ -132,13 +132,13 @@ export default function MobileInitiation() {
                   <Card key={event.id} className="border-l-2 border-l-[#1a3f8f]">
                     <CardContent className="p-4">
                       <div className="flex items-start gap-3">
-                        <div className="w-9 h-9 bg-[#1a3f8f]/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
-                          <Icon className="w-4 h-4 text-[#1a3f8f]" />
+                        <div className="w-9 h-9 bg-[var(--mobile-header)]/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                          <Icon className="w-4 h-4 text-[var(--primary-blue)]" />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <h4 className="text-[#2d2d2d] font-medium text-sm">{event.title}</h4>
+                          <h4 className="text-[var(--text-dark)] font-medium text-sm">{event.title}</h4>
                           {event.description && (
-                            <p className="text-[#6b6b6b] text-xs mt-1 line-clamp-2">{event.description}</p>
+                            <p className="text-[var(--text-light)] text-xs mt-1 line-clamp-2">{event.description}</p>
                           )}
                           <Badge variant="outline" className="text-[10px] mt-2">
                             <Clock className="w-3 h-3 mr-1" />
@@ -147,14 +147,14 @@ export default function MobileInitiation() {
                           {event.zoom_link && (
                             <Button
                               size="sm"
-                              className="bg-[#1a3f8f] hover:bg-[#1a3f8f]/90 mt-3 w-full"
+                              className="bg-[var(--mobile-header)] hover:bg-[var(--mobile-header)]/90 mt-3 w-full"
                               onClick={() => window.open(event.zoom_link, '_blank')}
                             >
                               <Video className="w-4 h-4 mr-1" />Join Zoom
                             </Button>
                           )}
                           {event.zoom_passcode && (
-                            <p className="text-[#6b6b6b] text-[10px] mt-1 flex items-center gap-1">
+                            <p className="text-[var(--text-light)] text-[10px] mt-1 flex items-center gap-1">
                               <Lock className="w-3 h-3" />
                               Passcode: <code className="bg-gray-100 px-1 rounded">{event.zoom_passcode}</code>
                             </p>
@@ -172,14 +172,14 @@ export default function MobileInitiation() {
         {/* Past Events */}
         {pastEvents.length > 0 && (
           <div>
-            <h3 className="text-[#6b6b6b]/60 text-xs tracking-widest uppercase mb-2">Past Events</h3>
+            <h3 className="text-[var(--text-light)]/60 text-xs tracking-widest uppercase mb-2">Past Events</h3>
             <div className="space-y-1.5">
               {pastEvents.map((event) => (
                 <Card key={event.id} className="bg-gray-50">
                   <CardContent className="p-3 flex items-center justify-between">
                     <div>
-                      <p className="text-[#2d2d2d] text-sm">{event.title}</p>
-                      <p className="text-[#6b6b6b] text-[10px]">
+                      <p className="text-[var(--text-dark)] text-sm">{event.title}</p>
+                      <p className="text-[var(--text-light)] text-[10px]">
                         {formatEventDateTime(event.event_date, 'MMM d, yyyy')}
                       </p>
                     </div>
@@ -193,7 +193,7 @@ export default function MobileInitiation() {
 
         {/* Documents */}
         <div>
-          <h3 className="text-[#6b6b6b] text-xs tracking-widest uppercase mb-3 flex items-center gap-2">
+          <h3 className="text-[var(--text-light)] text-xs tracking-widest uppercase mb-3 flex items-center gap-2">
             <FileText className="w-3.5 h-3.5 text-[#d4a044]" />
             Ritual Materials
           </h3>
@@ -201,7 +201,7 @@ export default function MobileInitiation() {
             <Card>
               <CardContent className="p-6 text-center">
                 <FileText className="w-10 h-10 text-gray-200 mx-auto mb-2" />
-                <p className="text-[#6b6b6b] text-sm">No documents published yet</p>
+                <p className="text-[var(--text-light)] text-sm">No documents published yet</p>
               </CardContent>
             </Card>
           ) : (
@@ -213,14 +213,14 @@ export default function MobileInitiation() {
                       <FileText className="w-5 h-5 text-[#d4a044]" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <h4 className="text-[#2d2d2d] font-medium text-sm">{doc.title}</h4>
+                      <h4 className="text-[var(--text-dark)] font-medium text-sm">{doc.title}</h4>
                       <Badge variant="outline" className="text-[10px] mt-1">
                         {docTypeLabels[doc.doc_type] || doc.doc_type}
                       </Badge>
                     </div>
                     <button
                       onClick={() => window.open(doc.file_url, '_blank')}
-                      className="p-2 text-[#6b6b6b] hover:text-[#1a3f8f] transition-colors flex-shrink-0"
+                      className="p-2 text-[var(--text-light)] hover:text-[var(--primary-blue)] transition-colors flex-shrink-0"
                     >
                       <Download className="w-5 h-5" />
                     </button>

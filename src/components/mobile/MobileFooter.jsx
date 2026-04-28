@@ -4,7 +4,7 @@ import { Home } from 'lucide-react';
 
 export default function MobileFooter() {
   return (
-    <footer className="bg-[#1a3f8f] border-t border-[#1a3f8f] px-6 py-5">
+    <footer className="bg-[var(--mobile-header)] border-t border-[#1a3f8f] px-6 py-5">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <img 

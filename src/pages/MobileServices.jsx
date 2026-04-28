@@ -60,16 +60,16 @@ export default function MobileServices() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-white flex items-center justify-center">
-        <div className="w-8 h-8 border-4 border-gray-200 border-t-[#1a3f8f] rounded-full animate-spin" />
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="w-8 h-8 border-4 border-gray-200 border-t-[var(--primary-blue)] rounded-full animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] flex flex-col">
+    <div className="min-h-screen bg-[var(--mobile-bg)] flex flex-col">
       {/* Header */}
-      <div className="bg-[#1a3f8f] px-6 pt-6 pb-6 safe-area-top">
+      <div className="bg-[var(--mobile-header)] px-6 pt-6 pb-6 safe-area-top">
         <div className="flex items-center gap-3 mb-5">
           <Landmark className="w-6 h-6 text-[#d4a044]" />
           <div>
@@ -100,17 +100,17 @@ export default function MobileServices() {
       <div className="flex-1 px-5 py-5 space-y-6">
         {/* Schedule */}
         <div>
-          <h3 className="text-[#6b6b6b] text-xs tracking-widest uppercase mb-3">Temple Schedule</h3>
+          <h3 className="text-[var(--text-light)] text-xs tracking-widest uppercase mb-3">Temple Schedule</h3>
           <div className="space-y-2">
             {schedule.map(({ name, when, time, icon: Icon }) => (
               <Card key={name}>
                 <CardContent className="p-3 flex items-center gap-3">
-                  <div className="w-9 h-9 bg-[#1a3f8f]/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <Icon className="w-4 h-4 text-[#1a3f8f]" />
+                  <div className="w-9 h-9 bg-[var(--mobile-header)]/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <Icon className="w-4 h-4 text-[var(--primary-blue)]" />
                   </div>
                   <div className="flex-1">
-                    <p className="text-[#2d2d2d] text-sm font-medium">{name}</p>
-                    <p className="text-[#6b6b6b] text-xs">{when}</p>
+                    <p className="text-[var(--text-dark)] text-sm font-medium">{name}</p>
+                    <p className="text-[var(--text-light)] text-xs">{when}</p>
                   </div>
                   <span className="text-[#d4a044] text-xs">{time}</span>
                 </CardContent>
@@ -122,7 +122,7 @@ export default function MobileServices() {
         {/* Upcoming Events */}
         {upcomingEvents.length > 0 && (
           <div>
-            <h3 className="text-[#6b6b6b] text-xs tracking-widest uppercase mb-3">Upcoming Events</h3>
+            <h3 className="text-[var(--text-light)] text-xs tracking-widest uppercase mb-3">Upcoming Events</h3>
             <div className="space-y-2">
               {upcomingEvents.map(event => {
                 const Icon = eventTypeIcons[event.event_type] || Sparkles;
@@ -135,8 +135,8 @@ export default function MobileServices() {
                   >
                     <CardContent className="p-4">
                       <div className="flex items-start gap-3">
-                        <div className="w-10 h-10 bg-[#1a3f8f]/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                          <Icon className="w-5 h-5 text-[#1a3f8f]" />
+                        <div className="w-10 h-10 bg-[var(--mobile-header)]/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                          <Icon className="w-5 h-5 text-[var(--primary-blue)]" />
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2 flex-wrap mb-1">
@@ -147,8 +147,8 @@ export default function MobileServices() {
                               </Badge>
                             )}
                           </div>
-                          <h4 className="text-[#2d2d2d] font-serif">{event.title}</h4>
-                          <p className="text-[#6b6b6b] text-xs mt-1">
+                          <h4 className="text-[var(--text-dark)] font-serif">{event.title}</h4>
+                          <p className="text-[var(--text-light)] text-xs mt-1">
                             {formatEventDateTime(event.event_date, 'MMM d · h:mm a')}
                           </p>
                         </div>
@@ -164,8 +164,8 @@ export default function MobileServices() {
         {/* About */}
         <Card>
           <CardContent className="p-5">
-            <h3 className="text-[#2d2d2d] font-serif mb-2">About Temple Khet</h3>
-            <p className="text-[#6b6b6b] text-sm leading-relaxed">
+            <h3 className="text-[var(--text-dark)] font-serif mb-2">About Temple Khet</h3>
+            <p className="text-[var(--text-light)] text-sm leading-relaxed">
               Temple Khet serves as the living heart of The Adept's College of Magicians. 
               All ministerial duties, religious services, ritual work, and initiatory cycles 
               are conducted under its authority.
@@ -181,10 +181,10 @@ export default function MobileServices() {
             <>
               <DialogHeader>
                 <Badge variant="outline" className="w-fit mb-2">{selected.event_type}</Badge>
-                <DialogTitle className="text-xl font-serif text-[#2d2d2d]">{selected.title}</DialogTitle>
+                <DialogTitle className="text-xl font-serif text-[var(--text-dark)]">{selected.title}</DialogTitle>
               </DialogHeader>
               <div className="space-y-3 mt-2">
-                <div className="flex items-center gap-4 text-sm text-[#6b6b6b]">
+                <div className="flex items-center gap-4 text-sm text-[var(--text-light)]">
                   <span className="flex items-center gap-2">
                     <Calendar className="w-4 h-4 text-[#d4a044]" />
                     {formatEventDate(selected.event_date, 'MMM d, yyyy')}
@@ -195,16 +195,16 @@ export default function MobileServices() {
                   </span>
                 </div>
                 {selected.location && (
-                  <div className="flex items-center gap-2 text-sm text-[#6b6b6b]">
+                  <div className="flex items-center gap-2 text-sm text-[var(--text-light)]">
                     <MapPin className="w-4 h-4 text-[#d4a044]" />
                     {selected.location}
                   </div>
                 )}
                 {selected.description && (
-                  <p className="text-[#6b6b6b] text-sm leading-relaxed">{selected.description}</p>
+                  <p className="text-[var(--text-light)] text-sm leading-relaxed">{selected.description}</p>
                 )}
                 {selected.meeting_link && (
-                  <Button asChild className="w-full bg-[#1a3f8f] hover:bg-[#1a3f8f]/90">
+                  <Button asChild className="w-full bg-[var(--mobile-header)] hover:bg-[var(--mobile-header)]/90">
                     <a href={selected.meeting_link} target="_blank" rel="noopener noreferrer">
                       <Video className="w-4 h-4 mr-2" />Join Online
                     </a>

@@ -37,18 +37,18 @@ export default function MobileNewsletterView() {
 
   if (loading || nlLoading) {
     return (
-      <div className="min-h-screen bg-white flex items-center justify-center">
-        <div className="w-8 h-8 border-4 border-gray-200 border-t-[#1a3f8f] rounded-full animate-spin" />
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="w-8 h-8 border-4 border-gray-200 border-t-[var(--primary-blue)] rounded-full animate-spin" />
       </div>
     );
   }
 
   if (!nl) {
     return (
-      <div className="min-h-screen bg-[#FAF8F5] flex flex-col">
+      <div className="min-h-screen bg-[var(--mobile-bg)] flex flex-col">
         <div className="flex-1 flex flex-col items-center justify-center px-8">
-          <p className="text-[#6b6b6b] text-sm">Newsletter not found</p>
-          <button onClick={() => navigate('/MobileNewsletter')} className="text-[#1a3f8f] text-sm mt-4">
+          <p className="text-[var(--text-light)] text-sm">Newsletter not found</p>
+          <button onClick={() => navigate('/MobileNewsletter')} className="text-[var(--primary-blue)] text-sm mt-4">
             ← Back to Newsletters
           </button>
         </div>
@@ -62,12 +62,12 @@ export default function MobileNewsletterView() {
   const highlights = nl.highlights || [];
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] flex flex-col">
+    <div className="min-h-screen bg-[var(--mobile-bg)] flex flex-col">
       {/* Back button */}
       <div className="px-5 pt-5 safe-area-top">
         <button 
           onClick={() => navigate('/MobileNewsletter')}
-          className="flex items-center gap-2 text-[#1a3f8f] hover:text-[#1a3f8f]/70 text-sm transition-colors"
+          className="flex items-center gap-2 text-[var(--primary-blue)] hover:text-[var(--primary-blue)]/70 text-sm transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           Back
@@ -98,10 +98,10 @@ export default function MobileNewsletterView() {
           {nl.lunar_cycle_start && nl.lunar_cycle_end && (
             <Card>
               <CardContent className="p-3 flex items-center gap-3">
-                <Moon className="w-5 h-5 text-[#1a3f8f] flex-shrink-0" />
+                <Moon className="w-5 h-5 text-[var(--primary-blue)] flex-shrink-0" />
                 <div>
-                  <p className="text-[#6b6b6b] text-[10px] uppercase tracking-wide">Lunar Cycle</p>
-                  <p className="text-[#2d2d2d] text-sm">
+                  <p className="text-[var(--text-light)] text-[10px] uppercase tracking-wide">Lunar Cycle</p>
+                  <p className="text-[var(--text-dark)] text-sm">
                     {formatLunarDate(nl.lunar_cycle_start)} — {formatLunarDate(nl.lunar_cycle_end)}, {nl.year}
                   </p>
                 </div>
@@ -113,8 +113,8 @@ export default function MobileNewsletterView() {
               <CardContent className="p-3 flex items-center gap-3">
                 <span className="text-lg flex-shrink-0">🌕</span>
                 <div>
-                  <p className="text-[#6b6b6b] text-[10px] uppercase tracking-wide">Full Moon — {nl.month}</p>
-                  <p className="text-[#2d2d2d] text-sm">{formatLunarDate(nl.full_moon_date)}, {nl.year}</p>
+                  <p className="text-[var(--text-light)] text-[10px] uppercase tracking-wide">Full Moon — {nl.month}</p>
+                  <p className="text-[var(--text-dark)] text-sm">{formatLunarDate(nl.full_moon_date)}, {nl.year}</p>
                 </div>
               </CardContent>
             </Card>
@@ -128,14 +128,14 @@ export default function MobileNewsletterView() {
         {/* Monthly Reflection */}
         {nl.reflection_body && (
           <div>
-            <h3 className="text-[#6b6b6b] text-xs tracking-widest uppercase mb-3 flex items-center gap-2">
+            <h3 className="text-[var(--text-light)] text-xs tracking-widest uppercase mb-3 flex items-center gap-2">
               <BookOpen className="w-3.5 h-3.5 text-[#d4a044]" />
               Monthly Reflection
             </h3>
             <Card className="overflow-hidden shadow-md">
               <div className="h-1 bg-gradient-to-r from-[#d4a044] via-[#1a3f8f] to-[#d4a044]" />
               <CardContent className="p-5">
-                <h4 className="text-[#2d2d2d] font-serif text-lg mb-1">{nl.reflection_title}</h4>
+                <h4 className="text-[var(--text-dark)] font-serif text-lg mb-1">{nl.reflection_title}</h4>
                 <p className="text-[#d4a044] text-xs italic mb-4">— {nl.reflection_author}</p>
                 {nl.reflection_image_url && (
                   <img src={nl.reflection_image_url} alt="" className="w-full h-40 object-cover rounded-lg mb-4" />
@@ -149,7 +149,7 @@ export default function MobileNewsletterView() {
         {/* Events */}
         {events.length > 0 && (
           <div>
-            <h3 className="text-[#6b6b6b] text-xs tracking-widest uppercase mb-3 flex items-center gap-2">
+            <h3 className="text-[var(--text-light)] text-xs tracking-widest uppercase mb-3 flex items-center gap-2">
               <Calendar className="w-3.5 h-3.5 text-[#d4a044]" />
               Upcoming Events
             </h3>
@@ -161,9 +161,9 @@ export default function MobileNewsletterView() {
                   )}
                   <CardContent className="p-4">
                     <p className="text-[#d4a044] text-xs mb-1">{ev.date}</p>
-                    <h4 className="text-[#2d2d2d] font-serif text-base">{ev.title}</h4>
+                    <h4 className="text-[var(--text-dark)] font-serif text-base">{ev.title}</h4>
                     {ev.description && (
-                      <p className="text-[#6b6b6b] text-sm mt-1 leading-relaxed">{ev.description}</p>
+                      <p className="text-[var(--text-light)] text-sm mt-1 leading-relaxed">{ev.description}</p>
                     )}
                   </CardContent>
                 </Card>
@@ -175,7 +175,7 @@ export default function MobileNewsletterView() {
         {/* Announcements */}
         {announcements.length > 0 && (
           <div>
-            <h3 className="text-[#6b6b6b] text-xs tracking-widest uppercase mb-3 flex items-center gap-2">
+            <h3 className="text-[var(--text-light)] text-xs tracking-widest uppercase mb-3 flex items-center gap-2">
               <Bell className="w-3.5 h-3.5 text-[#d4a044]" />
               Announcements
             </h3>
@@ -187,8 +187,8 @@ export default function MobileNewsletterView() {
                       <Bell className="w-4 h-4 text-[#d4a044]" />
                     </div>
                     <div>
-                      <h4 className="text-[#2d2d2d] font-medium text-sm">{a.title}</h4>
-                      <p className="text-[#6b6b6b] text-sm mt-0.5 leading-relaxed">{a.body}</p>
+                      <h4 className="text-[var(--text-dark)] font-medium text-sm">{a.title}</h4>
+                      <p className="text-[var(--text-light)] text-sm mt-0.5 leading-relaxed">{a.body}</p>
                     </div>
                   </CardContent>
                 </Card>
@@ -200,7 +200,7 @@ export default function MobileNewsletterView() {
         {/* Highlights */}
         {highlights.length > 0 && (
           <div>
-            <h3 className="text-[#6b6b6b] text-xs tracking-widest uppercase mb-3 flex items-center gap-2">
+            <h3 className="text-[var(--text-light)] text-xs tracking-widest uppercase mb-3 flex items-center gap-2">
               <Sparkles className="w-3.5 h-3.5 text-[#d4a044]" />
               Community Highlights
             </h3>
@@ -213,8 +213,8 @@ export default function MobileNewsletterView() {
                         <img src={h.image_url} alt="" className="w-16 h-16 rounded-lg object-cover flex-shrink-0" />
                       )}
                       <div>
-                        <h4 className="text-[#2d2d2d] font-serif text-sm">{h.title}</h4>
-                        <p className="text-[#6b6b6b] text-sm mt-0.5 leading-relaxed">{h.body}</p>
+                        <h4 className="text-[var(--text-dark)] font-serif text-sm">{h.title}</h4>
+                        <p className="text-[var(--text-light)] text-sm mt-0.5 leading-relaxed">{h.body}</p>
                       </div>
                     </div>
                   </CardContent>
@@ -227,7 +227,7 @@ export default function MobileNewsletterView() {
         {/* Calendar Notes */}
         {nl.calendar_notes && (
           <div>
-            <h3 className="text-[#6b6b6b] text-xs tracking-widest uppercase mb-3 flex items-center gap-2">
+            <h3 className="text-[var(--text-light)] text-xs tracking-widest uppercase mb-3 flex items-center gap-2">
               <Calendar className="w-3.5 h-3.5 text-[#d4a044]" />
               Calendar Notes
             </h3>
@@ -242,7 +242,7 @@ export default function MobileNewsletterView() {
         {/* Footer divider */}
         <div className="text-center pt-4">
           <div className="w-12 h-px bg-[#d4a044]/30 mx-auto mb-3" />
-          <p className="text-[#6b6b6b]/40 text-[10px]">© {nl.year} The Adept's College of Magicians</p>
+          <p className="text-[var(--text-light)]/40 text-[10px]">© {nl.year} The Adept's College of Magicians</p>
         </div>
       </div>
 

@@ -20,15 +20,15 @@ export default function MobileCommunity() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-white flex items-center justify-center">
-        <div className="w-8 h-8 border-4 border-gray-200 border-t-[#1a3f8f] rounded-full animate-spin" />
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="w-8 h-8 border-4 border-gray-200 border-t-[var(--primary-blue)] rounded-full animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] flex flex-col">
-      <div className="bg-[#1a3f8f] px-6 pt-6 pb-8 safe-area-top">
+    <div className="min-h-screen bg-[var(--mobile-bg)] flex flex-col">
+      <div className="bg-[var(--mobile-header)] px-6 pt-6 pb-8 safe-area-top">
         <div className="flex items-center gap-3">
           <Users className="w-6 h-6 text-[#d4a044]" />
           <div>

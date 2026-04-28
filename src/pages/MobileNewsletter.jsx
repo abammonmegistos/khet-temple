@@ -30,16 +30,16 @@ export default function MobileNewsletter() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-white flex items-center justify-center">
-        <div className="w-8 h-8 border-4 border-gray-200 border-t-[#1a3f8f] rounded-full animate-spin" />
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="w-8 h-8 border-4 border-gray-200 border-t-[var(--primary-blue)] rounded-full animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] flex flex-col">
+    <div className="min-h-screen bg-[var(--mobile-bg)] flex flex-col">
       {/* Header */}
-      <div className="bg-[#1a3f8f] px-6 pt-6 pb-8 safe-area-top">
+      <div className="bg-[var(--mobile-header)] px-6 pt-6 pb-8 safe-area-top">
         <div className="flex items-center gap-3">
           <Mail className="w-6 h-6 text-[#d4a044]" />
           <div>
@@ -53,12 +53,12 @@ export default function MobileNewsletter() {
       <div className="flex-1 px-5 py-5">
         {nlLoading ? (
           <div className="text-center py-16">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#1a3f8f] mx-auto" />
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[var(--primary-blue)] mx-auto" />
           </div>
         ) : newsletters.length === 0 ? (
           <div className="text-center py-16">
             <Mail className="w-12 h-12 text-gray-200 mx-auto mb-3" />
-            <p className="text-[#6b6b6b] text-sm">No newsletters published yet</p>
+            <p className="text-[var(--text-light)] text-sm">No newsletters published yet</p>
           </div>
         ) : (
           <div className="space-y-3">

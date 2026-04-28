@@ -41,8 +41,8 @@ export default function MobileDonate() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-white flex items-center justify-center">
-        <div className="w-8 h-8 border-4 border-gray-200 border-t-[#1a3f8f] rounded-full animate-spin" />
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="w-8 h-8 border-4 border-gray-200 border-t-[var(--primary-blue)] rounded-full animate-spin" />
       </div>
     );
   }
@@ -50,9 +50,9 @@ export default function MobileDonate() {
   const currentTier = membership?.patron_tier || 'none';
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] flex flex-col">
+    <div className="min-h-screen bg-[var(--mobile-bg)] flex flex-col">
       {/* Header */}
-      <div className="bg-[#1a3f8f] px-6 pt-6 pb-8 safe-area-top text-center">
+      <div className="bg-[var(--mobile-header)] px-6 pt-6 pb-8 safe-area-top text-center">
         <Heart className="w-10 h-10 text-[#d4a044] mx-auto mb-3" />
         <h1 className="text-white font-serif text-2xl">Support the Temple</h1>
         <p className="text-white/60 text-sm mt-2 max-w-xs mx-auto">
@@ -81,7 +81,7 @@ export default function MobileDonate() {
 
       {/* Tiers */}
       <div className="flex-1 px-5 py-5 space-y-4">
-        <h3 className="text-[#6b6b6b] text-xs tracking-widest uppercase">Monthly Patron Tiers</h3>
+        <h3 className="text-[var(--text-light)] text-xs tracking-widest uppercase">Monthly Patron Tiers</h3>
         {tiers.map((tier) => {
           const Icon = tier.icon;
           const isCurrentTier = currentTier === tier.id;
@@ -93,11 +93,11 @@ export default function MobileDonate() {
               <CardContent className="p-5">
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center gap-3">
-                    <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${isCurrentTier ? 'bg-[#d4a044]/20' : 'bg-[#1a3f8f]/10'}`}>
-                      <Icon className={`w-5 h-5 ${isCurrentTier ? 'text-[#d4a044]' : 'text-[#1a3f8f]'}`} />
+                    <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${isCurrentTier ? 'bg-[#d4a044]/20' : 'bg-[var(--primary-blue)]/10'}`}>
+                      <Icon className={`w-5 h-5 ${isCurrentTier ? 'text-[#d4a044]' : 'text-[var(--primary-blue)]'}`} />
                     </div>
                     <div>
-                      <h3 className="text-[#2d2d2d] font-serif text-lg">{tier.name}</h3>
+                      <h3 className="text-[var(--text-dark)] font-serif text-lg">{tier.name}</h3>
                       <p className="text-[#d4a044] text-sm font-medium">{tier.amount}</p>
                     </div>
                   </div>
@@ -109,7 +109,7 @@ export default function MobileDonate() {
                 </div>
                 <ul className="space-y-1.5 mb-4">
                   {tier.perks.map((perk, i) => (
-                    <li key={i} className="text-[#6b6b6b] text-xs flex items-center gap-2">
+                    <li key={i} className="text-[var(--text-light)] text-xs flex items-center gap-2">
                       <div className="w-1 h-1 bg-[#d4a044]/60 rounded-full flex-shrink-0" />
                       {perk}
                     </li>
@@ -118,7 +118,7 @@ export default function MobileDonate() {
                 {!isCurrentTier && (
                   <Button 
                     variant="outline"
-                    className="w-full border-[#1a3f8f]/20 text-[#1a3f8f] hover:bg-[#1a3f8f]/5"
+                    className="w-full border-[var(--primary-blue)]/20 text-[var(--primary-blue)] hover:bg-[var(--primary-blue)]/5"
                     onClick={() => window.open('/Patrons', '_blank')}
                   >
                     {currentTier !== 'none' ? 'Change Tier' : 'Become a Patron'}

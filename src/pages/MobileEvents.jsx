@@ -11,6 +11,7 @@ import {
   Calendar, Clock, MapPin, Video, Users, CheckCircle, XCircle,
   BookOpen, Sparkles, Landmark
 } from 'lucide-react';
+import PullToRefresh from '../components/mobile/PullToRefresh';
 import { isFuture } from 'date-fns';
 import { parseEventDate, formatEventDate, formatEventTime, formatEventDateTime } from '../components/utils/formatEventDate';
 
@@ -62,6 +63,7 @@ export default function MobileEvents() {
   return (
     <>
       <MobileHeader title="Events" subtitle="Temple Khet Schedule" />
+      <PullToRefresh onRefresh={() => queryClient.invalidateQueries({ queryKey: ['mobile-events'] })}>
       <div className="p-4 space-y-3">
         {isLoading ? (
           <div className="text-center py-12">
@@ -114,6 +116,7 @@ export default function MobileEvents() {
           );
         })}
       </div>
+      </PullToRefresh>
 
       {/* Event Detail */}
       <Dialog open={!!selected} onOpenChange={(o) => !o && setSelected(null)}>

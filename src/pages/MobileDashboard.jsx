@@ -44,8 +44,8 @@ export default function MobileDashboard() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-white flex items-center justify-center">
-        <div className="w-8 h-8 border-4 border-gray-200 border-t-[#1a3f8f] rounded-full animate-spin" />
+      <div className="min-h-screen bg-card flex items-center justify-center">
+        <div className="w-8 h-8 border-4 border-gray-200 border-t-[var(--primary-blue)] rounded-full animate-spin" />
       </div>
     );
   }
@@ -61,9 +61,9 @@ export default function MobileDashboard() {
   });
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] flex flex-col">
+    <div className="min-h-screen bg-[var(--mobile-bg)] flex flex-col">
       {/* Header */}
-      <div className="bg-[#1a3f8f] px-6 pt-6 pb-6 safe-area-top">
+      <div className="bg-[var(--mobile-header)] px-6 pt-6 pb-6 safe-area-top">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <img 
@@ -96,13 +96,13 @@ export default function MobileDashboard() {
             const Icon = item.icon;
             return (
               <Link key={item.href} to={item.href} className="block group">
-                <div className="flex items-center gap-4 px-5 py-4 rounded-xl border border-gray-200 bg-white hover:border-[#d4a044]/40 hover:shadow-sm transition-all">
-                  <div className="w-10 h-10 rounded-lg bg-[#1a3f8f]/10 flex items-center justify-center flex-shrink-0">
-                    <Icon className="w-5 h-5 text-[#1a3f8f]" />
+                <div className="flex items-center gap-4 px-5 py-4 rounded-xl border border-gray-200 bg-card hover:border-[#d4a044]/40 hover:shadow-sm transition-all">
+                  <div className="w-10 h-10 rounded-lg bg-[var(--primary-blue)]/10 flex items-center justify-center flex-shrink-0">
+                    <Icon className="w-5 h-5 text-[var(--primary-blue)]" />
                   </div>
                   <div className="flex-1">
-                    <p className="text-[#2d2d2d] font-serif text-base leading-tight">{item.label}</p>
-                    <p className="text-[#6b6b6b] text-xs mt-0.5">{item.subtitle}</p>
+                    <p className="text-[var(--text-dark)] font-serif text-base leading-tight">{item.label}</p>
+                    <p className="text-[var(--text-light)] text-xs mt-0.5">{item.subtitle}</p>
                   </div>
                   <div className="text-gray-300 group-hover:text-[#d4a044] transition-colors">
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

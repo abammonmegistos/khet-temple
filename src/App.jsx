@@ -7,6 +7,9 @@ import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
+import DarkModeProvider from '@/lib/DarkModeProvider';
+import { AnimatePresence } from 'framer-motion';
+import MobilePageTransition from '@/components/mobile/MobilePageTransition';
 
 // Mobile app pages
 import MobileApp from './pages/MobileApp';
@@ -71,16 +74,16 @@ const AuthenticatedApp = () => {
         />
       ))}
       {/* Mobile App Routes */}
-      <Route path="/MobileApp" element={<MobileApp />} />
-      <Route path="/MobileDashboard" element={<MobileDashboard />} />
-      <Route path="/MobileServices" element={<MobileServices />} />
-      <Route path="/MobileLibrary" element={<MobileLibrary />} />
-      <Route path="/MobileInitiation" element={<MobileInitiation />} />
-      <Route path="/MobileNewsletter" element={<MobileNewsletter />} />
-      <Route path="/MobileAccount" element={<MobileAccount />} />
-      <Route path="/MobileDonate" element={<MobileDonate />} />
-      <Route path="/MobileNewsletterView" element={<MobileNewsletterView />} />
-      <Route path="/MobileCommunity" element={<MobileCommunity />} />
+      <Route path="/MobileApp" element={<MobilePageTransition><MobileApp /></MobilePageTransition>} />
+      <Route path="/MobileDashboard" element={<MobilePageTransition><MobileDashboard /></MobilePageTransition>} />
+      <Route path="/MobileServices" element={<MobilePageTransition><MobileServices /></MobilePageTransition>} />
+      <Route path="/MobileLibrary" element={<MobilePageTransition><MobileLibrary /></MobilePageTransition>} />
+      <Route path="/MobileInitiation" element={<MobilePageTransition><MobileInitiation /></MobilePageTransition>} />
+      <Route path="/MobileNewsletter" element={<MobilePageTransition><MobileNewsletter /></MobilePageTransition>} />
+      <Route path="/MobileAccount" element={<MobilePageTransition><MobileAccount /></MobilePageTransition>} />
+      <Route path="/MobileDonate" element={<MobilePageTransition><MobileDonate /></MobilePageTransition>} />
+      <Route path="/MobileNewsletterView" element={<MobilePageTransition><MobileNewsletterView /></MobilePageTransition>} />
+      <Route path="/MobileCommunity" element={<MobilePageTransition><MobileCommunity /></MobilePageTransition>} />
 
       <Route path="*" element={<PageNotFound />} />
     </Routes>
@@ -91,15 +94,17 @@ const AuthenticatedApp = () => {
 function App() {
 
   return (
-    <AuthProvider>
-      <QueryClientProvider client={queryClientInstance}>
-        <Router>
-          <NavigationTracker />
-          <AuthenticatedApp />
-        </Router>
-        <Toaster />
-      </QueryClientProvider>
-    </AuthProvider>
+    <DarkModeProvider>
+      <AuthProvider>
+        <QueryClientProvider client={queryClientInstance}>
+          <Router>
+            <NavigationTracker />
+            <AuthenticatedApp />
+          </Router>
+          <Toaster />
+        </QueryClientProvider>
+      </AuthProvider>
+    </DarkModeProvider>
   )
 }
 
