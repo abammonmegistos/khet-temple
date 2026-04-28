@@ -9,12 +9,14 @@ import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 
 // Mobile app pages
-import MobileLayout from './components/mobile/MobileLayout';
 import MobileApp from './pages/MobileApp';
-import MobileEvents from './pages/MobileEvents';
-import MobileDocuments from './pages/MobileDocuments';
-import MobileTemple from './pages/MobileTemple';
-import MobileNotifications from './pages/MobileNotifications';
+import MobileDashboard from './pages/MobileDashboard';
+import MobileServices from './pages/MobileServices';
+import MobileLibrary from './pages/MobileLibrary';
+import MobileInitiation from './pages/MobileInitiation';
+import MobileNewsletter from './pages/MobileNewsletter';
+import MobileAccount from './pages/MobileAccount';
+import MobileDonate from './pages/MobileDonate';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -67,13 +69,14 @@ const AuthenticatedApp = () => {
         />
       ))}
       {/* Mobile App Routes */}
-      <Route element={<MobileLayout />}>
-        <Route path="/MobileApp" element={<MobileApp />} />
-        <Route path="/MobileEvents" element={<MobileEvents />} />
-        <Route path="/MobileDocuments" element={<MobileDocuments />} />
-        <Route path="/MobileTemple" element={<MobileTemple />} />
-        <Route path="/MobileNotifications" element={<MobileNotifications />} />
-      </Route>
+      <Route path="/MobileApp" element={<MobileApp />} />
+      <Route path="/MobileDashboard" element={<MobileDashboard />} />
+      <Route path="/MobileServices" element={<MobileServices />} />
+      <Route path="/MobileLibrary" element={<MobileLibrary />} />
+      <Route path="/MobileInitiation" element={<MobileInitiation />} />
+      <Route path="/MobileNewsletter" element={<MobileNewsletter />} />
+      <Route path="/MobileAccount" element={<MobileAccount />} />
+      <Route path="/MobileDonate" element={<MobileDonate />} />
 
       <Route path="*" element={<PageNotFound />} />
     </Routes>
