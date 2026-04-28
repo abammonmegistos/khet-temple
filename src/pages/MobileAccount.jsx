@@ -84,6 +84,8 @@ export default function MobileAccount() {
 
       {/* Content */}
       <div className="flex-1 px-5 py-5 space-y-4">
+        <NotificationSettings user={user} />
+
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-3 mb-3">
@@ -153,8 +155,6 @@ export default function MobileAccount() {
             </CardContent>
           </Card>
         )}
-
-        <NotificationSettings user={user} />
 
         <Button 
           variant="outline" 
