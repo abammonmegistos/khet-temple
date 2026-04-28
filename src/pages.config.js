@@ -55,6 +55,7 @@ import PrivacyPolicy from './pages/PrivacyPolicy';
 import Bazaar from './pages/Bazaar';
 import Clergy from './pages/Clergy';
 import Contact from './pages/Contact';
+import DeleteAccount from './pages/DeleteAccount';
 import Discovrse from './pages/Discovrse';
 import EventManager from './pages/EventManager';
 import Events from './pages/Events';
@@ -80,6 +81,7 @@ export const PAGES = {
     "Bazaar": Bazaar,
     "Clergy": Clergy,
     "Contact": Contact,
+    "DeleteAccount": DeleteAccount,
     "Discovrse": Discovrse,
     "EventManager": EventManager,
     "Events": Events,
