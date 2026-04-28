@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import MobileFooter from '../components/mobile/MobileFooter';
-import SetPasswordModal from '../components/mobile/SetPasswordModal';
 import { 
   Landmark, BookOpen, Skull, Mail, User, Heart, Sparkles, LogOut, Users
 } from 'lucide-react';
@@ -21,9 +20,7 @@ const navItems = [
 export default function MobileDashboard() {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [showSetPassword, setShowSetPassword] = useState(false);
   const navigate = useNavigate();
-  const queryClient = useQueryClient();
 
   useEffect(() => {
     const init = async () => {
@@ -44,13 +41,6 @@ export default function MobileDashboard() {
     },
     enabled: !!user,
   });
-
-  // Prompt active members to set a password if they haven't yet
-  useEffect(() => {
-    if (membership && membership.status === 'active' && !membership.password_set) {
-      setShowSetPassword(true);
-    }
-  }, [membership]);
 
   if (loading) {
     return (
@@ -127,13 +117,6 @@ export default function MobileDashboard() {
       </div>
 
       <MobileFooter />
-
-      <SetPasswordModal
-        open={showSetPassword}
-        onClose={() => setShowSetPassword(false)}
-        onSet={() => queryClient.invalidateQueries({ queryKey: ['mobile-dash-membership', user?.email] })}
-        username={membership?.username}
-      />
     </div>
   );
 }

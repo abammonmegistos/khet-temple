@@ -4,7 +4,6 @@ import { base44 } from '@/api/base44Client';
 import { useQuery } from '@tanstack/react-query';
 import { Button } from "@/components/ui/button";
 import { LogIn } from 'lucide-react';
-import PasswordLoginForm from '../components/mobile/PasswordLoginForm';
 
 export default function MobileApp() {
   const [authChecked, setAuthChecked] = useState(false);
@@ -82,18 +81,15 @@ export default function MobileApp() {
           onClick={() => base44.auth.redirectToLogin('/MobileApp')}
         >
           <LogIn className="w-5 h-5 mr-2" />
-          Sign In with Authenticator
+          Sign In
         </Button>
 
-        <div className="flex items-center gap-3">
-          <div className="flex-1 h-px bg-gray-200" />
-          <span className="text-[var(--text-light)]/50 text-xs">or</span>
-          <div className="flex-1 h-px bg-gray-200" />
-        </div>
-
-        <PasswordLoginForm redirectPath="/MobileApp" />
-
-        <div className="text-center pt-2">
+        <div className="text-center">
+          <div className="flex items-center gap-3 mb-4">
+            <div className="flex-1 h-px bg-gray-200" />
+            <span className="text-[var(--text-light)]/50 text-xs">or</span>
+            <div className="flex-1 h-px bg-gray-200" />
+          </div>
           <button
             onClick={() => base44.auth.redirectToLogin('/AcolyteApplication')}
             className="text-[var(--primary-blue)] hover:text-[var(--primary-blue)]/80 text-sm transition-colors"
