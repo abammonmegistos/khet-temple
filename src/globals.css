@@ -12,71 +12,20 @@ css
     --text-light: #6b6b6b;
     --mobile-bg: #FAF8F5;
     --mobile-header: #1a3f8f;
-    
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
-    --radius: 0.5rem;
   }
-}
 
-@layer base {
-  * {
-    @apply border-border;
-  }
-  body {
-    @apply bg-background text-foreground;
+  .dark {
+    --primary-blue: #6C9EFF;
+    --primary-blue-light: #7EADFF;
+    --accent-gold: #E8B854;
+    --text-dark: #e8e0d4;
+    --text-light: #a39b8f;
+    --mobile-bg: hsl(222 20% 7%);
+    --mobile-header: hsl(222 25% 12%);
   }
 }
 
 .college-title {
-  font-family: 'Cormorant Garamond', 'Georgia', 'Garamond', serif;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  font-weight: 400;
-}
-
-.college-subtitle {
-  font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  font-weight: 300;
-  font-size: 0.7rem;
-}
-
-body {
-  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-}
-
-h1, h2, h3, h4, h5, h6 {
-  font-family: 'Playfair Display', 'Georgia', serif;
-}
-
-.dark {
-  --primary-blue: #6C9EFF;
-  --primary-blue-light: #7EADFF;
-  --accent-gold: #E8B854;
-  --text-dark: #e8e0d4;
-  --text-light: #a39b8f;
-  --mobile-bg: hsl(222 20% 7%);
-  --mobile-header: hsl(222 25% 12%);
-}
 
 /* Mobile Android enhancements */
 body {
