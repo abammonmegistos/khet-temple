@@ -70,7 +70,7 @@ export default function MobileDonate() {
             </p>
             <Button 
               className="w-full bg-[#d4a044] hover:bg-[#c2903a] text-white font-semibold"
-              onClick={() => window.open('https://www.zeffy.com/en-US/donation-form/college-of-adepts', '_blank')}
+              onClick={() => window.open('https://www.zeffy.com/en-US/donation-form/support-our-mission-9', '_blank')}
             >
               <ExternalLink className="w-4 h-4 mr-2" />
               Donate via Zeffy
