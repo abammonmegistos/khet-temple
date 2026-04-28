@@ -72,11 +72,13 @@ export default function MobileInitiation() {
 
   if (!membership || membership.nigredo_status !== 'approved') {
     return (
-      <div className="min-h-screen bg-[#0f0a1a] flex flex-col items-center justify-center px-8">
-        <Skull className="w-12 h-12 text-white/20 mb-4" />
-        <p className="text-white/30 text-sm text-center">
-          You are not currently enrolled in an initiation cycle.
-        </p>
+      <div className="min-h-screen bg-[#0f0a1a] flex flex-col">
+        <div className="flex-1 flex flex-col items-center justify-center px-8">
+          <Skull className="w-12 h-12 text-white/20 mb-4" />
+          <p className="text-white/30 text-sm text-center">
+            You are not currently enrolled in an initiation cycle.
+          </p>
+        </div>
         <MobileFooter />
       </div>
     );

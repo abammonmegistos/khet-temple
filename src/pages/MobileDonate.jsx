@@ -6,7 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import MobileFooter from '../components/mobile/MobileFooter';
-import { Heart, Sparkles, Star, Crown, CheckCircle } from 'lucide-react';
+import { Heart, Sparkles, Star, Crown, CheckCircle, ExternalLink } from 'lucide-react';
 
 const tiers = [
   { 
@@ -76,6 +76,25 @@ export default function MobileDonate() {
         <p className="text-white/40 text-sm mt-2 max-w-xs mx-auto">
           Your monthly patronage sustains our sacred work and community
         </p>
+      </div>
+
+      {/* One-time donation */}
+      <div className="px-5 mb-2">
+        <Card className="bg-gradient-to-r from-[#2D1B4E] to-[#1E3A5F] border-[#C9A227]/20 overflow-hidden">
+          <CardContent className="p-5">
+            <h3 className="text-white font-serif text-lg mb-1">One-Time Donation</h3>
+            <p className="text-white/40 text-sm mb-4">
+              Give any amount — every contribution helps sustain our sacred work.
+            </p>
+            <Button 
+              className="w-full bg-[#C9A227] text-[#0f0a1a] hover:bg-[#B8922A] font-semibold"
+              onClick={() => window.open('https://www.zeffy.com/en-US/donation-form/college-of-adepts', '_blank')}
+            >
+              <ExternalLink className="w-4 h-4 mr-2" />
+              Donate via Zeffy
+            </Button>
+          </CardContent>
+        </Card>
       </div>
 
       {/* Tiers */}

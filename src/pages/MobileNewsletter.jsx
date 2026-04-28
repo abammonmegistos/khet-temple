@@ -63,7 +63,7 @@ export default function MobileNewsletter() {
         ) : (
           <div className="space-y-3">
             {newsletters.map(nl => (
-              <Link key={nl.id} to={`/NewsletterView?id=${nl.id}`}>
+              <Link key={nl.id} to={`/MobileNewsletterView?id=${nl.id}`}>
                 <Card className="bg-[#1a1230] border-[#C9A227]/15 overflow-hidden hover:border-[#C9A227]/30 transition-all">
                   <div className="h-24 bg-gradient-to-r from-[#2D1B4E] to-[#1E3A5F] flex items-center justify-center relative">
                     {nl.cover_image_url && (
