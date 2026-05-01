@@ -18,14 +18,22 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'All fields are required.' }, { status: 400 });
     }
 
-    // Block duplicates
-    const existing = await base44.asServiceRole.entities.Membership.filter({ user_email: user.email });
+    // Normalize email to lowercase to prevent case-sensitivity issues with RLS lookups
+    const normalizedEmail = (user.email || '').trim().toLowerCase();
+
+    // Block duplicates (check both exact and case-insensitive)
+    const existing = await base44.asServiceRole.entities.Membership.filter({ user_email: normalizedEmail });
     if (existing.length > 0) {
+      return Response.json({ error: 'You have already submitted an application.' }, { status: 400 });
+    }
+    const allMemberships = await base44.asServiceRole.entities.Membership.list();
+    const dupe = allMemberships.find(m => m.user_email?.toLowerCase() === normalizedEmail);
+    if (dupe) {
       return Response.json({ error: 'You have already submitted an application.' }, { status: 400 });
     }
 
     await base44.asServiceRole.entities.Membership.create({
-      user_email: user.email,
+      user_email: normalizedEmail,
       full_name,
       username,
       location,

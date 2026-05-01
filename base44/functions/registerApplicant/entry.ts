@@ -3,11 +3,14 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.6';
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
-    const { email, password, full_name, username, location, magical_practice, why_seeking_membership, practice_goals, why_esoteric_community } = await req.json();
+    const { email: rawEmail, password, full_name, username, location, magical_practice, why_seeking_membership, practice_goals, why_esoteric_community } = await req.json();
 
-    if (!email || !password || !full_name || !username || !location || !magical_practice || !why_seeking_membership || !practice_goals || !why_esoteric_community) {
+    if (!rawEmail || !password || !full_name || !username || !location || !magical_practice || !why_seeking_membership || !practice_goals || !why_esoteric_community) {
       return Response.json({ error: 'All fields are required' }, { status: 400 });
     }
+
+    // Normalize email to lowercase to prevent case-sensitivity issues with RLS lookups
+    const email = rawEmail.trim().toLowerCase();
 
     // Register the user account (Base44 automatically sends an OTP email)
     try {
