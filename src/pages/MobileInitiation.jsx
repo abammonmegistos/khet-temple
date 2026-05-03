@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { isPast, isFuture } from 'date-fns';
 import { parseEventDate, formatEventDateTime } from '../components/utils/formatEventDate';
+import { isInitiated } from '../components/utils/initiationStatus';
 
 const eventTypeIcons = {
   ritual: Flame, lecture: BookOpen, meditation: Eye, ceremony: Skull, meeting: Calendar
@@ -50,13 +51,13 @@ export default function MobileInitiation() {
   const { data: events = [] } = useQuery({
     queryKey: ['mobile-initiation-events'],
     queryFn: () => base44.entities.InitiationEvent.filter({ cycle: 'nigredo', is_active: true }, 'event_date'),
-    enabled: !!membership && membership.nigredo_status === 'approved',
+    enabled: !!membership && isInitiated(membership),
   });
 
   const { data: documents = [] } = useQuery({
     queryKey: ['mobile-initiation-docs'],
     queryFn: () => base44.entities.InitiationDocument.filter({ cycle: 'nigredo', is_active: true }, 'sort_order'),
-    enabled: !!membership && membership.nigredo_status === 'approved',
+    enabled: !!membership && isInitiated(membership),
   });
 
   const upcomingEvents = events.filter(e => isFuture(parseEventDate(e.event_date)));
@@ -70,7 +71,7 @@ export default function MobileInitiation() {
     );
   }
 
-  if (!membership || membership.nigredo_status !== 'approved') {
+  if (!isInitiated(membership)) {
     return (
       <div className="min-h-screen bg-[var(--mobile-bg)] flex flex-col">
         <div className="flex-1 flex flex-col items-center justify-center px-8">

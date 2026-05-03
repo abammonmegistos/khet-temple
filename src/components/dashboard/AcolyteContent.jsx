@@ -17,6 +17,7 @@ import InitiationTab from './InitiationTab';
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import EventDetailDialog from '../events/EventDetailDialog';
 import { formatEventDate } from '../utils/formatEventDate';
+import { isInitiated } from '../utils/initiationStatus';
 
 export default function AcolyteContent({ user, membership }) {
   const [copied, setCopied] = useState(false);
@@ -154,7 +155,7 @@ export default function AcolyteContent({ user, membership }) {
       END HIDDEN UNTIL LAUNCH */}
 
       {/* Initiation CTA */}
-      {membership.nigredo_status !== 'approved' && (
+      {!isInitiated(membership) && (
         <div className="mb-6">
           <Card className="border-[#2D1B4E]/20">
             <CardContent className="p-6 flex items-center justify-between flex-wrap gap-4">
@@ -176,14 +177,14 @@ export default function AcolyteContent({ user, membership }) {
         </div>
       )}
 
-      {membership.nigredo_status === 'approved' && (
+      {isInitiated(membership) && (
         <div className="mb-6">
           <Card className="bg-gradient-to-r from-[#2D1B4E] to-[#1E3A5F] text-white">
             <CardContent className="p-6 flex items-center gap-3">
               <Skull className="w-8 h-8" />
               <div>
-                <h3 className="font-serif text-lg">Nigredo</h3>
-                <p className="text-white/70 text-sm">You have been initiated into the first stage of the Great Work.</p>
+                <h3 className="font-serif text-lg">{membership.nigredo_status === 'approved' ? 'Nigredo' : membership.nigredo_status.charAt(0).toUpperCase() + membership.nigredo_status.slice(1)}</h3>
+                <p className="text-white/70 text-sm">You have been initiated into the Great Work.</p>
               </div>
             </CardContent>
           </Card>
@@ -275,9 +276,9 @@ export default function AcolyteContent({ user, membership }) {
       </div>
 
       {/* Content Tabs */}
-      <Tabs defaultValue={membership.nigredo_status === 'approved' ? 'initiation' : 'indoctrination'} className="space-y-6">
+      <Tabs defaultValue={isInitiated(membership) ? 'initiation' : 'indoctrination'} className="space-y-6">
         <TabsList className="bg-white flex-wrap h-auto gap-1">
-          {membership.nigredo_status === 'approved' && (
+          {isInitiated(membership) && (
             <TabsTrigger value="initiation" className="data-[state=active]:bg-[#2D1B4E] data-[state=active]:text-white">
               <Skull className="w-4 h-4 mr-2" />Initiation
             </TabsTrigger>
@@ -289,7 +290,7 @@ export default function AcolyteContent({ user, membership }) {
           <TabsTrigger value="events"><Calendar className="w-4 h-4 mr-2" />Events</TabsTrigger>
         </TabsList>
 
-        {membership.nigredo_status === 'approved' && (
+        {isInitiated(membership) && (
           <TabsContent value="initiation">
             <InitiationTab membership={membership} />
           </TabsContent>
