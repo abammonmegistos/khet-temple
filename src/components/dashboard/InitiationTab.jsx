@@ -27,8 +27,53 @@ const docTypeLabels = {
   reference: 'Reference Material'
 };
 
+const cycleInfo = {
+  nigredo: {
+    name: 'Nigredo',
+    subtitle: 'The Blackening — First Stage of the Great Work',
+    description: 'You are in the First Stage of the Initiation Cycle. Below you will find the calendar of upcoming rites and ceremonies, along with all required ritual instructions and reading materials.',
+    gradient: 'from-[#1a1a2e] to-[#2D1B4E]',
+    textColor: 'text-white',
+    subTextColor: 'text-white/60',
+    bodyTextColor: 'text-white/70',
+    iconBg: 'bg-white/10',
+  },
+  albedo: {
+    name: 'Albedo',
+    subtitle: 'The Whitening — Second Stage of the Great Work',
+    description: 'You are in the Second Stage of the Initiation Cycle. Below you will find the calendar of upcoming rites and ceremonies, along with all required ritual instructions and reading materials.',
+    gradient: 'from-[#E8E4F0] to-[#C9BEDC]',
+    textColor: 'text-[#2D1B4E]',
+    subTextColor: 'text-[#2D1B4E]/60',
+    bodyTextColor: 'text-[#2D1B4E]/75',
+    iconBg: 'bg-[#2D1B4E]/10',
+  },
+  citrinitas: {
+    name: 'Citrinitas',
+    subtitle: 'The Yellowing — Third Stage of the Great Work',
+    description: 'You are in the Third Stage of the Initiation Cycle. Below you will find the calendar of upcoming rites and ceremonies, along with all required ritual instructions and reading materials.',
+    gradient: 'from-[#F4E5A1] to-[#E8C547]',
+    textColor: 'text-[#2D1B4E]',
+    subTextColor: 'text-[#2D1B4E]/60',
+    bodyTextColor: 'text-[#2D1B4E]/75',
+    iconBg: 'bg-[#2D1B4E]/10',
+  },
+  rubedo: {
+    name: 'Rubedo',
+    subtitle: 'The Reddening — Final Stage of the Great Work',
+    description: 'You are in the Final Stage of the Initiation Cycle. Below you will find the calendar of upcoming rites and ceremonies, along with all required ritual instructions and reading materials.',
+    gradient: 'from-[#8B1A1A] to-[#C9302C]',
+    textColor: 'text-white',
+    subTextColor: 'text-white/60',
+    bodyTextColor: 'text-white/70',
+    iconBg: 'bg-white/10',
+  },
+};
+
 export default function InitiationTab({ membership }) {
   const [selectedEvent, setSelectedEvent] = useState(null);
+  const statusKey = membership?.nigredo_status === 'approved' ? 'nigredo' : membership?.nigredo_status;
+  const info = cycleInfo[statusKey] || cycleInfo.nigredo;
   const cycle = 'nigredo';
 
   const { data: events = [] } = useQuery({
@@ -47,22 +92,21 @@ export default function InitiationTab({ membership }) {
   return (
     <div className="space-y-8">
       {/* Initiation Header */}
-      <Card className="bg-gradient-to-r from-[#1a1a2e] to-[#2D1B4E] text-white overflow-hidden">
+      <Card className={`bg-gradient-to-r ${info.gradient} ${info.textColor} overflow-hidden border-0`}>
         <CardContent className="p-8 relative">
           <div className="absolute top-0 right-0 w-40 h-40 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2" />
           <div className="relative">
             <div className="flex items-center gap-3 mb-3">
-              <div className="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center">
+              <div className={`w-12 h-12 ${info.iconBg} rounded-xl flex items-center justify-center`}>
                 <Skull className="w-7 h-7" />
               </div>
               <div>
-                <h2 className="text-2xl font-serif">Nigredo</h2>
-                <p className="text-white/60 text-sm">The Blackening — First Stage of the Great Work</p>
+                <h2 className="text-2xl font-serif">{info.name}</h2>
+                <p className={`${info.subTextColor} text-sm`}>{info.subtitle}</p>
               </div>
             </div>
-            <p className="text-white/70 text-sm max-w-xl mt-4">
-              Welcome to the Nigredo initiation cycle. Below you will find the calendar of upcoming rites and ceremonies, 
-              along with all required ritual instructions and reading materials.
+            <p className={`${info.bodyTextColor} text-sm max-w-xl mt-4`}>
+              {info.description}
             </p>
           </div>
         </CardContent>
